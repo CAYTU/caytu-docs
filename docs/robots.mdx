@@ -1,0 +1,91 @@
+---
+sidebar_position: 14
+title: Set up a robot
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Set up a robot
+
+<p className="lede">Same platform, same installer, same dashboard. A shorter settings tree and one broker instead of two.</p>
+
+<img src={useBaseUrl('/img/screens/robot-dashboard.png')} alt="The robot dashboard" />
+
+## Same as any device
+
+[Create it on the platform](create-device), [run the enrolment
+link](enroll), [activate the license](license), then [open the
+dashboard](dashboard) and set a password.
+
+Pick **robotics** as the product line when you create the device. The enrolment
+script does the rest, including installing ROS 2, which is the slow part of a
+first run.
+
+```bash
+sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
+```
+
+## What is different
+
+| | Smart infrastructure | Robotics |
+| --- | --- | --- |
+| Commands | `caytu iot …` | `caytu robot …` |
+| Extra install | Docker | Docker and ROS 2 |
+| Brokers | Local and remote | One |
+| Dashboard | The full tree | Identity, License, Updates, Broker, Topics, Stream |
+
+## Configure it
+
+### Identity
+
+**Client / Thing Name**, like `caytu-robot-01`. It identifies the robot and
+prefixes its topics.
+
+### MQTT Broker
+
+| Field | Notes |
+| --- | --- |
+| Host, Port | 8883 with TLS, 1883 without |
+| Auth Type | Certificate, username and password, or none |
+| Credentials | Stored encrypted |
+| QoS, Keepalive | 1 and 60 suit most robots |
+| Auto Reconnect | Yes. Raise the maximum delay on a patchy link. |
+
+Certificate authentication turns TLS on by itself.
+
+### Topics
+
+| Field | Example |
+| --- | --- |
+| Mode | `publish`, `subscribe` or `both` |
+| Subscribe Topic | `robot/command` |
+| Publish Topic | `robot/telemetry` |
+
+A robot that only reports uses `publish`. One that takes commands uses `both`,
+and the subscribe topic has to match what the sender uses.
+
+### Video
+
+| Field | Notes |
+| --- | --- |
+| Streaming channel | The signalling channel for this robot |
+| Image Topic | The ROS 2 topic the streamer reads, like `camera_front/image_raw` |
+
+That is a ROS 2 topic, not an MQTT one. Get it from the robot:
+
+```bash
+ros2 topic list | grep image
+```
+
+### Networking
+
+DDS settings, under Advanced. Leave them alone unless two robots on one network
+are discovering each other when they should not.
+
+## Check it
+
+```bash
+caytu auth whoami
+caytu license status --config /etc/caytu/robot/config.yaml
+caytu robot config validate
+```
