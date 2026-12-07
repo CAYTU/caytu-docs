@@ -1,0 +1,98 @@
+---
+sidebar_position: 2
+title: Quickstart
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Quickstart
+
+<p className="lede">Fifteen minutes, most of it waiting for images to download.</p>
+
+## 1. Create the device
+
+Sign in at [caytu.link](https://caytu.link), add your device, and copy the
+enrolment link. [More on this step](create-device).
+
+## 2. Run the link on the device
+
+```bash
+sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
+```
+
+That installs the Caytu CLI, enrols the device, installs Docker and starts the
+services. [More on this step](enroll).
+
+:::tip[On a slow connection]
+Run it detached so a dropped SSH session cannot kill it:
+
+```bash
+sudo setsid nohup bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash' \
+  > /root/onboard.log 2>&1 < /dev/null &
+tail -f /root/onboard.log
+```
+:::
+
+## 3. Open the dashboard
+
+Go to `http://<device-ip>:8765` and choose a password. That is the `admin`
+account for this device.
+
+<img src={useBaseUrl('/img/screens/first-connection.png')} alt="Choosing the dashboard password on first connection" width="420" />
+
+Keep it somewhere safe. There is no reset link.
+
+## 4. Activate the license
+
+Open **License** in the sidebar and do these in order:
+
+1. Paste your organization key (`ct_live_…`) and press **Save Key**.
+2. Paste the license token (`caytu-lic.v1.…`) and press **Install License**.
+3. Restart the services.
+
+[More on this step](license).
+
+## 5. Configure it
+
+<Tabs groupId="product" queryString>
+<TabItem value="iot" label="Smart infrastructure">
+
+| Page | What to set |
+| --- | --- |
+| **Identity** | The thing name. It prefixes every topic the device publishes. |
+| **Local Broker** | Host, port, topic prefix, broker username and password. |
+| **Remote Broker** | Where readings go. |
+| **Controller** | Streaming mode. |
+
+[Connecting a broker](connect) covers all four, including the two settings that
+most often leave a site quiet.
+
+Then take what your site needs: [sensors](sensors), [cameras](cameras),
+[integrations](integrations), [alerts](alerts).
+
+</TabItem>
+<TabItem value="robot" label="Robotics">
+
+| Page | What to set |
+| --- | --- |
+| **Identity** | The client and thing name. |
+| **MQTT Broker** | Host, port, auth, credentials. |
+| **Topics** | Publish, subscribe, or both. |
+| **AWS** and **Video Stream** | Streaming channel and the camera topic. |
+
+[Robots](robots) covers the lot.
+
+</TabItem>
+</Tabs>
+
+## 6. Check it
+
+```bash
+caytu license status
+caytu iot status
+docker inspect -f '{{.Name}} {{.State.Running}}' $(docker ps -aq)
+```
+
+All three happy? You are done. If not, [Troubleshooting](reference/troubleshooting).
