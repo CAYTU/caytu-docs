@@ -1,0 +1,71 @@
+---
+sidebar_position: 5
+title: Activate the license
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Activate the license
+
+<p className="lede">Services check the license before they start, so this is the step between a deployed device and a working one.</p>
+
+<img src={useBaseUrl('/img/screens/license.png')} alt="The License page in the dashboard" />
+
+## Order matters
+
+### 1. Save your organization key
+
+Paste the `ct_live_…` key and press **Save Key**. Activation needs it, so it has
+to go in first.
+
+### 2. Install the license
+
+Press **Add / Replace License**, paste the `caytu-lic.v1.…` token, press
+**Install License**.
+
+### 3. Restart the services
+
+Each service reads its license when it starts.
+
+## What activation does
+
+A license token on its own would work on any machine. Installing it also ties it
+to this one: the device registers the activation with the platform and gets back
+a token that only validates here.
+
+After that the device checks its license **offline**. A site with no internet
+still starts normally.
+
+## From the terminal
+
+```bash
+caytu license org-key ct_live_XXXXXXXX
+caytu license install ./device.lic
+caytu license status
+```
+
+Add `--config /etc/caytu/robot/config.yaml` for a robot.
+
+## Renewing
+
+A renewal is a new token installed over the old one. Your organization key is
+already on the device, so there is nothing else to paste.
+
+```bash
+caytu license install ./renewed.lic
+```
+
+## If it will not activate
+
+| What you see | Usually means |
+| --- | --- |
+| "This device must already be onboarded" | Enrol the device first, then license it. |
+| Device mismatch | The device is not in the organization that key belongs to. |
+| 401 or unauthorized | The key was revoked, or mistyped. |
+| Activation limit reached | The license has been used on as many devices as it allows. Contact Caytu. |
+| Signature invalid | The token was truncated when it was copied. They are long. Check both ends. |
+
+:::note[Reinstalling the operating system]
+A fresh install looks like a new device, so it uses another activation. If your
+allowance is full, ask Caytu to release the old one first.
+:::
