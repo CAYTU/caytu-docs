@@ -1,0 +1,64 @@
+---
+sidebar_position: 8
+title: Add sensors
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Add sensors
+
+<p className="lede">Zigbee sensors, switches and breakers join through the device. You manage them from the dashboard, with no separate app.</p>
+
+Three pages: **Devices** for day-to-day control, **Zigbee Devices** for what has
+joined, and **Zigbee2MQTT** for the settings below.
+
+## Pick the coordinator
+
+Plug the Zigbee USB stick in, then on **Zigbee2MQTT** choose it under
+**Coordinator**. The dashboard pins it to a stable name, so it keeps working
+after a reboot even if Linux renumbers the USB ports.
+
+Changing the coordinator restarts the Zigbee service.
+
+<img src={useBaseUrl('/img/screens/zigbee2mqtt.png')} alt="The Zigbee2MQTT settings page" />
+
+## Choose what gets reported
+
+| Field | What it does |
+| --- | --- |
+| **Forwarded Readings** | The readings to pass on, such as `temperature`. Added one at a time. |
+| **Commandable Readings** | Readings that also get a command topic, so they can be set. Usually `state`. |
+
+Leave Forwarded Readings empty and nothing from your sensors reaches the rest of
+the system.
+
+## Base topic
+
+The topic namespace for Zigbee devices. The broker address and credentials are
+taken from your [local broker settings](connect), so there is nothing to repeat
+here.
+
+## Advanced
+
+Log level, output format and the Zigbee channel.
+
+:::tip[Leave the log level on info]
+`debug` logs every message from every device. On a busy network that fills a
+disk surprisingly fast, and a full disk takes the whole device down.
+:::
+
+## Joining devices
+
+New devices appear on **Zigbee Devices** as they join, where you can rename,
+remove and act on them.
+
+:::tip[Name them as they join]
+A list of hex addresses is unreadable six months later. Give each device a name
+that says where it is, like `office-2-ceiling`, at the moment it joins.
+:::
+
+## A device Zigbee does not recognise
+
+Add an external converter at the bottom of the Zigbee2MQTT page: a file name and
+the converter code, which you can load from a file. Saved converters are listed
+above the editor.
