@@ -1,0 +1,100 @@
+---
+sidebar_position: 4
+title: Enrol the device
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Enrol the device
+
+<p className="lede">One command. It installs the CLI, registers the device, installs Docker and starts the services.</p>
+
+## Run it
+
+```bash
+sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
+```
+
+:::tip[On a slow connection, run it detached]
+Enrolment downloads container images, which can take a while. A dropped SSH
+session would take the run with it.
+
+```bash
+sudo setsid nohup bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash' \
+  > /root/onboard.log 2>&1 < /dev/null &
+tail -f /root/onboard.log
+```
+
+Interrupting `tail` is harmless. A partly finished download is not wasted
+either: a relaunch picks up the layers already on disk.
+:::
+
+## What it does
+
+<div className="cy-grid cy-grid-2">
+  <div className="cy-card"><h3>Installs the CLI</h3><p>A single signed package, from the Caytu repository.</p></div>
+  <div className="cy-card"><h3>Prepares the device</h3><p>Background services, timers and the dashboard on port 8765.</p></div>
+  <div className="cy-card"><h3>Enrols it</h3><p>Exchanges the one-time token for this device's own credentials.</p></div>
+  <div className="cy-card"><h3>Deploys</h3><p>Installs Docker, fetches what the platform says this device runs, starts it.</p></div>
+</div>
+
+## Check it worked
+
+```bash
+caytu auth whoami
+caytu iot status
+```
+
+Then open `http://<device-ip>:8765` and set your password.
+[The dashboard](dashboard).
+
+## Doing it in pieces
+
+If a run failed part way, each stage is its own command.
+
+<Tabs groupId="product" queryString>
+<TabItem value="iot" label="Smart infrastructure">
+
+```bash
+caytu iot setup        # services, timers, dashboard
+caytu iot install      # Docker
+caytu iot bootstrap    # fetch the deployment and start it
+```
+
+</TabItem>
+<TabItem value="robot" label="Robotics">
+
+```bash
+caytu robot setup
+caytu robot install    # Docker and ROS 2
+caytu robot bootstrap
+```
+
+</TabItem>
+</Tabs>
+
+`bootstrap` is safe to run again. It reads the identity the device already has.
+
+## Installing the CLI on its own
+
+The enrolment link does this for you. To do it separately:
+
+```bash
+curl -fsSL https://caytu-cli.s3.us-east-1.amazonaws.com/install.sh | sudo bash
+caytu --version
+```
+
+On Debian, Ubuntu and Raspberry Pi OS this sets up a signed package repository,
+so later upgrades are a normal `apt` upgrade. On other distributions it installs
+a self-contained build.
+
+## Starting over
+
+Need to enrol a device again? Issue a **fresh** link on the platform, then:
+
+```bash
+caytu auth logout
+```
+
+and run the new link.
