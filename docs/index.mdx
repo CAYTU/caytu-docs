@@ -1,0 +1,60 @@
+---
+sidebar_position: 1
+slug: /
+title: Start here
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Start here
+
+<p className="lede">Caytu runs on your hardware. A Raspberry Pi in a building, an industrial box on a site, or a robot. This is how you get one connected and configured.</p>
+
+## The path
+
+<div className="cy-grid cy-grid-2">
+  <a className="cy-card" href="quickstart"><span className="cy-step">1</span><h3>Quickstart</h3><p>The whole thing end to end, in about fifteen minutes.</p></a>
+  <a className="cy-card" href="create-device"><span className="cy-step">2</span><h3>Create the device</h3><p>Add it on the platform, copy the enrolment link.</p></a>
+  <a className="cy-card" href="enroll"><span className="cy-step">3</span><h3>Enrol it</h3><p>One command on the device. It installs everything.</p></a>
+  <a className="cy-card" href="license"><span className="cy-step">4</span><h3>Activate the license</h3><p>Your organization key, then the license token.</p></a>
+</div>
+
+## Two kinds of device
+
+Same platform, same installer, same dashboard. They differ in what they run.
+
+<div className="cy-grid cy-grid-2">
+  <div className="cy-card cy-card--media">
+    <div className="cy-media" style={{backgroundImage: `url(${useBaseUrl('/img/product/iot-farm.webp')})`}}></div>
+    <h3>Smart infrastructure</h3>
+    <p>A Raspberry Pi or an industrial gateway, reading Zigbee sensors, cameras, alarms and meters. Commands start with <code>caytu iot</code>. These pages cover it.</p>
+  </div>
+  <div className="cy-card cy-card--media">
+    <div className="cy-media cy-media--contain" style={{backgroundImage: `url(${useBaseUrl('/img/product/sito-e.webp')})`}}></div>
+    <h3>Robotics</h3>
+    <p>A mobile robot running ROS 2 and one MQTT broker. Commands start with <code>caytu robot</code>. Start on <a href="robots">Set up a robot</a>.</p>
+  </div>
+</div>
+
+## What you need
+
+<div className="need">
+  <span className="chip">A device record on the platform</span>
+  <span className="chip">The enrolment link</span>
+  <span className="chip">A license token</span>
+  <span className="chip">Your organization key</span>
+</div>
+
+On the device: 64-bit Linux (glibc 2.28 or newer), root access, and an internet
+connection. A Raspberry Pi must be running a 64-bit OS.
+
+## Good to know
+
+**You never handle cloud keys.** The device authenticates with a token it
+receives when it enrols, and the platform does the rest.
+
+**Secrets are not stored in plain text.** The dashboard writes settings to a
+config file and secrets to an encrypted store on the device.
+
+**Your settings survive updates.** Brokers, topics, schedules and cameras are
+yours. A new deployment from the platform does not overwrite them.
