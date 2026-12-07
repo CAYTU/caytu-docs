@@ -1,0 +1,66 @@
+---
+sidebar_position: 13
+title: Updates
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Updates
+
+<p className="lede">Three things update on a device, on their own schedules. The Updates page keeps them apart.</p>
+
+<img src={useBaseUrl('/img/screens/updates.png')} alt="The Updates page" />
+
+## Services
+
+What the device runs. An update arrives when Caytu publishes a new release for
+your device.
+
+| Setting | What it does |
+| --- | --- |
+| Automatic updates | Off means nothing changes until you ask |
+| Check for updates | How often, and at what time |
+| Spread over | A random delay, so a fleet does not all call home at once |
+| Catch up after downtime | Run a check missed while the device was off |
+
+Applying an update restarts services, so streams and jobs pause briefly.
+
+To look without changing anything:
+
+```bash
+caytu iot check-updates
+```
+
+## Device software
+
+The Caytu software itself. Leaving **automatic security updates** on means
+urgent fixes install within the hour and everything else overnight.
+
+The page checks but never installs, because installing from there would replace
+the software serving the page. Do it from a terminal:
+
+```bash
+caytu selfupdate check
+caytu selfupdate run
+caytu selfupdate rollback
+```
+
+## Bridges
+
+Each [integration](integrations) is pinned to the version it runs and updates
+individually, so you can move one without touching the rest.
+
+## A reasonable policy
+
+- **Security updates on.** These are the ones you want without a conversation.
+- **Service updates on, with a spread**, anywhere a brief restart is fine. Off
+  where timing matters, then apply deliberately.
+
+:::tip[Downloading is not downtime]
+On a slow connection you can fetch everything first and switch over in seconds:
+
+```bash
+caytu iot pull        # downloads while the device keeps running
+caytu iot sync --force
+```
+:::
