@@ -1,0 +1,55 @@
+---
+sidebar_position: 12
+title: People and access
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# People and access
+
+<p className="lede">Give each person their own login, scoped to what they actually work with.</p>
+
+<img src={useBaseUrl('/img/screens/people.png')} alt="The People page" />
+
+## The owner
+
+The `admin` account, with the password you chose on first connection. It is
+always an administrator and cannot be removed.
+
+## Adding someone
+
+| Field | Notes |
+| --- | --- |
+| Username | Lowercase letters, digits, underscore or hyphen |
+| Password | At least eight characters. They can change it themselves. |
+| Access | **Limited**, only what you tick, or **Administrator**, everything |
+| Devices, Cameras, Doors | What a limited person may reach |
+
+A limited person signs in to the simple view and sees only what is ticked.
+Nothing ticked means that page stays empty for them.
+
+## It is a real restriction
+
+The pages a limited account cannot see are not just hidden. The device refuses
+the requests behind them, so there is nothing to find by poking around.
+
+They can do four things: use the devices and doors you gave them, watch their
+cameras, and change their own password.
+
+:::note[One thing to know about cameras]
+Camera scope tidies up what each person sees in the dashboard. The video itself
+is served directly by the streaming service, so treat it as organisation rather
+than as a security boundary, and put the device on a network where that is fine.
+:::
+
+## Removing someone
+
+Deleting an account, or resetting its password, ends its sessions immediately.
+They are not still signed in somewhere until the session expires.
+
+## A sensible setup
+
+- One owner password, in a password manager, for whoever maintains the device.
+- One limited account per person.
+- No shared logins. The point is that removing one person does not mean telling
+  everyone else a new password.
