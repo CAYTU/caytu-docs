@@ -1,0 +1,103 @@
+---
+sidebar_position: 7
+title: Connect a broker
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Connect a broker
+
+<p className="lede">A smart infrastructure device talks to two brokers: a local one inside the device, and a remote one where your data goes.</p>
+
+## Identity first
+
+On **Identity**, set the **Thing Name**. It prefixes every topic the device
+publishes, so pick it once and leave it alone. Something that names the site
+works best.
+
+While you are there, set **Device Name** too. It is the name the device shows up
+under for remote support, and the default is the system hostname, which on a
+fleet of Raspberry Pis is not useful.
+
+## Local broker
+
+<img src={useBaseUrl('/img/screens/local-broker.png')} alt="The Local MQTT Broker page" />
+
+| Field | What to put |
+| --- | --- |
+| Host | `mqtt-proxy` if your stack includes the proxy service, otherwise `mqtt-broker` |
+| Port | `1883` |
+| Auth Type | Username and password |
+| Username, password | Your choice. The broker is configured with them too. |
+| Topics Prefix | Required. Everything the device publishes hangs off it. |
+| Client ID | `controller` |
+
+:::warning[Check the host before you move on]
+If your device runs the proxy service, the local broker host must be
+`mqtt-proxy`. Pointed anywhere else, the proxy keeps blocking the sensors on
+your network and nothing ever publishes, while the dashboard still looks
+perfectly healthy. It is the single most common reason a new site stays quiet.
+:::
+
+## Remote broker
+
+<img src={useBaseUrl('/img/screens/remote-broker.png')} alt="The Remote MQTT Broker page" />
+
+Two shapes, depending on where your data goes.
+
+### Cloud, with certificates
+
+| Field | Value |
+| --- | --- |
+| Host | your cloud MQTT endpoint |
+| Port | `8883` |
+| Auth Type | Certificate |
+| CA, client certificate, client key | normally already stored |
+| Use TLS, Verify Hostname | Yes |
+
+On a normally enrolled device these are provisioned for you and already show as
+stored. Pasting them is the repair path, not the usual one.
+
+### Your own broker, with a username and password
+
+| Field | Value |
+| --- | --- |
+| Host | the broker on your network |
+| Port | `1883` |
+| Auth Type | Username and password |
+| Use TLS | No |
+
+:::note[Certificates always mean TLS]
+Choosing certificate authentication turns TLS on whether or not you set it, and
+the port follows: 8883 with TLS, 1883 without.
+:::
+
+## Streaming mode
+
+On the **Controller** page, and it decides what actually leaves the device.
+
+| Setting | What happens |
+| --- | --- |
+| **Off** | A reading is sent on only if the other end subscribed to that topic. |
+| **On** | Everything the device reads goes up. |
+
+**Off** suits a cloud platform that already subscribes to what it wants. **On**
+is what you want with your own broker, where nothing is subscribing and off
+would mean nothing arrives.
+
+Getting this wrong is the second most common reason a site looks healthy and
+delivers nothing.
+
+## Check that data is moving
+
+Watch the local broker for a minute and count what repeats:
+
+```bash
+mosquitto_sub -h 127.0.0.1 -p 1883 -u USER -P PASS -t '#' -v -W 60 \
+  | awk '{print $1}' | sort | uniq -c | sort -rn | head
+```
+
+A topic that appears **once** is a stored message the broker handed you anyway.
+Topics that **repeat** are live traffic. If every count is 1, nothing is
+publishing. Then do the same against your remote broker: the difference is what
+is not getting through.
