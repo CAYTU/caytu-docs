@@ -1,0 +1,47 @@
+---
+sidebar_position: 12
+title: What leaves the device
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# What leaves the device
+
+<p className="lede">Sensors, bridges and cameras all publish to the broker on the device. The middleware is the gate between that broker and the outside: it decides what is forwarded and what stays home.</p>
+
+<img src={useBaseUrl('/img/screens/middleware.png')} alt="The Middleware page" />
+
+## The two lists
+
+| Field | What it does |
+| --- | --- |
+| **Allowed Data Types** | The message types the middleware will process at all, such as `temperature`. Anything else is dropped where it is. |
+| **Forwarding Topics** | The topics that are passed on to the remote broker, such as `state`. |
+
+Both are added one entry at a time, and both start empty.
+
+:::warning[Empty means nothing goes out]
+A device with no forwarding topics works perfectly and sends nothing to the
+platform. If readings are missing from the cloud and the dashboard shows them
+locally, this page is the first place to look.
+:::
+
+## Saying which it is
+
+A middleware forwarding nothing and a middleware with nothing to forward look
+identical from outside. The rest of the page is how it tells you apart.
+
+| Field | What it does |
+| --- | --- |
+| **Heartbeat** | Seconds between status lines. `0` turns it off. |
+| **Log Level** | `INFO` for every day. `DEBUG` logs every message that arrives, for diagnosing only. |
+| **Watch Everything** | Counts every topic on the broker, not only this device's. Answers the question of what else is publishing. |
+| **Status Topic** | Where the heartbeat is published. Leave it empty for the default, `<stack name>/middleware/status`. |
+
+The heartbeat goes to the service log and to the status topic, so the dashboard
+can read it without a terminal.
+
+:::tip[Leave the heartbeat on]
+Sixty seconds costs nothing and is the difference between knowing a quiet device
+is healthy and guessing.
+:::
