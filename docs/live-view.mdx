@@ -1,0 +1,94 @@
+---
+sidebar_position: 10
+title: Watch and publish
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Watch and publish
+
+<p className="lede">Live View plays the cameras the device knows about, in the browser, with nothing to install. Publish pushes one of them out to the internet.</p>
+
+## Live View
+
+Every camera the device has found is a button. Press one and a tile opens.
+
+<img src={useBaseUrl('/img/screens/live-view-picker.png')} alt="The Live View camera picker" />
+
+Open as many as you want to watch at once. The video is served by the device
+itself, so on the local network it stays fast and keeps working with the
+internet down.
+
+<img src={useBaseUrl('/img/screens/live-view.png')} alt="Three cameras open in Live View" />
+
+Each tile has full screen and close. Closing a tile drops the connection, and
+the device stops pulling that camera: watching costs nothing when nobody is
+looking.
+
+:::note[Live View is in both views]
+It is one of the five pages the Simple view keeps, so an operator who should
+never see settings can still watch cameras.
+:::
+
+## Where viewers connect
+
+**WebRTC Backend**, on the **Stream** page, decides how a viewer reaches the
+video.
+
+| Setting | What it means |
+| --- | --- |
+| **Auto** | Use AWS when the device's certificates are complete, otherwise local. The default. |
+| **AWS KVS** | Viewers connect through Amazon Kinesis Video Streams. Works from anywhere, no inbound ports. |
+| **Local** | Your own signaling server. Nothing leaves your network. |
+
+Local needs a **Signaling URL**, the host and port of that server. A **TURN
+URL** is only needed when viewers and the device cannot reach each other
+directly, across two office networks for instance.
+
+:::warning[TURN credential TTL is not a small number]
+When TURN runs on a shared secret, the producers restart at half that interval
+to pick up fresh credentials, and every restart drops whoever is watching. Keep
+it long.
+:::
+
+## The channel name
+
+**Channel Name** is the prefix the device streams under, and it has to start
+with the thing name. A device is authorised for its own `<thing>_channel_*`
+channels and nothing else, so a channel that does not start with it will simply
+be refused.
+
+## Publish a camera to the internet
+
+**Publish** sends one camera out to a streaming service, continuously.
+
+<img src={useBaseUrl('/img/screens/publish.png')} alt="The Publish page" />
+
+Press **Add Destination**, pick the camera and the service, and paste the key
+the service gave you.
+
+<img src={useBaseUrl('/img/screens/publish-add.png')} alt="Adding a publish destination" />
+
+| Service | What you need |
+| --- | --- |
+| YouTube Live, Twitch, Facebook Live, Telegram | A stream key. The server address is filled in for you. |
+| Custom RTMP | A server URL and a key |
+| Apple Home | An 8 digit pairing PIN, entered once in the Home app |
+
+**Video** decides whether the device converts the stream. Leave it on copy where
+you can: converting costs CPU on the device, and it is only needed when the
+camera produces H.265 and the service wants H.264.
+
+Stream keys are kept apart from the settings, like every other secret.
+Publishing needs Media Producer set to **Unified**.
+
+## Is it running
+
+**Stream Status** is the one page that answers it: every channel, whether it is
+running, and how many times it has restarted.
+
+<img src={useBaseUrl('/img/screens/stream-status.png')} alt="Stream Status" />
+
+A climbing restart count on one channel is a camera that keeps dropping, not a
+problem with the device. A channel marked **max reached** has given up and needs
+the media service restarted from **Services**.
