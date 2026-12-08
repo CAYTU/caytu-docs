@@ -1,5 +1,5 @@
 ---
-sidebar_position: 11
+sidebar_position: 14
 title: Automate and alert
 ---
 
@@ -63,7 +63,7 @@ Two channels, under **Notifications**.
 | Encryption | Match the port |
 | Username, From address | |
 | Recipients | Added one at a time |
-| Password | Stored encrypted |
+| Password | Stored, never shown back |
 
 :::note[Gmail needs an app password]
 A normal account password will not authenticate. Create an app password in your
@@ -75,7 +75,7 @@ Google account and use that.
 | Field | Notes |
 | --- | --- |
 | Chat IDs | Added one at a time |
-| Bot token | Stored encrypted |
+| Bot token | Stored, never shown back |
 
 Create the bot with `@BotFather`, which gives you the token. To find your chat
 id, message `@userinfobot`. For a group, add the bot to it and use the group id.
