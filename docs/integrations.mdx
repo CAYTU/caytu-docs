@@ -1,0 +1,117 @@
+---
+sidebar_position: 11
+title: Bridges
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Bridges
+
+<p className="lede">A bridge puts equipment you already own on the device: alarm panels, door controllers, battery monitors, meters. Each one is a small container that speaks the equipment's protocol on one side and the device's broker on the other.</p>
+
+## What is available
+
+| Bridge | Connects to | Reaches it over |
+| --- | --- | --- |
+| **Victron SmartShunt** | A battery monitor | Bluetooth |
+| **Ajax alarm** | An alarm hub or account | The Ajax API |
+| **HikVision AX panel** | An alarm panel | ISAPI and SIA |
+| **HikVision access controller** | A DS-K26xx door controller | ISAPI, outbound |
+| **DLMS concentrator** | A meter concentrator group | DLMS, inbound |
+
+## One instance per piece of equipment
+
+Two battery monitors means two Victron instances. Three concentrators means
+three DLMS instances. Every instance is its own container with its own
+settings, started and stopped on its own.
+
+Nothing runs until you create an instance and deploy it.
+
+## Add one
+
+Open the bridge's page and press **New instance**. You get an entry in the
+list, a name you can change, and the settings for that type.
+
+<img src={useBaseUrl('/img/screens/bridges-victron.png')} alt="A Victron bridge instance" />
+
+1. **Name it.** The name becomes the container's project name, so keep it short
+   and say where the equipment is: `shunt-main`, not `bridge-2`.
+2. **Fill in the settings.** Address, credentials, how often to read.
+3. **Store the secrets.** Keys and passwords have their own **Store** button
+   and are kept apart from the rest of the settings. A secret shows you whether
+   it is set, never what it is.
+4. **Save**, then **Deploy**.
+
+**Deploy** pulls the image and starts the container. After that the instance is
+managed from the **Services** page, like everything else: stop, restart, logs.
+
+:::note[Save and Deploy are two steps]
+Save writes the configuration. Deploy is what makes a container match it. An
+instance showing **Not deployed** is configured and not running.
+:::
+
+## Several of the same kind
+
+Add an instance each. The only thing that needs care is ports.
+
+<img src={useBaseUrl('/img/screens/bridges-dlms.png')} alt="Two DLMS instances" />
+
+:::warning[Give each listener its own port]
+The bridges that wait for an incoming connection, the HikVision AX panel and
+DLMS, bind a port on the device. Two instances on the same port will not both
+start. Change the **Listen Port** on the second instance before you deploy it.
+:::
+
+Bridges that dial out instead, Victron over Bluetooth, Ajax over the API, and
+the access controller over its outbound event stream, need no ports at all and
+no holes in your firewall.
+
+## Doors
+
+A HikVision access controller instance looks like any other bridge.
+
+<img src={useBaseUrl('/img/screens/bridges-acs.png')} alt="A HikVision access controller instance" />
+
+Give it the controller URL, the account, and how many doors it has. Events
+arrive over an outbound connection the bridge opens itself, so there is nothing
+to forward inbound.
+
+Once it is running, the dashboard grows a **Doors** page.
+
+| Command | What it does |
+| --- | --- |
+| **Open** | Unlocks for the door's configured time |
+| **Stay open** | Holds open until you change it |
+| **Stay locked** | Holds locked until you change it |
+| **Close** | Back to normal |
+
+You can also enrol cards and set PINs there. A card can be normal, obeying door
+rights and schedules, or a master card that opens everything.
+
+:::note[One employee number per person]
+Each controller keeps its own list of people, so enrolling someone sends one
+enrolment per controller. Events only carry the employee number, so use the same
+number for the same person everywhere, or you cannot follow them between doors.
+:::
+
+## From a terminal
+
+The dashboard is the easy path. The same thing from the command line:
+
+```bash
+caytu iot bridges list                      # every configured instance, and its state
+sudo caytu iot bridges up                   # start them all
+sudo caytu iot bridges up victron           # only the Victron ones
+sudo caytu iot bridges up dlms -i concentrator-north
+sudo caytu iot bridges down victron         # stop them
+caytu iot bridges up --dry-run              # print the commands, run nothing
+```
+
+Each instance is a separate compose project, which is why one can be restarted
+without touching the others.
+
+## Keeping bridges up to date
+
+Bridges update on their own schedule, separately from the rest of the device.
+Each one shows its version on the [Updates](updates) page, and updates
+individually.
