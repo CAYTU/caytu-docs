@@ -137,3 +137,95 @@ those two pages has to fill the fields in first.
 
 **Quantized to 200 colours.** 2.1 MB of PNG became 754 KB with nothing visible
 lost, which matters when a page carries a 2560px image.
+
+## 2026-12-08 - cameras, live view, Zigbee, middleware and bridges
+
+Five areas the first pass covered in a paragraph each now have real pages, and
+every one of them is shown rather than described.
+
+**New pages.** `live-view.mdx` (Live View, WebRTC backend, publishing, stream
+status) and `middleware.mdx` (what is forwarded and what stays on the device).
+`cameras.md` became `cameras.mdx` and was rewritten around the choice that
+actually matters, **Unified against Native**, because it decides what kinds of
+camera the device can take at all. `integrations.md` became `integrations.mdx`
+and is now titled **Bridges**, matching the dashboard's own word.
+
+**The slug `integrations` was kept** even though the page is called Bridges. The
+site is already published, and renaming the file would break any link to
+`/docs/integrations` that is already out there. The title and the sidebar label
+are free to change; the URL is not.
+
+**The dashboard was made to show real data for the screenshots.** Three stand-in
+services, all local, all throwaway, in the scratch directory:
+
+- a stream-controller stub on `:8766` answering `/api/status` with four
+  cameras, so Stream Status and the Live View picker have something to list;
+- a player on `:1984` serving `stream.html?src=<name>`, which is the URL the
+  dashboard builds its Live View tiles from, playing a looping clip;
+- a one-file MQTT broker on `:1883` holding a canned retained tree, which is
+  what makes the Devices and Zigbee Devices pages show devices instead of
+  "not connected".
+
+The empty-state screenshots the first attempt produced were accurate and
+useless: a reader cannot tell what the page does from a page that says nothing
+has happened yet.
+
+**The camera footage is synthetic**, drawn frame by frame with PIL and encoded
+with ffmpeg: a gate, a yard and a workshop, each with a camera label, a
+timestamp and a "DEMO FEED . SYNTHETIC FOOTAGE" watermark. No real site, no real
+person, nothing to redact. The generator is worth keeping if these are ever
+re-taken.
+
+**`services.png` was dropped.** The Services page needs Docker running to show
+anything, and an empty one teaches nothing. Deploying is illustrated by the
+bridge toolbar instead, which is where the Deploy button actually is.
+
+## 2026-12-08 - the assistant gets its own page
+
+`assistant.mdx`, between the middleware page and alerts. It is the feature a
+reader is most likely to use and least likely to find, because it is a button in
+a corner with no page behind it.
+
+**What the page says, and the order it says it in**: it reads the device, it
+acts only with a tap, the change is journalled so it can be undone, then the
+model settings, then voice. Risk levels before capabilities, because an owner's
+first question about an agent on their gateway is what it can do without asking.
+
+**Whose key and whose bill is stated plainly.** The device talks to the provider
+with the owner's key, nothing routes through Caytu, and nothing is charged by
+us. Left unsaid, that is the question every evaluator asks.
+
+**Screenshots came from a stand-in model.** An OpenAI-compatible endpoint on
+`:11500` in the scratch directory answers from a script: a tool call on the
+first turn, an answer on the second. The agent loop, the tools, the confirmation
+card and the journal are the device's own, so the screenshots are of the real
+thing; only the model is canned. Same reasoning as the MQTT broker stub.
+
+**A bug in caytu-cli came out of this.** `copilot.py:_turn_events` sets
+`step["streamed"] = True` for every streamed call, whether or not a delta
+arrived. A provider that answers a `stream` request with one whole JSON body is
+handled correctly in `copilot_model.stream` (it yields the parsed result), but
+the loop then suppresses the text as already-sent, and the panel shows "I had
+nothing to add there." That is exactly the self-hosted case this page recommends
+for sites with no internet. Reported, not fixed here: this repository is docs.
+
+## 2026-12-08 - how secrets are protected comes out of the docs
+
+The pages used to say that secrets go to an encrypted store, name the directory
+it lives in, and describe the key as derived at runtime from something unique to
+the machine. All of that is gone, everywhere: the paths table, the landing page,
+the dashboard page, and every "stored encrypted" in a settings table.
+
+The reason is that it is a description of a defence, published, for hardware
+that sits on a customer's site. It tells an attacker where to look and what
+shape the thing they would be attacking is, and it buys the reader nothing: what
+an owner actually needs to know is operational, and that stays.
+
+- A secret is never written to the config file, which is why an export is safe
+  to send to support.
+- A secret is never shown back. Replace it, do not look it up.
+- Secrets are tied to the machine they were entered on, so reinstalling the
+  operating system means entering them again and a backup will not carry them.
+
+Said that way, none of it describes a mechanism. The rule for anything new:
+state the consequence for the owner, never the implementation.
