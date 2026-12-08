@@ -1,0 +1,98 @@
+---
+sidebar_position: 13
+title: The assistant
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# The assistant
+
+<p className="lede">Every dashboard has an assistant in the corner that can read this device and, with your approval, change it. It is the one page in these docs you can also just ask.</p>
+
+The star button at the bottom right of every page opens it. Ask in plain words:
+why nothing is streaming, whether the licence is active, what is sitting on port
+1883, why the broker will not start.
+
+<img src={useBaseUrl('/img/screens/assistant-chat.png')} alt="The assistant answering a question about a camera" />
+
+It does not answer from memory. It goes and looks: containers, service logs,
+the configuration, discovered cameras, Zigbee devices, bridges, the licence,
+ports, pending updates. The answer above came from reading this device's own
+stream status, not from a description of what might be wrong.
+
+## It can act, and it asks first
+
+Every tool it has declares what it does to the device.
+
+| Risk | What happens |
+| --- | --- |
+| **Read** | Runs straight away. Looking at something changes nothing. |
+| **Safe** | A change you can see and reverse in the dashboard, with nothing restarting. |
+| **Dangerous** | A restart, an update, a credential, a port change. Parked, and waits for you. |
+
+Anything in the last row comes back as a card with the actual change and what it
+costs, and nothing happens until you tap it.
+
+<img src={useBaseUrl('/img/screens/assistant-confirm.png')} alt="A confirmation card asking to restart a service" />
+
+:::note[A card is the only way through]
+This holds in a voice call too. A change raised while you are talking appears on
+screen and is approved by tapping, never by saying yes.
+:::
+
+Every change it does make is written down with the state it replaced, so **undo
+your last change** is a real instruction and not an apology. A config edit keeps
+the file it overwrote; a port change records the old port.
+
+## Conversations are kept
+
+The clock icon lists past conversations, which you can reopen, rename or delete.
+The plus starts a fresh one. A conversation is worth keeping when it ended in a
+fix: it is the record of what was wrong and what was done about it.
+
+## Give it a model
+
+The assistant runs on the device, but the thinking happens at a provider you
+choose and pay for. Open settings with the gear.
+
+<img src={useBaseUrl('/img/screens/assistant-settings.png')} alt="The assistant settings" />
+
+| Field | What to put |
+| --- | --- |
+| **Provider** | OpenAI, Google Gemini, Anthropic, OpenRouter, Groq, or self-hosted |
+| **Model** | The listed models are the ones we have run it on. Pick "Something else" to type any other name. |
+| **Thinking** | **Brief** is about twice as fast and right for device questions, because the tools do the work. Raise it for writing an integration. |
+| **API key** | Yours. It stays on the device and is never sent back to the browser. |
+
+:::tip[Self-hosted is the offline option]
+Choose **Self-hosted or other** and give the address of a model on your own
+hardware. It is the only setup that keeps working with no internet, which on a
+remote site is the difference between an assistant and a blank panel.
+:::
+
+:::warning[The key is yours, and so is the bill]
+The device talks to the provider with your key. Nothing goes through Caytu, and
+nothing is charged by us. A key with no spending limit on it is still a key with
+no spending limit.
+:::
+
+## Talk to it
+
+The waveform icon starts a voice call, for when your hands are in a cabinet.
+
+<img src={useBaseUrl('/img/screens/assistant-voice.png')} alt="The voice settings" />
+
+Two engines, **OpenAI Realtime** and **Google Gemini Live**, each with a choice
+of voices. Voice needs its own key, so pick the engine that matches the key you
+already have.
+
+## What it will not do
+
+It answers about your device and the product. It will not discuss how Caytu
+builds or runs anything internally, and it will not read out a secret: like the
+dashboard, it can tell you a credential is stored and never what it is.
+
+:::note[The owner only]
+The assistant is not shown to limited accounts. Someone who should only watch
+cameras and open doors does not get a panel that can restart services.
+:::
