@@ -124,8 +124,9 @@ function Lanes(): ReactNode {
             <span className="eyebrow">One dashboard</span>
             <h3>Everything else is a browser tab</h3>
             <p>
-              Brokers, sensors, cameras, alerts, people and updates. Settings go
-              to the config file, secrets go to an encrypted store on the device.
+              Brokers, sensors, cameras, alerts, people and updates. Settings
+              go to the config file. Passwords, tokens and keys do not, and
+              nothing shows one back to you.
             </p>
             <ul>
               <li>A simple view for operators, a full one for admins</li>
@@ -159,9 +160,24 @@ const PATHS = [
     body: "Discover IP and USB cameras and watch them live.",
   },
   {
+    to: "/docs/live-view",
+    title: "Watch and publish",
+    body: "Live video in the browser, and out to a streaming service.",
+  },
+  {
     to: "/docs/integrations",
-    title: "Integrate",
+    title: "Bridges",
     body: "Alarms, access control, batteries and meters.",
+  },
+  {
+    to: "/docs/middleware",
+    title: "What leaves",
+    body: "Decide which readings are forwarded to the platform.",
+  },
+  {
+    to: "/docs/assistant",
+    title: "The assistant",
+    body: "Ask the device what is wrong, and let it fix it with your approval.",
   },
   {
     to: "/docs/alerts",
@@ -169,9 +185,24 @@ const PATHS = [
     body: "Rules, schedules, email and Telegram.",
   },
   {
+    to: "/docs/people",
+    title: "People and access",
+    body: "Accounts, and who may see which camera or door.",
+  },
+  {
+    to: "/docs/updates",
+    title: "Keep it current",
+    body: "Update the services, the bridges and the CLI itself.",
+  },
+  {
     to: "/docs/robots",
     title: "Set up a robot",
     body: "What differs on the robotics product line.",
+  },
+  {
+    to: "/docs/reference/troubleshooting",
+    title: "When it breaks",
+    body: "The failures that actually happen, and what to check first.",
   },
 ];
 
