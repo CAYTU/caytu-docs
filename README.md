@@ -31,8 +31,9 @@ docs/                 the documentation, served under /docs
   index.mdx           start here
   quickstart.mdx      the whole path in fifteen minutes
   create-device.md enroll.mdx license.mdx              set up
-  dashboard.mdx connect.mdx sensors.mdx cameras.md
-  integrations.md alerts.md people.mdx updates.mdx     configure
+  dashboard.mdx connect.mdx sensors.mdx cameras.mdx
+  live-view.mdx integrations.mdx middleware.mdx
+  assistant.mdx alerts.md people.mdx updates.mdx       configure
   robots.mdx          what differs on the robotics line
   reference/          CLI, files and ports, troubleshooting
 static/img/
@@ -64,8 +65,12 @@ screen; that is `src/clientModules/imageZoom.ts`, no plugin.
 
 They were taken against a local dashboard started from the CLI source with a
 throwaway config, on 127.0.0.1, with an invented site name, so no real device or
-site appears in them. The capture itself runs through Playwright driving the
-installed Chrome:
+site appears in them. Pages that would otherwise be empty were given stand-in
+services to read from: a stream-controller stub on `:8766`, a player on `:1984`
+serving synthetic camera footage, and a one-file MQTT broker on `:1883` holding
+a canned retained tree, and an OpenAI-compatible model endpoint on `:11500` that
+answers from a script. An empty page makes an accurate and useless screenshot.
+The capture itself runs through Playwright driving the installed Chrome:
 
 ```python
 browser = playwright.chromium.launch(executable_path="/usr/bin/google-chrome")
