@@ -1,0 +1,113 @@
+---
+sidebar_position: 9
+title: Add cameras
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Add cameras
+
+<p className="lede">The device finds the cameras on its network, you give them names, and they appear in Live View. Cameras it cannot find are added by hand.</p>
+
+## First, choose the producer
+
+One setting decides what kinds of camera the device can take at all. It is
+**Media Producer**, on the **Stream** page.
+
+<div className="cy-grid cy-grid-2">
+  <div className="cy-card">
+    <h3>Unified</h3>
+    <p>The default, and the one to keep. Takes ONVIF, RTSP, RTMP, HTTP, DVR recorders, Hikvision ISAPI, Tapo, VIGI, Kasa, DoorBird, GoPro, USB, and the vendor clouds. One camera can be watched and published in several formats at the same time.</p>
+  </div>
+  <div className="cy-card">
+    <h3>Native</h3>
+    <p>The older, smaller path. Takes <code>rtsp</code>, <code>rtsps</code>, <code>rtmp</code> and <code>rtmps</code> only, one format out. Nothing on the Publish page runs under it.</p>
+  </div>
+</div>
+
+<img src={useBaseUrl('/img/screens/stream.png')} alt="The Stream page, with Media Producer set to Unified" />
+
+:::note[Changing it needs a restart]
+Save the page, then restart the media service from **Services**. Until you do,
+the device is still running the producer it started with.
+:::
+
+## Find what is on the network
+
+**Find Cameras** sends a discovery probe on the local network. Most IP cameras
+answer it, whatever the brand. What answers is added under **IP Cameras**, which
+is where the device looks for them again on its own.
+
+<img src={useBaseUrl('/img/screens/find-cameras.png')} alt="The Find Cameras page" />
+
+Credentials are optional for the search and needed to add a camera. If nothing
+turns up, check the camera is reachable from the device itself, not just from
+your laptop.
+
+## Name them
+
+**Stream Status** lists everything discovered, IP and USB, with a **Rename**
+next to each.
+
+<img src={useBaseUrl('/img/screens/stream-status.png')} alt="Stream Status, listing discovered cameras" />
+
+The name is not just a label. It is also the channel the camera is published
+on, so renaming restarts that one stream and leaves the rest alone.
+
+:::tip[Name them the day they are found]
+`front-gate` and `cold-room` are readable in an alert at two in the morning. A
+row of ONVIF addresses is not.
+:::
+
+## Cameras discovery cannot see
+
+A camera on another subnet, behind a recorder, or on a vendor cloud will never
+answer a probe. Add it under **Remote Cameras**.
+
+<img src={useBaseUrl('/img/screens/remote-cameras.png')} alt="The Remote Cameras page" />
+
+Press **Add Remote Camera**, pick the closest **Camera Type**, and the form
+fills in the URL shape and the hint for that type.
+
+<img src={useBaseUrl('/img/screens/remote-camera-add.png')} alt="Adding a remote camera" />
+
+| Field | What to put |
+| --- | --- |
+| **Name** | Unique, and what you will see everywhere else |
+| **Camera Type** | The closest match. It sets the URL shape and the hints. |
+| **Stream URL** | Address, with credentials in it if the camera needs them |
+| **Channel** | Optional. Left blank it is derived from the stream channel and the name. |
+| **Room** | Optional. Sets the MQTT topic the camera reports under. |
+
+**Test** tries the URL from the device before you save it, which is quicker
+than saving and watching a tile stay black.
+
+:::tip[ONVIF before RTSP]
+With Unified, prefer **ONVIF camera** over a hand-written RTSP path: the camera
+is asked for its own stream URL, so there is no vendor path to look up and
+nothing to correct when the firmware changes it.
+:::
+
+## USB cameras
+
+Plug it in. It is found on its own and listed under **USB Cameras Discovered**.
+The **USB Camera** page only holds the defaults used when the camera does not
+state its own.
+
+<img src={useBaseUrl('/img/screens/usb-camera.png')} alt="The USB Camera page" />
+
+A USB camera is keyed by a stable hardware path, so it survives a reboot even if
+Linux renumbers `/dev/video*`.
+
+## If a camera stays black
+
+1. Check the stream URL from the device itself: `ffprobe rtsp://…`. Credentials
+   in the URL are the usual culprit.
+2. Check **Stream Status**. If it says the stream service is unreachable, the
+   media service is not running.
+3. On the **Stream** page, the channel name has to start with the device's thing
+   name. A device is only allowed to publish to its own channels.
+4. If the camera type is anything but RTSP or RTMP, check Media Producer is
+   **Unified**, and that the service was restarted after you set it.
+
+Next: [watch them and publish them](live-view).
