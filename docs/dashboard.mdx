@@ -45,7 +45,7 @@ Switch between them at the top right.
 Each section has its own **Save**, and it writes to two places at once:
 
 - **Settings** go to the device's config file.
-- **Secrets** go to an encrypted store, never the config file.
+- **Secrets** are kept apart from it, and never written to it.
 
 Secret fields show you whether something is stored, not what it is. You can
 replace a secret; you cannot read one back. Most changes also need the service
@@ -65,7 +65,10 @@ way to copy a working setup to an identical site.
   <a className="cy-card" href="connect"><h3>Connect it</h3><p>Brokers and topics.</p></a>
   <a className="cy-card" href="sensors"><h3>Add sensors</h3><p>Zigbee devices.</p></a>
   <a className="cy-card" href="cameras"><h3>Add cameras</h3><p>IP, USB and remote.</p></a>
-  <a className="cy-card" href="integrations"><h3>Integrate</h3><p>Alarms, meters, access.</p></a>
+  <a className="cy-card" href="live-view"><h3>Watch and publish</h3><p>Live video, in and out.</p></a>
+  <a className="cy-card" href="integrations"><h3>Bridges</h3><p>Alarms, meters, access.</p></a>
+  <a className="cy-card" href="middleware"><h3>What leaves</h3><p>Forwarding and heartbeat.</p></a>
+  <a className="cy-card" href="assistant"><h3>The assistant</h3><p>Ask the device itself.</p></a>
   <a className="cy-card" href="alerts"><h3>Alerts</h3><p>Rules and notifications.</p></a>
   <a className="cy-card" href="people"><h3>People</h3><p>Accounts and access.</p></a>
 </div>
