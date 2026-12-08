@@ -12,7 +12,6 @@ title: Files and ports
 | What | Smart infrastructure | Robotics |
 | --- | --- | --- |
 | Configuration | `/etc/caytu/iot/config/config.yaml` | `/etc/caytu/robot/config.yaml` |
-| Encrypted secrets | `/var/lib/caytu/iot/` | `/var/lib/caytu/robot/` |
 | Logs | `/var/log/caytu/iot/` | `/var/log/caytu/robot/` |
 | Deployment | `/opt/caytu/iot/` | `/opt/caytu/robot/` |
 
@@ -70,13 +69,13 @@ Easier still: use the dashboard, which validates as it saves.
 
 ## Secrets
 
-Passwords, tokens and certificates live in an encrypted store on the device. The
-key is derived at runtime from something unique to that machine, so a copy of
-the file taken elsewhere will not open.
+Passwords, tokens and certificates are kept on the device, apart from the
+configuration file, and they are tied to the machine they were entered on.
 
 Two things follow from that:
 
 - **Reinstalling the operating system means re-entering your secrets.** They
-  cannot be restored from a backup of the old system.
+  cannot be restored from a backup of the old system, and they do not travel to
+  another machine.
 - **There is no read-back.** You can replace a password from the dashboard; you
   cannot look one up. If nobody wrote it down, set a new one.
