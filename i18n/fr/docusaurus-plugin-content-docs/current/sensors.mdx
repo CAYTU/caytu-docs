@@ -1,0 +1,107 @@
+---
+sidebar_position: 8
+title: Ajouter des capteurs
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Ajouter des capteurs
+
+<p className="lede">Les capteurs, interrupteurs et disjoncteurs Zigbee rejoignent le réseau par l'appareil lui-même. Vous les gérez depuis le tableau de bord, sans application à part et sans cloud de fabricant.</p>
+
+Trois pages font le travail :
+
+<div className="cy-grid cy-grid-3">
+  <div className="cy-card"><h3>Appareils</h3><p>Le quotidien. Allumer et éteindre.</p></div>
+  <div className="cy-card"><h3>Appareils Zigbee</h3><p>Appairage, commandes, groupes, firmware et carte du réseau.</p></div>
+  <div className="cy-card"><h3>Zigbee2MQTT</h3><p>Les réglages en dessous.</p></div>
+</div>
+
+## Choisir le coordinateur
+
+Branchez la clé USB Zigbee, puis sur **Zigbee2MQTT** choisissez-la sous
+**Coordinateur**. Le tableau de bord l'attache à un nom stable : elle continue
+donc de fonctionner après un redémarrage, même si Linux renumérote les ports USB.
+
+<img src={useBaseUrl('/img/screens/zigbee2mqtt.png')} alt="La page des réglages Zigbee2MQTT" />
+
+Changer de coordinateur recrée le service Zigbee. **Adaptateur** et **Débit (bauds)**
+sont préréglés pour les clés que nous livrons. Une autre clé peut en demander
+d'autres, et sa documentation le dira.
+
+## Laisser les appareils rejoindre
+
+Sur **Appareils Zigbee**, appuyez sur **Ajouter un appareil**, puis mettez l'appareil en
+mode appairage comme son manuel l'indique. Il apparaît dès qu'il rejoint le
+réseau, avec son image et ce qu'il mesure.
+
+<img src={useBaseUrl('/img/screens/zigbee-devices.png')} alt="Des appareils Zigbee qui ont rejoint le réseau" />
+
+L'appairage se referme tout seul. Un point vert est un appareil qui répond, un
+point rouge est un appareil devenu silencieux. L'interrupteur d'une carte
+fonctionne tout de suite, et les mesures se mettent à jour à leur arrivée, sans
+rafraîchir la page.
+
+:::tip[Nommez-les au moment où ils rejoignent]
+Une liste d'adresses hexadécimales est illisible six mois plus tard. Ouvrez
+l'appareil et donnez-lui un nom qui dit où il se trouve, comme `cold-room-temp`,
+au moment où il rejoint le réseau.
+:::
+
+Tout le reste de ce que vous pouvez faire avec un appareil appairé, de la
+variation d'une lampe à la mise à jour de son firmware, se trouve dans
+[Gérer les appareils Zigbee](zigbee).
+
+## Commander depuis Appareils
+
+Tout ce qui, sur l'appareil, accepte une commande apparaît sur **Appareils**,
+Zigbee ou non, avec son état et un ON et un OFF.
+
+<img src={useBaseUrl('/img/screens/devices.png')} alt="La page Appareils" />
+
+Cette page est aussi dans la vue Simple : quelqu'un qui ne doit jamais voir les
+réglages peut donc quand même faire fonctionner le site.
+
+## Choisir ce qui est transmis
+
+De retour sur **Zigbee2MQTT**, deux listes décident de ce que le reste du
+système verra.
+
+| Champ | Ce qu'il fait |
+| --- | --- |
+| **Mesures transmises** | Les mesures à transmettre, par exemple `temperature`. Ajoutées une par une. |
+| **Mesures commandables** | Les mesures qui reçoivent aussi un topic de commande, pour pouvoir être réglées. En général `state`. |
+
+Laissez Mesures transmises vide et rien de vos capteurs n'atteint le reste du
+système. Ce qui leur arrive ensuite est la décision du
+[middleware](middleware).
+
+## Topic de base
+
+L'espace de noms des topics pour les appareils Zigbee. L'adresse et les
+identifiants du broker sont repris de vos [réglages du broker local](connect),
+il n'y a donc rien à répéter ici.
+
+## Avancé
+
+<img src={useBaseUrl('/img/screens/zigbee2mqtt-advanced.png')} alt="Niveau de journalisation, format de sortie, canal et convertisseurs externes" />
+
+| Champ | Ce qu'il fait |
+| --- | --- |
+| **Niveau de journalisation** | `info` pour tous les jours. |
+| **Sortie** | `attribute`, `json`, ou les deux. La forme sous laquelle les mesures sont publiées. |
+| **Canal** | Le canal radio Zigbee. Ne le changez que pour vous éloigner d'un canal Wi-Fi chargé, et refaites l'appairage ensuite. |
+| **Home Assistant** | Publie des messages de découverte, si vous faites tourner Home Assistant à côté. |
+
+:::tip[Laissez le niveau de journalisation sur info]
+`debug` journalise chaque message de chaque appareil. Sur un réseau chargé, cela
+remplit un disque étonnamment vite, et un disque plein fait tomber tout
+l'appareil.
+:::
+
+## Un appareil que Zigbee ne reconnaît pas
+
+Ajoutez un convertisseur externe en bas de la même page : un nom de fichier et
+le code du convertisseur, que vous pouvez coller ou charger depuis un fichier.
+Les convertisseurs enregistrés sont listés au-dessus de l'éditeur, et le service
+les prend en compte à son prochain démarrage.
