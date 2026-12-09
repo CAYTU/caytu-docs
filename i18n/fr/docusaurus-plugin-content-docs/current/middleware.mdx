@@ -1,0 +1,47 @@
+---
+sidebar_position: 12
+title: Ce qui quitte l'appareil
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Ce qui quitte l'appareil
+
+<p className="lede">Les capteurs, les passerelles et les caméras publient tous sur le broker de l'appareil. Le middleware est la porte entre ce broker et l'extérieur : il décide ce qui est transmis et ce qui reste sur place.</p>
+
+<img src={useBaseUrl('/img/screens/middleware.png')} alt="La page Middleware" />
+
+## Les deux listes
+
+| Champ | Ce qu'il fait |
+| --- | --- |
+| **Types de données autorisés** | Les types de messages que le middleware accepte de traiter, comme `temperature`. Tout le reste est abandonné sur place. |
+| **Topics transmis** | Les topics transmis au broker distant, comme `state`. |
+
+Les deux se remplissent une entrée à la fois, et les deux sont vides au départ.
+
+:::warning[Vide veut dire que rien ne sort]
+Un appareil sans topic transmis fonctionne parfaitement et n'envoie rien à la
+plateforme. Si des mesures manquent dans le cloud alors que le tableau de bord
+les affiche en local, cette page est le premier endroit où regarder.
+:::
+
+## Savoir dans quel cas on est
+
+Un middleware qui ne transmet rien et un middleware qui n'a rien à transmettre
+sont identiques vus de l'extérieur. Le reste de la page sert à les distinguer.
+
+| Champ | Ce qu'il fait |
+| --- | --- |
+| **Signal de vie** | Nombre de secondes entre deux lignes d'état. `0` le désactive. |
+| **Niveau de journalisation** | `INFO` pour tous les jours. `DEBUG` journalise chaque message qui arrive, pour le diagnostic seulement. |
+| **Tout surveiller** | Compte tous les topics du broker, pas seulement ceux de cet appareil. Répond à la question de savoir ce qui publie d'autre. |
+| **Topic d'état** | Là où le signal de vie est publié. Laissez vide pour la valeur par défaut, `<stack name>/middleware/status`. |
+
+Le signal de vie va dans le journal du service et sur le topic d'état. Le
+tableau de bord peut donc le lire sans terminal.
+
+:::tip[Laissez le signal de vie activé]
+Soixante secondes ne coûtent rien. C'est la différence entre savoir qu'un
+appareil silencieux va bien et le deviner.
+:::
