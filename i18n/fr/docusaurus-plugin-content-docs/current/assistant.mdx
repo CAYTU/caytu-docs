@@ -1,0 +1,148 @@
+---
+sidebar_position: 13
+title: L'assistant
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# L'assistant
+
+<p className="lede">Chaque tableau de bord a un assistant dans le coin, qui peut lire cet appareil et, avec votre accord, le modifier. C'est la seule page de cette documentation à laquelle vous pouvez aussi simplement poser la question.</p>
+
+Le bouton en forme d'étoile, en bas à droite de chaque page, l'ouvre. Posez votre
+question avec vos mots : pourquoi rien n'est diffusé, si la licence est active,
+ce qui occupe le port 1883, pourquoi le broker ne démarre pas.
+
+<img src={useBaseUrl('/img/screens/assistant-chat.png')} alt="L'assistant répond à une question sur une caméra" />
+
+Il ne répond pas de mémoire. Il va voir : les conteneurs, les journaux des
+services, la configuration, les caméras découvertes, les appareils Zigbee, les
+passerelles, la licence, les ports, les mises à jour en attente. La réponse
+ci-dessus vient de la lecture de l'état des flux de cet appareil, pas d'une
+description de ce qui pourrait ne pas aller.
+
+## Il peut agir, et il demande d'abord
+
+Chaque outil dont il dispose déclare ce qu'il fait à l'appareil.
+
+| Risque | Ce qui se passe |
+| --- | --- |
+| **Lecture** | S'exécute tout de suite. Regarder quelque chose ne change rien. |
+| **Sûr** | Une modification que vous pouvez voir et annuler dans le tableau de bord, sans aucun redémarrage. |
+| **Dangereux** | Un redémarrage, une mise à jour, un identifiant, un changement de port. Mis en attente, jusqu'à votre décision. |
+
+Tout ce qui relève de la dernière ligne revient sous la forme d'une carte, avec
+la modification exacte et ce qu'elle coûte. Rien ne se passe tant que vous
+n'avez pas appuyé dessus.
+
+<img src={useBaseUrl('/img/screens/assistant-confirm.png')} alt="Une carte de confirmation qui demande de redémarrer un service" />
+
+:::note[Une carte est le seul passage]
+C'est vrai aussi pendant un appel vocal. Une modification proposée pendant que
+vous parlez apparaît à l'écran et s'approuve en appuyant, jamais en disant oui.
+:::
+
+Chaque modification qu'il fait est consignée avec l'état qu'elle a remplacé.
+**Annule ta dernière modification** est donc une vraie instruction, pas une
+excuse. Une modification de la configuration garde le fichier qu'elle a écrasé,
+un changement de port retient l'ancien port.
+
+## Les conversations sont conservées
+
+L'icône en forme d'horloge liste les conversations passées. Vous pouvez les
+rouvrir, les renommer ou les supprimer. Le plus en démarre une nouvelle. Une
+conversation mérite d'être gardée quand elle s'est terminée par une réparation :
+c'est la trace de ce qui n'allait pas et de ce qui a été fait.
+
+## Lui donner un modèle
+
+L'assistant tourne sur l'appareil, mais la réflexion se fait chez un fournisseur
+que vous choisissez et que vous payez. Ouvrez les réglages avec la roue dentée.
+
+<img src={useBaseUrl('/img/screens/assistant-settings.png')} alt="Les réglages de l'assistant" />
+
+| Champ | Ce qu'il faut mettre |
+| --- | --- |
+| **Fournisseur** | OpenAI, Google Gemini, Anthropic, OpenRouter, Groq, ou auto-hébergé |
+| **Modèle** | Les modèles listés sont ceux avec lesquels nous l'avons fait tourner. Choisissez « Autre chose » pour saisir un autre nom. |
+| **Réflexion** | **Brève** est environ deux fois plus rapide et convient aux questions sur l'appareil, car les outils font le travail. Augmentez-la pour écrire une intégration. |
+| **Clé d'API** | La vôtre. Elle reste sur l'appareil et n'est jamais renvoyée au navigateur. |
+
+:::tip[L'auto-hébergement est l'option hors ligne]
+Choisissez **Self-hosted or other** et donnez l'adresse d'un modèle qui tourne
+sur votre propre matériel. C'est la seule configuration qui continue de
+fonctionner sans internet. Sur un site isolé, c'est ce qui sépare un assistant
+d'un panneau vide.
+:::
+
+:::warning[La clé est la vôtre, la facture aussi]
+L'appareil parle au fournisseur avec votre clé. Rien ne passe par Caytu, et nous
+ne facturons rien. Une clé sans plafond de dépense reste une clé sans plafond de
+dépense.
+:::
+
+## Lui parler
+
+Un appel vocal, c'est le même assistant avec les mêmes outils. Utilisez-le quand
+vous avez les mains dans une armoire et que vous ne pouvez pas taper.
+
+<img src={useBaseUrl('/img/screens/assistant-call.gif')} alt="Un appel vocal avec l'assistant : il salue, indique quelles caméras diffusent, puis affiche une carte pour approuver une modification" />
+
+*Un vrai appel sur un appareil de démonstration, en accéléré. L'enregistrement n'a pas de son.*
+
+### Démarrer un appel
+
+1. **Ouvrez l'assistant** avec le bouton rond en bas à droite du tableau de bord.
+2. **Appuyez sur l'icône en forme d'onde** en haut du panneau. Le navigateur
+   demande l'accès au microphone la première fois. Autorisez-le.
+3. **Parlez simplement.** L'assistant vous salue en premier. La ligne sous
+   l'orbe indique s'il écoute ou s'il parle. Vous pouvez parler par-dessus lui
+   pour l'interrompre.
+4. **Appuyez sur Terminer l'appel** quand vous avez fini. Tout ce qui s'est dit
+   pendant l'appel reste dans la conversation, vous pouvez donc continuer en
+   tapant.
+
+### Ce qui se passe dans l'enregistrement
+
+1. L'assistant salue et demande ce qui ne va pas.
+2. On lui demande quelles caméras diffusent. Il vérifie l'appareil et répond.
+3. On lui demande de changer le nom de l'appareil. Il ne le change pas. Il
+   affiche une carte à l'écran et dit qu'il attend.
+4. La modification n'est faite qu'après un appui sur **Le faire**. L'assistant
+   demande ensuite de redémarrer un service pour l'appliquer, avec une deuxième
+   carte, et attend de nouveau.
+
+Dire « oui » à voix haute n'approuve jamais rien. Seul un appui le fait.
+
+### Configurer la voix
+
+<img src={useBaseUrl('/img/screens/assistant-voice.png')} alt="Les réglages de la voix" />
+
+Ouvrez les réglages de l'assistant et choisissez un moteur, **OpenAI Realtime**
+ou **Google Gemini Live**, et une voix. Prenez le moteur qui correspond à la clé
+que vous avez déjà. Si la clé de l'assistant vient de la même entreprise, la
+voix l'utilise. Sinon, ajoutez une clé vocale de l'autre entreprise.
+
+:::warning[Le microphone demande une page sécurisée]
+Les navigateurs ne donnent le microphone à une page qu'en HTTPS ou sur
+`localhost`. Si vous ouvrez le tableau de bord à l'adresse
+`http://<device-ip>:8765`, l'appel ne peut pas démarrer et l'assistant vous le
+dit. Accédez au tableau de bord par un tunnel SSH et ouvrez-le à l'adresse
+`127.0.0.1`. La saisie au clavier fonctionne dans tous les cas.
+:::
+
+Un appel a besoin d'internet, car l'audio part chez le fournisseur que vous avez
+choisi.
+
+## Ce qu'il ne fera pas
+
+Il répond sur votre appareil et sur le produit. Il ne parle pas de la façon dont
+Caytu construit ou exploite quoi que ce soit en interne, et il ne lit jamais un
+secret à voix haute : comme le tableau de bord, il peut vous dire qu'un
+identifiant est enregistré, jamais ce qu'il vaut.
+
+:::note[Le propriétaire uniquement]
+L'assistant n'est pas affiché pour les comptes limités. Quelqu'un qui doit
+seulement regarder des caméras et ouvrir des portes n'a pas de panneau capable
+de redémarrer des services.
+:::
