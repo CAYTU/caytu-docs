@@ -1,0 +1,128 @@
+---
+sidebar_position: 9
+title: Manage Zigbee devices
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Manage Zigbee devices
+
+<p className="lede">Everything about the Zigbee network on one page: control a device, group several, update firmware, and see how the network is holding together.</p>
+
+**Zigbee Devices** is in the Advanced view. It has six tabs.
+
+<div className="cy-grid cy-grid-3">
+  <div className="cy-card"><h3>Devices</h3><p>What has joined. Open one to control and maintain it.</p></div>
+  <div className="cy-card"><h3>Groups</h3><p>Several devices that switch as one.</p></div>
+  <div className="cy-card"><h3>Firmware</h3><p>Check for updates and install them.</p></div>
+  <div className="cy-card"><h3>Network map</h3><p>Which device talks to which, and how well.</p></div>
+  <div className="cy-card"><h3>Touchlink</h3><p>Reset a bulb you cannot pair any other way.</p></div>
+  <div className="cy-card"><h3>Bridge and log</h3><p>The Zigbee service itself, and what it is saying.</p></div>
+</div>
+
+Nothing here waits for **Save**. A change is sent to the device at once, and the
+page shows what the device answered.
+
+## One device
+
+Click a card to open the device.
+
+<img src={useBaseUrl('/img/screens/zigbee-device.png')} alt="A Zigbee lamp opened, showing its controls" />
+
+| Tab | What it is for |
+| --- | --- |
+| **Controls** | Everything the device can do: switch, brightness, colour, setpoint, and its readings. |
+| **Settings** | Options for this model, such as how fast a lamp fades. |
+| **Bindings** | Link it straight to another device or a group. |
+| **Reporting** | How often it reports each value. |
+| **About** | Rename it, add a note, see its model and firmware, interview it again, remove it. |
+
+The small arrow next to a control asks the device for its current value, which
+helps with a battery device that has been quiet for a while.
+
+:::tip[If a rename or a removal is refused]
+The page shows the reason the Zigbee service gave, for example a name already
+in use. A device that is switched off or out of range cannot be removed
+normally: tick **Force** to remove it anyway.
+:::
+
+## Groups
+
+A group switches several devices with one command, at the same moment, instead
+of one after another.
+
+<img src={useBaseUrl('/img/screens/zigbee-groups.png')} alt="A Zigbee group" />
+
+Type a name and press **Create group**, then open it and add members. A group
+offers the controls its members have in common, so a group of lamps has a
+brightness and a group of plugs does not.
+
+## Bindings
+
+A binding lets one device command another directly, a wall switch and a lamp for
+example. It keeps working when the Caytu device is off, because the two talk to
+each other without it.
+
+On the device's **Bindings** tab, pick the target and press **Bind**. The page
+only offers the functions both sides understand.
+
+:::note[Battery devices need waking]
+A battery switch sleeps. Press a button on it just before you bind it, or the
+request will time out.
+:::
+
+## Firmware
+
+<img src={useBaseUrl('/img/screens/zigbee-firmware.png')} alt="The firmware tab, with one update available" />
+
+**Check** asks whether a newer firmware exists. **Update** installs it and shows
+the progress.
+
+An update is slow, from ten minutes to more than an hour, and the device keeps
+working while it runs. You can leave the page. Do not unplug the device or
+restart the Zigbee service until it finishes.
+
+## Network map
+
+<img src={useBaseUrl('/img/screens/zigbee-map.png')} alt="The Zigbee network map" />
+
+**Scan** draws every device and the links between them. Green is a strong link,
+orange is fair, red is weak.
+
+Mains powered devices relay for the others. A battery sensor on a red link
+usually needs a plug or a lamp placed between it and the coordinator, not a new
+sensor.
+
+:::warning[Scanning interrupts the network]
+A scan takes up to a few minutes on a large site, and devices answer slowly
+while it runs. Do it when a pause does not matter.
+:::
+
+## Touchlink
+
+For a bulb that was paired somewhere else and will not join. Hold the device
+close to the coordinator, press **Scan**, then **Identify** to make the bulb
+blink so you know which one you found, and **Factory reset** to free it for
+pairing.
+
+## Bridge and log
+
+<img src={useBaseUrl('/img/screens/zigbee-bridge.png')} alt="The bridge details and the live log" />
+
+The top shows the Zigbee service: version, coordinator, channel. Below it is the
+live log, with a filter by level and a search.
+
+**Restart** restarts the Zigbee service only. The network is down for about a
+minute, and bindings between devices keep working meanwhile.
+
+## If something is not right
+
+| What you see | What to do |
+| --- | --- |
+| "The local broker is not connected" | The Zigbee service is not running or cannot reach the broker. Check **Services**, then [the local broker](connect). |
+| A red dot on a device | It has stopped answering. Check its battery, then its link on the network map. |
+| A switch flips back | The device did not confirm. It is out of range or off. |
+| No picture on a card | Pictures are fetched once and then kept on the device. A site with no internet shows an icon instead. |
+
+Settings for the service itself, such as the coordinator and the channel, are
+on [Add sensors](sensors).
