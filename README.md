@@ -31,8 +31,9 @@ docs/                 the documentation, served under /docs
   index.mdx           start here
   quickstart.mdx      the whole path in fifteen minutes
   create-device.md enroll.mdx license.mdx              set up
-  dashboard.mdx connect.mdx sensors.mdx cameras.mdx
-  live-view.mdx integrations.mdx middleware.mdx
+  dashboard.mdx connect.mdx sensors.mdx zigbee.mdx
+  video.mdx cameras.mdx live-view.mdx
+  integrations.mdx middleware.mdx
   assistant.mdx alerts.md people.mdx updates.mdx       configure
   robots.mdx          what differs on the robotics line
   reference/          CLI, files and ports, troubleshooting
