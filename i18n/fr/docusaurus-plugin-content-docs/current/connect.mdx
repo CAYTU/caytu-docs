@@ -1,0 +1,106 @@
+---
+sidebar_position: 7
+title: Connecter un broker
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Connecter un broker
+
+<p className="lede">Un appareil d'infrastructure intelligente parle à deux brokers : un broker local, dans l'appareil, et un broker distant, là où vont vos données.</p>
+
+## L'identité d'abord
+
+Sur **Identité**, renseignez le **Nom de l'objet (Thing Name)**. Il préfixe chaque topic que
+l'appareil publie : choisissez-le une fois et n'y touchez plus. Un nom qui
+désigne le site est le plus pratique.
+
+Tant que vous y êtes, renseignez aussi **Nom de l'appareil**. C'est le nom sous lequel
+l'appareil apparaît pour le support à distance. Par défaut, c'est le nom d'hôte
+du système, ce qui n'aide pas sur une flotte de Raspberry Pi.
+
+## Broker local
+
+<img src={useBaseUrl('/img/screens/local-broker.png')} alt="La page Broker MQTT local" />
+
+| Champ | Quoi mettre |
+| --- | --- |
+| Hôte | `mqtt-proxy` si votre installation comprend le service proxy, sinon `mqtt-broker` |
+| Port | `1883` |
+| Type d'authentification | Identifiant / Mot de passe |
+| Identifiant du broker, Mot de passe du broker | À votre choix. Le broker est configuré avec les mêmes. |
+| Préfixe des topics | Obligatoire. Tout ce que l'appareil publie en dépend. |
+| ID client | `controller` |
+
+:::warning[Vérifiez l'hôte avant de continuer]
+Si votre appareil fait tourner le service proxy, l'hôte du broker local doit
+être `mqtt-proxy`. S'il pointe ailleurs, le proxy continue de bloquer les
+capteurs de votre réseau et rien n'est jamais publié, alors que le tableau de
+bord a l'air en parfaite santé. C'est la cause la plus fréquente d'un nouveau
+site qui reste silencieux.
+:::
+
+## Broker distant
+
+<img src={useBaseUrl('/img/screens/remote-broker.png')} alt="La page Broker MQTT distant" />
+
+Deux cas, selon l'endroit où vont vos données.
+
+### Cloud, avec des certificats
+
+| Champ | Valeur |
+| --- | --- |
+| Hôte | le point d'accès MQTT de votre cloud |
+| Port | `8883` |
+| Type d'authentification | Certificat (mTLS) |
+| CA, certificat client, clé client | normalement déjà enregistrés |
+| Utiliser TLS, Vérifier le nom d'hôte | Oui |
+
+Sur un appareil enrôlé normalement, ils sont fournis pour vous et apparaissent
+déjà comme enregistrés. Les coller est la voie de réparation, pas la voie
+habituelle.
+
+### Votre propre broker, avec identifiant et mot de passe
+
+| Champ | Valeur |
+| --- | --- |
+| Hôte | le broker de votre réseau |
+| Port | `1883` |
+| Type d'authentification | Identifiant / Mot de passe |
+| Utiliser TLS | Non |
+
+:::note[Des certificats, c'est toujours du TLS]
+Choisir l'authentification par certificat active TLS, que vous l'ayez réglé ou
+non, et le port suit : 8883 avec TLS, 1883 sans.
+:::
+
+## Mode de diffusion (streaming)
+
+Il se trouve sur la page **Contrôleur**, et il décide de ce qui sort réellement
+de l'appareil.
+
+| Réglage | Ce qui se passe |
+| --- | --- |
+| **Désactivé** | Une mesure n'est transmise que si l'autre côté s'est abonné à ce topic. |
+| **Activé** | Tout ce que l'appareil lit est envoyé. |
+
+**Désactivé** convient à une plateforme cloud qui s'abonne déjà à ce qu'elle veut.
+**Activé** est ce qu'il vous faut avec votre propre broker, où personne ne s'abonne
+et où Désactivé voudrait dire que rien n'arrive.
+
+Se tromper ici est la deuxième cause la plus fréquente d'un site qui a l'air
+sain et ne livre rien.
+
+## Vérifier que les données circulent
+
+Observez le broker local pendant une minute et comptez ce qui se répète :
+
+```bash
+mosquitto_sub -h 127.0.0.1 -p 1883 -u USER -P PASS -t '#' -v -W 60 \
+  | awk '{print $1}' | sort | uniq -c | sort -rn | head
+```
+
+Un topic qui apparaît **une seule fois** est un message conservé que le broker
+vous a remis de toute façon. Les topics qui **se répètent** sont du trafic en
+direct. Si tous les compteurs sont à 1, rien ne publie. Faites ensuite la même
+chose sur votre broker distant : la différence, c'est ce qui ne passe pas.
