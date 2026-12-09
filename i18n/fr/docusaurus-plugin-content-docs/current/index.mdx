@@ -1,0 +1,62 @@
+---
+sidebar_position: 1
+slug: /
+title: Commencer ici
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Commencer ici
+
+<p className="lede">Caytu tourne sur votre matériel. Un Raspberry Pi dans un bâtiment, un boîtier industriel sur un site, ou un robot. Voici comment en connecter un et le configurer.</p>
+
+## Le parcours
+
+<div className="cy-grid cy-grid-2">
+  <a className="cy-card" href="quickstart"><span className="cy-step">1</span><h3>Démarrage rapide</h3><p>Tout le parcours de bout en bout, en une quinzaine de minutes.</p></a>
+  <a className="cy-card" href="create-device"><span className="cy-step">2</span><h3>Créer l'appareil</h3><p>Ajoutez-le sur la plateforme, copiez le lien d'enrôlement.</p></a>
+  <a className="cy-card" href="enroll"><span className="cy-step">3</span><h3>L'enrôler</h3><p>Une commande sur l'appareil. Elle installe tout.</p></a>
+  <a className="cy-card" href="license"><span className="cy-step">4</span><h3>Activer la licence</h3><p>La clé de votre organisation, puis le jeton de licence.</p></a>
+</div>
+
+## Deux types d'appareils
+
+Même plateforme, même installateur, même tableau de bord. Ils diffèrent par ce qu'ils font tourner.
+
+<div className="cy-grid cy-grid-2">
+  <div className="cy-card cy-card--media">
+    <div className="cy-media" style={{backgroundImage: `url(${useBaseUrl('/img/product/iot-farm.webp')})`}}></div>
+    <h3>Infrastructure intelligente</h3>
+    <p>Un Raspberry Pi ou une passerelle industrielle, qui lit des capteurs Zigbee, des caméras, des alarmes et des compteurs. Les commandes commencent par <code>caytu iot</code>. Ces pages en parlent.</p>
+  </div>
+  <div className="cy-card cy-card--media">
+    <div className="cy-media cy-media--contain" style={{backgroundImage: `url(${useBaseUrl('/img/product/sito-e.webp')})`}}></div>
+    <h3>Robotique</h3>
+    <p>Un robot mobile avec ROS 2 et un broker MQTT. Les commandes commencent par <code>caytu robot</code>. Commencez par <a href="robots">Installer un robot</a>.</p>
+  </div>
+</div>
+
+## Ce qu'il vous faut
+
+<div className="need">
+  <span className="chip">Une fiche d'appareil sur la plateforme</span>
+  <span className="chip">Le lien d'enrôlement</span>
+  <span className="chip">Un jeton de licence</span>
+  <span className="chip">La clé de votre organisation</span>
+</div>
+
+Sur l'appareil : Linux 64 bits (glibc 2.28 ou plus récent), un accès root et une
+connexion internet. Un Raspberry Pi doit tourner avec un système 64 bits.
+
+## Bon à savoir
+
+**Vous ne manipulez jamais de clés cloud.** L'appareil s'authentifie avec un
+jeton qu'il reçoit à l'enrôlement, et la plateforme s'occupe du reste.
+
+**Les réglages et les secrets sont séparés.** Le tableau de bord écrit les
+réglages dans un fichier de configuration. Les mots de passe, les jetons et les
+clés n'y sont pas écrits, et rien ne vous les réaffiche.
+
+**Vos réglages survivent aux mises à jour.** Les brokers, les topics, les
+planifications et les caméras sont à vous. Un nouveau déploiement depuis la
+plateforme ne les écrase pas.
