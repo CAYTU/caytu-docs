@@ -1,0 +1,81 @@
+---
+sidebar_position: 9
+title: How video works
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# How video works
+
+<p className="lede">The device pulls each camera once, then hands that one picture to everyone who wants it: the dashboard, a remote viewer, another program, a streaming service.</p>
+
+<div className="cy-grid cy-grid-3">
+  <div className="cy-card"><span className="cy-step">1</span><h3>Cameras come in</h3><p>IP cameras found on the network, cameras you add by address, USB cameras plugged into the device.</p></div>
+  <div className="cy-card"><span className="cy-step">2</span><h3>The device pulls each once</h3><p>The media service connects to a camera when somebody asks for it and drops it when nobody is watching.</p></div>
+  <div className="cy-card"><span className="cy-step">3</span><h3>Everyone watches from it</h3><p>Live View, remote viewers, restream links for other software, and Publish for streaming services.</p></div>
+</div>
+
+That is why ten people watching one camera cost the camera the same as one.
+
+## Which page does what
+
+Everything is under **Stream** in the Advanced view, except Live View, which is
+in both views.
+
+| You want to | Page | Read |
+| --- | --- | --- |
+| Get a camera onto the device | **Find Cameras**, **Remote Cameras**, **USB Camera** | [Add cameras](cameras) |
+| Watch in the browser | **Live View** | [Watch and publish](live-view) |
+| Watch from away from the site | **Stream**, WebRTC Backend | [Where viewers connect](live-view#where-viewers-connect) |
+| Feed a recorder, VLC or another program | **Remote Cameras**, the restream button | [Use a camera in another program](live-view#use-a-camera-in-another-program) |
+| Send a camera to YouTube or similar | **Publish** | [Publish a camera](live-view#publish-a-camera-to-the-internet) |
+| See whether it is working | **Stream Status** | [Is it running](live-view#is-it-running) |
+
+## The settings that matter
+
+<img src={useBaseUrl('/img/screens/stream.png')} alt="The Stream page" />
+
+Two choices on the **Stream** page shape everything else.
+
+| Setting | Choose | Why |
+| --- | --- | --- |
+| **Media Producer** | **Unified** | Takes every camera type and serves several formats at once. Native is the older path, RTSP and RTMP only. |
+| **WebRTC Backend** | **Auto** | Remote viewers go through AWS when the device is enrolled for it, otherwise through your own server. |
+
+The rest you will rarely touch:
+
+| Setting | What it is |
+| --- | --- |
+| **Channel Name** | The prefix the device streams under. It must start with the device's thing name. |
+| **Camera Publish Rate** | How often, in seconds, the device looks for cameras and reports the list. |
+| **Role Alias**, **Credential Endpoint** | Filled in when the device is enrolled, and used for remote viewing through AWS. Leave them. |
+| **Queue Name** | Internal. Leave the default. |
+| **Signaling URL**, **Client ID**, **TURN** | Only for the Local backend. See [where viewers connect](live-view#where-viewers-connect). |
+
+:::note[Save, then restart]
+A change on this page takes effect when the media service restarts. Save, then
+restart it from **Services**.
+:::
+
+## What it costs the device
+
+- **Watching is free when nobody watches.** A camera is only pulled while a tile, a link or a publish destination is using it.
+- **Copying is cheap, converting is not.** When the viewer can take the camera's own format, the device passes it through. When it cannot, the device converts, and that is CPU.
+- **H.264 from the camera avoids most converting.** If a camera offers both H.264 and H.265, set it to H.264 unless you know every viewer takes H.265.
+
+## Ports
+
+| Port | What listens |
+| --- | --- |
+| 1984 | The player and the restream links |
+| 8554 | RTSP, for recorders and desktop players |
+| 8555 | WebRTC media |
+
+:::warning[These links carry no login]
+Anyone who can reach the device on these ports can watch. Dashboard accounts
+limit what a person sees in the dashboard, not who can open a stream address.
+Keep the device on a network you trust, and do not forward these ports to the
+internet. For viewers away from the site, use the WebRTC backend instead.
+:::
+
+Next: [add cameras](cameras).
