@@ -137,7 +137,7 @@ function Lanes(): ReactNode {
         <div className="lane lane--flip">
           <div>
             <div className="shot">
-              <img src={useBaseUrl("/img/screens/home-simple.png")} alt={d.shotAlt} />
+              <img src={useBaseUrl(d.shot)} alt={d.shotAlt} />
             </div>
           </div>
           <div>
