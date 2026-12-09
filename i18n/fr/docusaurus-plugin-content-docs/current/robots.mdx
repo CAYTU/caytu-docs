@@ -1,0 +1,92 @@
+---
+sidebar_position: 17
+title: Configurer un robot
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Configurer un robot
+
+<p className="lede">Même plateforme, même installateur, même tableau de bord. Un arbre de réglages plus court et un seul broker au lieu de deux.</p>
+
+<img src={useBaseUrl('/img/screens/robot-dashboard.png')} alt="Le tableau de bord du robot" />
+
+## Comme n'importe quel appareil
+
+[Créez-le sur la plateforme](create-device), [lancez le lien
+d'enrôlement](enroll), [activez la licence](license), puis [ouvrez le
+tableau de bord](dashboard) et choisissez un mot de passe.
+
+Choisissez **robotics** comme gamme de produits quand vous créez l'appareil. Le
+script d'enrôlement fait le reste, y compris l'installation de ROS 2, qui est la
+partie lente d'une première exécution.
+
+```bash
+sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
+```
+
+## Ce qui est différent
+
+| | Infrastructure intelligente | Robotique |
+| --- | --- | --- |
+| Commandes | `caytu iot …` | `caytu robot …` |
+| Installation en plus | Docker | Docker et ROS 2 |
+| Brokers | Local et distant | Un seul |
+| Tableau de bord | L'arbre complet | Identité, Licence, Mises à jour, Broker, Topics, Flux |
+
+## Le configurer
+
+### Identité
+
+**Client / Nom de l'objet (Thing Name)**, par exemple `caytu-robot-01`. Il
+identifie le robot et sert de préfixe à ses topics.
+
+### Broker MQTT
+
+| Champ | Remarques |
+| --- | --- |
+| Hôte, Port | 8883 avec TLS, 1883 sans |
+| Type d'authentification | Certificat, identifiant et mot de passe, ou aucune |
+| Identifiants | Enregistrés, jamais réaffichés |
+| QoS, Keepalive | 1 et 60 conviennent à la plupart des robots |
+| Reconnexion automatique | Oui. Augmentez le délai maximal sur une liaison instable. |
+
+L'authentification par certificat active TLS d'elle-même.
+
+### Topics
+
+| Champ | Exemple |
+| --- | --- |
+| Mode | `publish`, `subscribe` ou `both` |
+| Topic d'abonnement | `robot/command` |
+| Topic de publication | `robot/telemetry` |
+
+Un robot qui ne fait que remonter des données utilise `publish`. Un robot qui
+reçoit des commandes utilise `both`, et le topic d'abonnement doit correspondre
+à celui qu'utilise l'émetteur.
+
+### Vidéo
+
+| Champ | Remarques |
+| --- | --- |
+| Canal de diffusion | Le canal de signalisation de ce robot |
+| Topic d'image | Le topic ROS 2 que lit le service de diffusion, par exemple `camera_front/image_raw` |
+
+C'est un topic ROS 2, pas un topic MQTT. Récupérez-le sur le robot :
+
+```bash
+ros2 topic list | grep image
+```
+
+### Réseau
+
+Les réglages DDS, sous Avancé. N'y touchez pas, sauf si deux robots sur un même
+réseau se découvrent alors qu'ils ne le devraient pas.
+
+## Vérifier
+
+```bash
+caytu auth whoami
+caytu license status --config /etc/caytu/robot/config.yaml
+caytu robot config validate
+```
