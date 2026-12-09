@@ -1,0 +1,126 @@
+---
+sidebar_position: 10
+title: Regarder et diffuser
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Regarder et diffuser
+
+<p className="lede">La Vue en direct lit les caméras que l'appareil connaît, dans le navigateur, sans rien installer. La rediffusion en confie une à un autre programme. Publication en envoie une vers Internet.</p>
+
+## Vue en direct
+
+Chaque caméra trouvée par l'appareil est un bouton. Appuyez sur l'un d'eux et
+une tuile s'ouvre.
+
+<img src={useBaseUrl('/img/screens/live-view-picker.png')} alt="Le sélecteur de caméras de la Vue en direct" />
+
+Ouvrez-en autant que vous voulez en regarder à la fois. La vidéo est servie par
+l'appareil lui-même. Sur le réseau local, elle reste donc rapide et continue de
+fonctionner quand Internet est coupé.
+
+<img src={useBaseUrl('/img/screens/live-view.png')} alt="Trois caméras ouvertes dans la Vue en direct" />
+
+Chaque tuile a un bouton plein écran et un bouton fermer. Fermer une tuile coupe
+la connexion, et l'appareil arrête de lire cette caméra : regarder ne coûte rien
+quand personne ne regarde.
+
+:::note[La Vue en direct est dans les deux vues]
+C'est l'une des cinq pages que garde la vue Simple. Un opérateur qui ne doit
+jamais voir les réglages peut donc quand même regarder les caméras.
+:::
+
+## Où se connectent les spectateurs \{#where-viewers-connect}
+
+**Backend WebRTC**, sur la page **Flux**, décide comment un spectateur atteint
+la vidéo.
+
+| Réglage | Ce que cela veut dire |
+| --- | --- |
+| **Auto** | Utilise AWS quand les certificats de l'appareil sont complets, sinon le mode local. C'est la valeur par défaut. |
+| **AWS KVS** | Les spectateurs se connectent par Amazon Kinesis Video Streams. Fonctionne de partout, sans port entrant. |
+| **Local** | Votre propre serveur de signalisation. Rien ne sort de votre réseau. |
+
+Local demande une **URL de signalisation**, soit l'hôte et le port de ce
+serveur. Une **URL TURN** n'est nécessaire que si les spectateurs et l'appareil
+ne peuvent pas se joindre directement, entre deux réseaux de bureaux par
+exemple.
+
+:::warning[La durée de vie de l'identifiant TURN n'est pas un petit nombre]
+Quand TURN fonctionne avec un secret partagé, les producteurs redémarrent à la
+moitié de cet intervalle pour prendre de nouveaux identifiants, et chaque
+redémarrage coupe ceux qui regardent. Gardez-la longue.
+:::
+
+## Le nom du canal
+
+**Nom du canal** est le préfixe sous lequel l'appareil diffuse, et il doit
+commencer par le nom de l'objet (thing name). Un appareil est autorisé sur ses
+propres canaux `<thing>_channel_*` et sur rien d'autre. Un canal qui ne commence
+pas ainsi sera simplement refusé.
+
+## Utiliser une caméra dans un autre programme \{#use-a-camera-in-another-program}
+
+Un enregistreur, VLC, un mur d'écrans ou votre propre logiciel peut prendre une
+caméra depuis l'appareil plutôt que depuis la caméra elle-même. Dans **Caméras
+distantes**, appuyez sur le bouton de rediffusion sur la ligne d'une caméra.
+
+<img src={useBaseUrl('/img/screens/restream.png')} alt="Les liens de rediffusion d'une caméra" />
+
+Chaque ligne est la même caméra dans un format différent. Copiez celle que votre
+programme demande.
+
+| Vous utilisez | Prenez |
+| --- | --- |
+| Un navigateur, pour vérifier que la caméra fonctionne | **Lecteur** |
+| Un enregistreur, VLC ou ffmpeg | **RTSP** |
+| Votre propre page web | **WebRTC** pour le délai le plus faible, **HLS** pour la compatibilité la plus large |
+| Une vignette ou l'image d'une alerte | **Instantané** |
+
+La caméra n'est toujours lue qu'une seule fois, quel que soit le nombre de liens
+utilisés. Un format que la caméra ne produit pas elle-même est converti sur
+l'appareil, ce qui consomme du CPU. Le MJPEG est toujours converti, c'est donc
+le plus coûteux.
+
+:::warning[Aucune authentification sur ces liens]
+Ils fonctionnent pour toute personne du réseau qui a l'adresse. Voir
+[les ports](video#ports) avant d'en partager un.
+:::
+
+## Publier une caméra sur Internet \{#publish-a-camera-to-the-internet}
+
+**Publication** envoie une caméra vers un service de diffusion, en continu.
+
+<img src={useBaseUrl('/img/screens/publish.png')} alt="La page Publication" />
+
+Appuyez sur **Ajouter une destination**, choisissez la caméra et le service, et
+collez la clé que le service vous a donnée.
+
+<img src={useBaseUrl('/img/screens/publish-add.png')} alt="Ajout d'une destination de publication" />
+
+| Service | Ce qu'il vous faut |
+| --- | --- |
+| YouTube Live, Twitch, Facebook Live, Telegram | Une clé de flux. L'adresse du serveur est remplie pour vous. |
+| RTMP personnalisé | Une URL de serveur et une clé |
+| Apple Home | Un code d'appairage à 8 chiffres, saisi une fois dans l'app Maison |
+
+**Vidéo** décide si l'appareil convertit le flux. Laissez-le sur **Envoyer tel
+quel** quand vous le pouvez : convertir consomme du CPU sur l'appareil, et ce
+n'est nécessaire que si la caméra produit du H.265 et que le service veut du
+H.264.
+
+Les clés de flux sont gardées à part des réglages, comme tous les autres
+secrets. La publication demande que Producteur média soit sur **Unifié**.
+
+## Est-ce que ça tourne \{#is-it-running}
+
+**État des flux** est la page qui répond à cette question : chaque canal, s'il
+tourne, et combien de fois il a redémarré.
+
+<img src={useBaseUrl('/img/screens/stream-status.png')} alt="État des flux" />
+
+Un compteur de redémarrages qui grimpe sur un seul canal, c'est une caméra qui
+décroche sans cesse, pas un problème de l'appareil. Un canal marqué **maximum
+atteint** a abandonné. Il faut alors redémarrer le service média depuis
+**Services**.
