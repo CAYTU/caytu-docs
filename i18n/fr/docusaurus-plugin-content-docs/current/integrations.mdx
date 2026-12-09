@@ -1,0 +1,127 @@
+---
+sidebar_position: 11
+title: Passerelles
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Passerelles
+
+<p className="lede">Une passerelle amène sur l'appareil un équipement que vous possédez déjà : centrales d'alarme, contrôleurs de porte, moniteurs de batterie, compteurs. Chacune est un petit conteneur qui parle le protocole de l'équipement d'un côté et le broker de l'appareil de l'autre.</p>
+
+## Ce qui est disponible
+
+| Passerelle | Se connecte à | Par |
+| --- | --- | --- |
+| **Victron SmartShunt** | Un moniteur de batterie | Bluetooth |
+| **Alarme Ajax** | Un hub ou un compte d'alarme | L'API Ajax |
+| **Centrale HikVision AX** | Une centrale d'alarme | ISAPI et SIA |
+| **Contrôleur d'accès HikVision** | Un contrôleur de porte DS-K26xx | ISAPI, en sortie |
+| **Concentrateur de compteurs DLMS** | Un groupe de concentrateurs de compteurs | DLMS, en entrée |
+
+## Une instance par équipement
+
+Deux moniteurs de batterie, ce sont deux instances Victron. Trois
+concentrateurs, ce sont trois instances DLMS. Chaque instance est son propre
+conteneur, avec ses propres réglages, démarré et arrêté séparément.
+
+Rien ne tourne tant que vous n'avez pas créé une instance et que vous ne l'avez
+pas déployée.
+
+## En ajouter une
+
+Ouvrez la page de la passerelle et appuyez sur **Nouvelle instance**. Vous
+obtenez une entrée dans la liste, un nom que vous pouvez changer, et les
+réglages de ce type.
+
+<img src={useBaseUrl('/img/screens/bridges-victron.png')} alt="Une instance de passerelle Victron" />
+
+1. **Nommez-la.** Le nom devient le nom de projet du conteneur. Gardez-le court
+   et dites où se trouve l'équipement : `shunt-main`, pas `bridge-2`.
+2. **Remplissez les réglages.** Adresse, identifiants, fréquence de lecture.
+3. **Stockez les secrets.** Les clés et les mots de passe ont leur propre
+   bouton **Stocker** et sont gardés à part du reste des réglages. Un secret
+   vous montre s'il est défini, jamais ce qu'il est.
+4. **Enregistrer**, puis **Déployer**.
+
+**Déployer** télécharge l'image et démarre le conteneur. Ensuite, l'instance se
+gère depuis la page **Services**, comme tout le reste : arrêt, redémarrage,
+journaux.
+
+:::note[Enregistrer et Déployer sont deux étapes]
+Enregistrer écrit la configuration. Déployer fait en sorte qu'un conteneur y
+corresponde. Une instance qui affiche **Non déployé** est configurée et ne
+tourne pas.
+:::
+
+## Plusieurs du même type
+
+Ajoutez une instance pour chacun. Le seul point qui demande de l'attention, ce
+sont les ports.
+
+<img src={useBaseUrl('/img/screens/bridges-dlms.png')} alt="Deux instances DLMS" />
+
+:::warning[Donnez à chaque écoute son propre port]
+Les passerelles qui attendent une connexion entrante, la centrale HikVision AX
+et DLMS, occupent un port sur l'appareil. Deux instances sur le même port ne
+démarreront pas toutes les deux. Changez le **Port d'écoute** de la deuxième
+instance avant de la déployer.
+:::
+
+Les passerelles qui appellent vers l'extérieur, Victron en Bluetooth, Ajax par
+l'API, et le contrôleur d'accès par son flux d'événements sortant, n'ont besoin
+d'aucun port et d'aucune ouverture dans votre pare-feu.
+
+## Portes
+
+Une instance de contrôleur d'accès HikVision ressemble à n'importe quelle autre
+passerelle.
+
+<img src={useBaseUrl('/img/screens/bridges-acs.png')} alt="Une instance de contrôleur d'accès HikVision" />
+
+Donnez-lui l'URL du contrôleur, le compte, et le nombre de portes. Les
+événements arrivent par une connexion sortante que la passerelle ouvre
+elle-même. Il n'y a donc rien à rediriger en entrée.
+
+Une fois qu'elle tourne, une page **Portes** apparaît dans le tableau de bord.
+
+| Commande | Ce qu'elle fait |
+| --- | --- |
+| **OUVRIR** | Déverrouille pendant la durée configurée pour la porte |
+| **MAINTENIR OUVERTE** | Garde la porte ouverte jusqu'à ce que vous changiez |
+| **MAINTENIR VERROUILLÉE** | Garde la porte verrouillée jusqu'à ce que vous changiez |
+| **FERMER** | Retour à la normale |
+
+Vous pouvez aussi y enrôler des cartes et définir des codes PIN. Une carte peut
+être normale, soumise aux droits d'accès et aux horaires des portes, ou être
+une carte maître qui ouvre tout.
+
+:::note[Un seul numéro d'employé par personne]
+Chaque contrôleur garde sa propre liste de personnes. Enrôler quelqu'un envoie
+donc un enrôlement par contrôleur. Les événements ne portent que le numéro
+d'employé. Utilisez le même numéro pour la même personne partout, sinon vous ne
+pourrez pas la suivre d'une porte à l'autre.
+:::
+
+## Depuis un terminal
+
+Le tableau de bord est le chemin le plus simple. La même chose en ligne de
+commande :
+
+```bash
+caytu iot bridges list                      # every configured instance, and its state
+sudo caytu iot bridges up                   # start them all
+sudo caytu iot bridges up victron           # only the Victron ones
+sudo caytu iot bridges up dlms -i concentrator-north
+sudo caytu iot bridges down victron         # stop them
+caytu iot bridges up --dry-run              # print the commands, run nothing
+```
+
+Chaque instance est un projet compose séparé. C'est pourquoi on peut en
+redémarrer une sans toucher aux autres.
+
+## Garder les passerelles à jour
+
+Les passerelles se mettent à jour à leur propre rythme, séparément du reste de
+l'appareil. Chacune affiche sa version sur la page [Mises à jour](updates), et
+se met à jour individuellement.
