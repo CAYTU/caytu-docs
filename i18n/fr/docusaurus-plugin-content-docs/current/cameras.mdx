@@ -1,0 +1,123 @@
+---
+sidebar_position: 9
+title: Ajouter des caméras
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Ajouter des caméras
+
+<p className="lede">L'appareil trouve les caméras de son réseau, vous leur donnez un nom, et elles apparaissent dans la Vue en direct. Les caméras qu'il ne trouve pas s'ajoutent à la main.</p>
+
+Vous découvrez la vidéo sur l'appareil ? [Comment marche la vidéo](video) donne
+l'essentiel en deux minutes.
+
+## D'abord, choisir le producteur
+
+Un seul réglage décide des types de caméra que l'appareil peut accepter. C'est
+**Producteur média**, sur la page **Flux**.
+
+<div className="cy-grid cy-grid-2">
+  <div className="cy-card">
+    <h3>Unifié</h3>
+    <p>Le choix par défaut, et celui à garder. Accepte ONVIF, RTSP, RTMP, HTTP, les enregistreurs DVR, Hikvision ISAPI, Tapo, VIGI, Kasa, DoorBird, GoPro, l'USB et les clouds des fabricants. Une même caméra peut être regardée et publiée dans plusieurs formats en même temps.</p>
+  </div>
+  <div className="cy-card">
+    <h3>Natif</h3>
+    <p>L'ancienne voie, plus réduite. Accepte seulement <code>rtsp</code>, <code>rtsps</code>, <code>rtmp</code> et <code>rtmps</code>, avec un seul format en sortie. Rien de la page Publication ne fonctionne avec lui.</p>
+  </div>
+</div>
+
+<img src={useBaseUrl('/img/screens/stream.png')} alt="La page Flux, avec Producteur média réglé sur Unifié" />
+
+:::note[Le changer demande un redémarrage]
+Enregistrez la page, puis redémarrez le service média depuis **Services**. Tant
+que ce n'est pas fait, l'appareil utilise encore le producteur avec lequel il a
+démarré.
+:::
+
+## Trouver ce qui est sur le réseau
+
+**Trouver des caméras** envoie une sonde de découverte sur le réseau local. La
+plupart des caméras IP y répondent, quelle que soit la marque. Ce qui répond est
+ajouté sous **Caméras IP**, et c'est là que l'appareil les recherche ensuite de
+lui-même.
+
+<img src={useBaseUrl('/img/screens/find-cameras.png')} alt="La page Trouver des caméras" />
+
+Les identifiants sont facultatifs pour la recherche, et nécessaires pour ajouter
+une caméra. Si rien n'apparaît, vérifiez que la caméra est joignable depuis
+l'appareil lui-même, pas seulement depuis votre ordinateur.
+
+## Leur donner un nom
+
+**État des flux** liste tout ce qui a été détecté, IP et USB, avec un bouton
+**Renommer** à côté de chaque caméra.
+
+<img src={useBaseUrl('/img/screens/stream-status.png')} alt="État des flux, avec la liste des caméras détectées" />
+
+Le nom n'est pas qu'une étiquette. C'est aussi le canal sur lequel la caméra est
+publiée. Renommer une caméra redémarre donc ce seul flux et laisse les autres
+tranquilles.
+
+:::tip[Nommez-les le jour où elles sont trouvées]
+`front-gate` et `cold-room` se lisent bien dans une alerte à deux heures du
+matin. Une rangée d'adresses ONVIF, non.
+:::
+
+## Les caméras que la découverte ne voit pas
+
+Une caméra sur un autre sous-réseau, derrière un enregistreur ou sur le cloud
+d'un fabricant ne répondra jamais à une sonde. Ajoutez-la sous **Caméras
+distantes**.
+
+<img src={useBaseUrl('/img/screens/remote-cameras.png')} alt="La page Caméras distantes" />
+
+Appuyez sur **Ajouter une caméra distante**, choisissez le **Type de caméra** le
+plus proche, et le formulaire remplit la forme de l'URL et l'indication propres
+à ce type.
+
+<img src={useBaseUrl('/img/screens/remote-camera-add.png')} alt="Ajout d'une caméra distante" />
+
+| Champ | Ce qu'il faut mettre |
+| --- | --- |
+| **Nom** | Unique. C'est ce que vous verrez partout ailleurs. |
+| **Type de caméra** | Le plus proche. Il fixe la forme de l'URL et les indications. |
+| **URL du flux** | L'adresse, avec les identifiants dedans si la caméra en demande |
+| **Canal** | Facultatif. Laissé vide, il est déduit du canal de diffusion et du nom. |
+| **Pièce** | Facultatif. Fixe le topic MQTT sous lequel la caméra publie. |
+
+**Tester** essaie l'URL depuis l'appareil avant de l'enregistrer. C'est plus
+rapide que d'enregistrer puis de regarder une tuile rester noire.
+
+:::tip[ONVIF avant RTSP]
+Avec Unifié, préférez **Caméra ONVIF** à un chemin RTSP écrit à la main :
+l'appareil demande à la caméra sa propre URL de flux. Il n'y a donc aucun chemin
+de fabricant à chercher, et rien à corriger quand le firmware le change.
+:::
+
+## Caméras USB
+
+Branchez-la. Elle est trouvée d'elle-même et listée sous **Caméras USB
+détectées**. La page **Caméra USB** ne contient que les valeurs par défaut
+utilisées quand la caméra n'annonce pas les siennes.
+
+<img src={useBaseUrl('/img/screens/usb-camera.png')} alt="La page Caméra USB" />
+
+Une caméra USB est identifiée par un chemin matériel stable. Elle survit donc à
+un redémarrage, même si Linux renumérote `/dev/video*`.
+
+## Si une caméra reste noire
+
+1. Vérifiez l'URL du flux depuis l'appareil lui-même : `ffprobe rtsp://…`. Les
+   identifiants dans l'URL sont la cause habituelle.
+2. Regardez **État des flux**. S'il indique que le service de flux est
+   injoignable, le service média ne tourne pas.
+3. Sur la page **Flux**, le nom du canal doit commencer par le nom de l'objet
+   (thing name) de l'appareil. Un appareil n'a le droit de publier que sur ses
+   propres canaux.
+4. Si le type de caméra est autre chose que RTSP ou RTMP, vérifiez que
+   Producteur média est sur **Unifié**, et que le service a été redémarré après
+   ce réglage.
+
+Ensuite : [les regarder et les publier](live-view).
