@@ -1,0 +1,131 @@
+---
+sidebar_position: 9
+title: Gérer les appareils Zigbee
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Gérer les appareils Zigbee
+
+<p className="lede">Tout ce qui concerne le réseau Zigbee sur une seule page : commander un appareil, en regrouper plusieurs, mettre à jour le firmware et voir comment le réseau tient.</p>
+
+**Appareils Zigbee** se trouve dans la vue Avancé. La page a six onglets.
+
+<div className="cy-grid cy-grid-3">
+  <div className="cy-card"><h3>Appareils</h3><p>Ce qui a rejoint le réseau. Ouvrez un appareil pour le commander et l'entretenir.</p></div>
+  <div className="cy-card"><h3>Groupes</h3><p>Plusieurs appareils qui commutent comme un seul.</p></div>
+  <div className="cy-card"><h3>Firmware</h3><p>Vérifier les mises à jour et les installer.</p></div>
+  <div className="cy-card"><h3>Carte du réseau</h3><p>Quel appareil parle à quel autre, et avec quelle qualité.</p></div>
+  <div className="cy-card"><h3>Touchlink</h3><p>Réinitialiser une ampoule impossible à appairer autrement.</p></div>
+  <div className="cy-card"><h3>Passerelle et journal</h3><p>Le service Zigbee lui-même, et ce qu'il dit.</p></div>
+</div>
+
+Ici, rien n'attend **Enregistrer**. Un changement est envoyé à l'appareil
+aussitôt, et la page montre ce que l'appareil a répondu.
+
+## Un appareil
+
+Cliquez sur une carte pour ouvrir l'appareil.
+
+<img src={useBaseUrl('/img/screens/zigbee-device.png')} alt="Une lampe Zigbee ouverte, avec ses commandes" />
+
+| Onglet | À quoi il sert |
+| --- | --- |
+| **Commandes** | Tout ce que l'appareil sait faire : marche et arrêt, luminosité, couleur, consigne, et ses mesures. |
+| **Réglages** | Les options de ce modèle, par exemple la vitesse de variation d'une lampe. |
+| **Liaisons** | Le relier directement à un autre appareil ou à un groupe. |
+| **Rapports** | À quelle fréquence il rapporte chaque valeur. |
+| **À propos** | Le renommer, ajouter une note, voir son modèle et son firmware, l'interroger de nouveau, le retirer. |
+
+La petite flèche à côté d'une commande demande à l'appareil sa valeur actuelle.
+C'est utile pour un appareil sur pile resté silencieux un moment.
+
+:::tip[Si un renommage ou un retrait est refusé]
+La page affiche la raison donnée par le service Zigbee, par exemple un nom déjà
+utilisé. Un appareil éteint ou hors de portée ne peut pas être retiré
+normalement : cochez **Forcer** pour le retirer quand même.
+:::
+
+## Groupes
+
+Un groupe commute plusieurs appareils avec une seule commande, au même instant,
+au lieu de l'un après l'autre.
+
+<img src={useBaseUrl('/img/screens/zigbee-groups.png')} alt="Un groupe Zigbee" />
+
+Saisissez un nom et appuyez sur **Créer un groupe**, puis ouvrez-le et ajoutez
+des membres. Un groupe propose les commandes que ses membres ont en commun. Un
+groupe de lampes a donc une luminosité, un groupe de prises n'en a pas.
+
+## Liaisons
+
+Une liaison permet à un appareil d'en commander un autre directement, un
+interrupteur mural et une lampe par exemple. Elle continue de fonctionner quand
+l'appareil Caytu est éteint, car les deux se parlent sans lui.
+
+Dans l'onglet **Liaisons** de l'appareil, choisissez la cible et appuyez sur
+**Lier**. La page ne propose que les fonctions comprises des deux côtés.
+
+:::note[Les appareils sur pile doivent être réveillés]
+Un interrupteur sur pile dort. Appuyez sur l'un de ses boutons juste avant de
+le lier, sinon la demande expirera.
+:::
+
+## Firmware
+
+<img src={useBaseUrl('/img/screens/zigbee-firmware.png')} alt="L'onglet Firmware, avec une mise à jour disponible" />
+
+**Vérifier** demande s'il existe un firmware plus récent. **Mettre à jour**
+l'installe et affiche la progression.
+
+Une mise à jour est lente, de dix minutes à plus d'une heure, et l'appareil
+continue de fonctionner pendant ce temps. Vous pouvez quitter la page. Ne
+débranchez pas l'appareil et ne redémarrez pas le service Zigbee avant la fin.
+
+## Carte du réseau
+
+<img src={useBaseUrl('/img/screens/zigbee-map.png')} alt="La carte du réseau Zigbee" />
+
+**Analyser le réseau** dessine chaque appareil et les liens entre eux. Vert
+indique un lien fort, orange un lien correct, rouge un lien faible.
+
+Les appareils alimentés sur secteur relaient pour les autres. Un capteur sur
+pile avec un lien rouge a le plus souvent besoin d'une prise ou d'une lampe
+placée entre lui et le coordinateur, pas d'un nouveau capteur.
+
+:::warning[L'analyse interrompt le réseau]
+Une analyse prend jusqu'à quelques minutes sur un grand site, et les appareils
+répondent lentement pendant ce temps. Lancez-la quand une pause ne gêne pas.
+:::
+
+## Touchlink
+
+Pour une ampoule appairée ailleurs et qui refuse de rejoindre le réseau. Tenez
+l'appareil près du coordinateur, appuyez sur **Analyser**, puis sur
+**Identifier** pour faire clignoter l'ampoule et savoir laquelle vous avez
+trouvée, et sur **Réinitialiser aux réglages d'usine** pour la libérer en vue
+de l'appairage.
+
+## Passerelle et journal
+
+<img src={useBaseUrl('/img/screens/zigbee-bridge.png')} alt="Les détails de la passerelle et le journal en direct" />
+
+Le haut de la page montre le service Zigbee : version, coordinateur, canal. En
+dessous se trouve le journal en direct, avec un filtre par niveau et une
+recherche.
+
+**Redémarrer** redémarre uniquement le service Zigbee. Le réseau est interrompu
+pendant une minute environ, et les liaisons entre appareils continuent de
+fonctionner pendant ce temps.
+
+## Si quelque chose ne va pas
+
+| Ce que vous voyez | Quoi faire |
+| --- | --- |
+| « Le broker local n'est pas connecté » | Le service Zigbee ne tourne pas ou ne peut pas joindre le broker. Vérifiez **Services**, puis [le broker local](connect). |
+| Un point rouge sur un appareil | Il a cessé de répondre. Vérifiez sa pile, puis son lien sur la carte du réseau. |
+| Un interrupteur revient en arrière | L'appareil n'a pas confirmé. Il est hors de portée ou éteint. |
+| Pas d'image sur une carte | Les images sont téléchargées une fois, puis conservées sur l'appareil. Un site sans internet affiche une icône à la place. |
+
+Les réglages du service lui-même, comme le coordinateur et le canal, se
+trouvent sur [Ajouter des capteurs](sensors).
