@@ -1,0 +1,101 @@
+---
+sidebar_position: 4
+title: Enrôler l'appareil
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Enrôler l'appareil
+
+<p className="lede">Une seule commande. Elle installe le CLI, enregistre l'appareil, installe Docker et démarre les services.</p>
+
+## La lancer
+
+```bash
+sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
+```
+
+:::tip[Sur une connexion lente, lancez-la en mode détaché]
+L'enrôlement télécharge des images de conteneurs, ce qui peut prendre du temps.
+Une session SSH coupée emporterait l'installation avec elle.
+
+```bash
+sudo setsid nohup bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash' \
+  > /root/onboard.log 2>&1 < /dev/null &
+tail -f /root/onboard.log
+```
+
+Interrompre `tail` est sans danger. Un téléchargement à moitié fait n'est pas
+perdu non plus : une relance reprend les couches déjà sur le disque.
+:::
+
+## Ce qu'elle fait
+
+<div className="cy-grid cy-grid-2">
+  <div className="cy-card"><h3>Installe le CLI</h3><p>Un seul paquet signé, depuis le dépôt Caytu.</p></div>
+  <div className="cy-card"><h3>Prépare l'appareil</h3><p>Services d'arrière-plan, minuteurs et tableau de bord sur le port 8765.</p></div>
+  <div className="cy-card"><h3>L'enrôle</h3><p>Échange le jeton à usage unique contre les identifiants propres à cet appareil.</p></div>
+  <div className="cy-card"><h3>Déploie</h3><p>Installe Docker, récupère ce que la plateforme prévoit pour cet appareil, puis le démarre.</p></div>
+</div>
+
+## Vérifier que ça a marché
+
+```bash
+caytu auth whoami
+caytu iot status
+```
+
+Ouvrez ensuite `http://<ip-de-l-appareil>:8765` et choisissez votre mot de passe.
+[Le tableau de bord](dashboard).
+
+## Le faire par étapes
+
+Si une installation a échoué en cours de route, chaque étape a sa propre commande.
+
+<Tabs groupId="product" queryString>
+<TabItem value="iot" label="Infrastructure intelligente">
+
+```bash
+caytu iot setup        # services, minuteurs, tableau de bord
+caytu iot install      # Docker
+caytu iot bootstrap    # récupère le déploiement et le démarre
+```
+
+</TabItem>
+<TabItem value="robot" label="Robotique">
+
+```bash
+caytu robot setup
+caytu robot install    # Docker et ROS 2
+caytu robot bootstrap
+```
+
+</TabItem>
+</Tabs>
+
+`bootstrap` peut être relancé sans risque. Il lit l'identité que l'appareil a déjà.
+
+## Installer le CLI seul
+
+Le lien d'enrôlement le fait pour vous. Pour le faire à part :
+
+```bash
+curl -fsSL https://caytu-cli.s3.us-east-1.amazonaws.com/install.sh | sudo bash
+caytu --version
+```
+
+Sur Debian, Ubuntu et Raspberry Pi OS, cela met en place un dépôt de paquets
+signé : les mises à jour suivantes sont donc une mise à jour `apt` ordinaire.
+Sur les autres distributions, cela installe une version autonome.
+
+## Repartir de zéro
+
+Besoin d'enrôler à nouveau un appareil ? Générez un **nouveau** lien sur la
+plateforme, puis :
+
+```bash
+caytu auth logout
+```
+
+et lancez le nouveau lien.
