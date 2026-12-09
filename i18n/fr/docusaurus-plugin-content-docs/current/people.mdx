@@ -1,0 +1,58 @@
+---
+sidebar_position: 15
+title: Utilisateurs et accès
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Utilisateurs et accès
+
+<p className="lede">Donnez à chaque personne son propre compte, limité à ce qu'elle utilise vraiment.</p>
+
+<img src={useBaseUrl('/img/screens/people.png')} alt="La page Utilisateurs" />
+
+## Le propriétaire
+
+C'est le compte `admin`, avec le mot de passe que vous avez choisi à la première
+connexion. Il est toujours administrateur et ne peut pas être supprimé.
+
+## Ajouter quelqu'un
+
+| Champ | Remarques |
+| --- | --- |
+| Identifiant | Lettres minuscules, chiffres, tiret bas ou trait d'union |
+| Mot de passe | Au moins huit caractères. La personne peut le changer elle-même. |
+| Accès | **Limité**, seulement ce que vous cochez, ou **Administrateur**, tout |
+| Appareils, Caméras, Portes | Ce qu'une personne limitée peut atteindre |
+
+Une personne limitée se connecte à la vue Simple et ne voit que ce qui est
+coché. Si rien n'est coché, la page correspondante reste vide pour elle.
+
+## C'est une vraie restriction
+
+Les pages qu'un compte limité ne peut pas voir ne sont pas seulement masquées.
+L'appareil refuse les requêtes qui se trouvent derrière. Il n'y a donc rien à
+trouver en fouillant.
+
+Elle peut faire quatre choses : utiliser les appareils et les portes que vous
+lui avez donnés, regarder ses caméras, et changer son propre mot de passe.
+
+:::note[Une chose à savoir sur les caméras]
+Le périmètre des caméras met de l'ordre dans ce que chaque personne voit dans le
+tableau de bord. La vidéo elle-même est servie directement par le service de
+diffusion. Voyez-le donc comme de l'organisation plutôt que comme une barrière
+de sécurité, et placez l'appareil sur un réseau où cela convient.
+:::
+
+## Retirer quelqu'un
+
+Supprimer un compte, ou réinitialiser son mot de passe, met fin à ses sessions
+immédiatement. La personne ne reste pas connectée quelque part jusqu'à
+l'expiration de la session.
+
+## Une organisation raisonnable
+
+- Un mot de passe propriétaire, dans un gestionnaire de mots de passe, pour la personne qui maintient l'appareil.
+- Un compte limité par personne.
+- Aucun compte partagé. Le but est que retirer une personne n'oblige pas à
+  communiquer un nouveau mot de passe à toutes les autres.
