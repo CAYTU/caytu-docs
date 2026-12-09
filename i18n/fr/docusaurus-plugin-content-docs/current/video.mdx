@@ -1,0 +1,83 @@
+---
+sidebar_position: 9
+title: Comment marche la vidéo
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Comment marche la vidéo
+
+<p className="lede">L'appareil lit chaque caméra une seule fois, puis donne cette même image à tous ceux qui la demandent : le tableau de bord, un spectateur distant, un autre programme, un service de diffusion.</p>
+
+<div className="cy-grid cy-grid-3">
+  <div className="cy-card"><span className="cy-step">1</span><h3>Les caméras arrivent</h3><p>Des caméras IP trouvées sur le réseau, des caméras ajoutées par leur adresse, des caméras USB branchées sur l'appareil.</p></div>
+  <div className="cy-card"><span className="cy-step">2</span><h3>L'appareil lit chacune une fois</h3><p>Le service média se connecte à une caméra quand quelqu'un la demande, et la lâche quand personne ne regarde.</p></div>
+  <div className="cy-card"><span className="cy-step">3</span><h3>Tout le monde regarde depuis l'appareil</h3><p>La Vue en direct, les spectateurs distants, les liens de rediffusion pour d'autres logiciels, et Publication pour les services de diffusion.</p></div>
+</div>
+
+C'est pourquoi dix personnes qui regardent une caméra lui coûtent autant qu'une
+seule.
+
+## Quelle page fait quoi
+
+Tout se trouve sous **Flux** dans la vue Avancé, sauf la Vue en direct, qui est
+dans les deux vues.
+
+| Vous voulez | Page | À lire |
+| --- | --- | --- |
+| Amener une caméra sur l'appareil | **Trouver des caméras**, **Caméras distantes**, **Caméra USB** | [Ajouter des caméras](cameras) |
+| Regarder dans le navigateur | **Vue en direct** | [Regarder et diffuser](live-view) |
+| Regarder depuis l'extérieur du site | **Flux**, Backend WebRTC | [Où se connectent les spectateurs](live-view#where-viewers-connect) |
+| Alimenter un enregistreur, VLC ou un autre programme | **Caméras distantes**, le bouton de rediffusion | [Utiliser une caméra dans un autre programme](live-view#use-a-camera-in-another-program) |
+| Envoyer une caméra vers YouTube ou un service semblable | **Publication** | [Publier une caméra](live-view#publish-a-camera-to-the-internet) |
+| Voir si cela fonctionne | **État des flux** | [Est-ce que ça tourne](live-view#is-it-running) |
+
+## Les réglages qui comptent
+
+<img src={useBaseUrl('/img/screens/stream.png')} alt="La page Flux" />
+
+Deux choix sur la page **Flux** déterminent tout le reste.
+
+| Réglage | Choisir | Pourquoi |
+| --- | --- | --- |
+| **Producteur média** | **Unifié** | Accepte tous les types de caméra et sert plusieurs formats à la fois. Natif est l'ancienne voie, RTSP et RTMP seulement. |
+| **Backend WebRTC** | **Auto** | Les spectateurs distants passent par AWS quand l'appareil est enrôlé pour cela, sinon par votre propre serveur. |
+
+Le reste, vous y toucherez rarement :
+
+| Réglage | Ce que c'est |
+| --- | --- |
+| **Nom du canal** | Le préfixe sous lequel l'appareil diffuse. Il doit commencer par le nom de l'objet (thing name) de l'appareil. |
+| **Fréquence de publication des caméras** | L'intervalle, en secondes, auquel l'appareil cherche les caméras et en publie la liste. |
+| **Alias de rôle**, **Point d'accès des identifiants** | Remplis à l'enrôlement de l'appareil, et utilisés pour la vue à distance par AWS. N'y touchez pas. |
+| **Nom de la file** | Interne. Gardez la valeur par défaut. |
+| **URL de signalisation**, **ID client**, **TURN** | Seulement pour le backend Local. Voir [où se connectent les spectateurs](live-view#where-viewers-connect). |
+
+:::note[Enregistrer, puis redémarrer]
+Un changement sur cette page prend effet au redémarrage du service média.
+Enregistrez, puis redémarrez-le depuis **Services**.
+:::
+
+## Ce que cela coûte à l'appareil
+
+- **Regarder ne coûte rien quand personne ne regarde.** Une caméra n'est lue que lorsqu'une tuile, un lien ou une destination de publication s'en sert.
+- **Copier coûte peu, convertir coûte cher.** Quand le spectateur accepte le format de la caméra, l'appareil le transmet tel quel. Sinon, l'appareil convertit, et cela consomme du CPU.
+- **Du H.264 à la source évite l'essentiel des conversions.** Si une caméra propose H.264 et H.265, réglez-la sur H.264, sauf si vous savez que tous les spectateurs acceptent le H.265.
+
+## Ports \{#ports}
+
+| Port | Ce qui écoute |
+| --- | --- |
+| 1984 | Le lecteur et les liens de rediffusion |
+| 8554 | RTSP, pour les enregistreurs et les lecteurs de bureau |
+| 8555 | Le média WebRTC |
+
+:::warning[Ces liens n'ont aucune authentification]
+Toute personne qui peut joindre l'appareil sur ces ports peut regarder. Les
+comptes du tableau de bord limitent ce qu'une personne voit dans le tableau de
+bord, pas qui peut ouvrir une adresse de flux. Gardez l'appareil sur un réseau
+de confiance, et ne redirigez pas ces ports vers Internet. Pour les spectateurs
+hors du site, utilisez plutôt le backend WebRTC.
+:::
+
+Ensuite : [ajouter des caméras](cameras).
