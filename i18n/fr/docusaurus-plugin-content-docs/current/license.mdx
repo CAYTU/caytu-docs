@@ -1,0 +1,72 @@
+---
+sidebar_position: 5
+title: Activer la licence
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Activer la licence
+
+<p className="lede">Les services vérifient la licence avant de démarrer. C'est donc l'étape entre un appareil déployé et un appareil qui fonctionne.</p>
+
+<img src={useBaseUrl('/img/screens/license.png')} alt="La page Licence du tableau de bord" />
+
+## L'ordre compte
+
+### 1. Enregistrer la clé de votre organisation
+
+Collez la clé `ct_live_…` et appuyez sur **Enregistrer la clé**. L'activation en a besoin,
+elle doit donc être saisie en premier.
+
+### 2. Installer la licence
+
+Appuyez sur **Ajouter / remplacer la licence**, collez le jeton `caytu-lic.v1.…`, puis
+appuyez sur **Installer la licence**.
+
+### 3. Redémarrer les services
+
+Chaque service lit sa licence au démarrage.
+
+## Ce que fait l'activation
+
+Un jeton de licence seul fonctionnerait sur n'importe quelle machine.
+L'installer le lie aussi à celle-ci : l'appareil enregistre l'activation auprès
+de la plateforme et reçoit en retour un jeton qui n'est valide qu'ici.
+
+Ensuite, l'appareil vérifie sa licence **hors ligne**. Un site sans internet
+démarre quand même normalement.
+
+## Depuis le terminal
+
+```bash
+caytu license org-key ct_live_XXXXXXXX
+caytu license install ./device.lic
+caytu license status
+```
+
+Ajoutez `--config /etc/caytu/robot/config.yaml` pour un robot.
+
+## Renouveler
+
+Un renouvellement est un nouveau jeton installé par-dessus l'ancien. La clé de
+votre organisation est déjà sur l'appareil, il n'y a donc rien d'autre à coller.
+
+```bash
+caytu license install ./renewed.lic
+```
+
+## Si l'activation échoue
+
+| Ce que vous voyez | Ce que cela veut dire, en général |
+| --- | --- |
+| "This device must already be onboarded" | Enrôlez d'abord l'appareil, puis installez la licence. |
+| Device mismatch | L'appareil n'est pas dans l'organisation à laquelle cette clé appartient. |
+| 401 ou unauthorized | La clé a été révoquée, ou mal saisie. |
+| Activation limit reached | La licence a été utilisée sur autant d'appareils qu'elle le permet. Contactez Caytu. |
+| Signature invalid | Le jeton a été tronqué à la copie. Ils sont longs. Vérifiez les deux extrémités. |
+
+:::note[Réinstaller le système d'exploitation]
+Une installation neuve ressemble à un nouvel appareil, elle consomme donc une
+autre activation. Si votre quota est atteint, demandez d'abord à Caytu de
+libérer l'ancienne.
+:::
