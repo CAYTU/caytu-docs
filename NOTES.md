@@ -229,3 +229,43 @@ an owner actually needs to know is operational, and that stays.
 
 Said that way, none of it describes a mechanism. The rule for anything new:
 state the consequence for the owner, never the implementation.
+
+## 2026-12-09 - video explained end to end, Zigbee rewritten for the new page
+
+**A leak was found in a published screenshot and replaced.** `stream.png`
+showed Caytu's own AWS credential endpoint and role alias. They are not
+placeholders: the CLI dashboard fills the two fields with them as defaults when
+the config has none (`views.py`, the `sv('f-stream-rolealias', ...)` pair), so
+the earlier check of "fields that look empty" missed them. The capture now
+overwrites both with invented values. The old image is still in git history and
+on the published site until this is pushed. The defaults themselves belong to
+caytu-cli and are not fixed here.
+
+**`video.mdx`, "How video works".** The stream was documented as settings, page
+by page, and nobody was told the one idea that makes the rest make sense: the
+device pulls a camera once and everything else watches from the device. The
+page is that idea, a table from "what you want" to the page that does it, the
+two settings that matter, what costs CPU, and the ports.
+
+**Restream is documented** in `live-view.mdx`. It was a button with no words
+anywhere. The table goes from the program the reader has to the link to copy.
+
+**The stream ports carry no login, and the page says so.** Dashboard accounts
+limit the dashboard, not a stream address. An owner has to know that before
+sharing a link or forwarding a port. Stated as a consequence, no mechanism.
+
+**`zigbee.mdx`, "Manage Zigbee devices".** The Zigbee page in the dashboard was
+rebuilt (device controls, groups, bindings, reporting, firmware, network map,
+touchlink, log). `sensors.mdx` keeps pairing and the service settings and hands
+over to the new page. Captures are from the scratch dashboard against a
+simulated Zigbee service, same rule as before.
+
+**These pages describe a dashboard that is not released yet.** The Zigbee work
+in caytu-cli is uncommitted at the time of writing. Do not publish this round
+before the CLI release that carries it, or the docs show a page nobody has.
+
+**Sidebar: Zigbee and Video are now sub-groups under Configure.** Eleven flat
+links had become thirteen. No URL changed.
+
+**Not done: search.** The site has none. It is the largest remaining gap for a
+reader, and it needs a new dependency, so it waits for a yes.
