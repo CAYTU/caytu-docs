@@ -7,7 +7,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Watch and publish
 
-<p className="lede">Live View plays the cameras the device knows about, in the browser, with nothing to install. Publish pushes one of them out to the internet.</p>
+<p className="lede">Live View plays the cameras the device knows about, in the browser, with nothing to install. Restream hands one to another program. Publish pushes one out to the internet.</p>
 
 ## Live View
 
@@ -57,6 +57,33 @@ it long.
 with the thing name. A device is authorised for its own `<thing>_channel_*`
 channels and nothing else, so a channel that does not start with it will simply
 be refused.
+
+## Use a camera in another program
+
+A recorder, VLC, a wall display or your own software can take a camera from the
+device instead of from the camera itself. On **Remote Cameras**, press the
+restream button on a camera's row.
+
+<img src={useBaseUrl('/img/screens/restream.png')} alt="Restream links for one camera" />
+
+Every line is the same camera in a different format. Copy the one your program
+asks for.
+
+| You are using | Take |
+| --- | --- |
+| A browser, to check the camera works | **Player** |
+| A recorder, VLC or ffmpeg | **RTSP** |
+| Your own web page | **WebRTC** for the lowest delay, **HLS** for the widest support |
+| A thumbnail or an alert picture | **Snapshot** |
+
+The camera is still pulled only once, however many of these are in use. A
+format the camera does not produce itself is converted on the device, which
+costs CPU. MJPEG is always converted, so it is the expensive one.
+
+:::warning[No login on these links]
+They work for anyone on the network who has the address. See
+[ports](video#ports) before you share one.
+:::
 
 ## Publish a camera to the internet
 
