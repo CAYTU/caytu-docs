@@ -17,9 +17,18 @@ const sidebars: SidebarsConfig = {
       items: [
         "dashboard",
         "connect",
-        "sensors",
-        "cameras",
-        "live-view",
+        {
+          type: "category",
+          label: "Zigbee",
+          collapsed: false,
+          items: ["sensors", "zigbee"],
+        },
+        {
+          type: "category",
+          label: "Video",
+          collapsed: false,
+          items: ["video", "cameras", "live-view"],
+        },
         "integrations",
         "middleware",
         "assistant",
