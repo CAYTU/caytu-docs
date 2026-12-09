@@ -1,0 +1,79 @@
+---
+sidebar_position: 6
+title: Le tableau de bord
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Le tableau de bord
+
+<p className="lede">Chaque appareil sert son propre tableau de bord sur le réseau local. C'est là que vous le configurez, et le seul endroit où l'on saisit des secrets.</p>
+
+```
+http://<ip-de-l-appareil>:8765
+```
+
+Il démarre avec l'appareil, il n'y a donc rien à lancer.
+
+## Première connexion
+
+La première visite vous demande de choisir un mot de passe d'au moins huit
+caractères. C'est le mot de passe de `admin`, le compte propriétaire de l'appareil.
+
+<img src={useBaseUrl('/img/screens/first-connection.png')} alt="Choix du mot de passe du tableau de bord" width="420" />
+
+:::warning[Il n'existe pas de lien de réinitialisation]
+Si vous perdez ce mot de passe, le seul moyen de revenir est un terminal sur
+l'appareil. Mettez-le dès maintenant dans votre gestionnaire de mots de passe.
+:::
+
+## Deux vues
+
+<img src={useBaseUrl('/img/screens/home-simple.png')} alt="L'accueil du tableau de bord en vue Simple" />
+
+**Simple** est la vue de tous les jours : appareils, vidéo en direct, portes, et
+une tuile pour les services et une pour les mises à jour.
+
+**Avancé** est l'arbre complet des réglages, regroupés à gauche. Une zone de
+recherche se trouve au-dessus : c'est le moyen le plus rapide de retrouver un
+réglage dont vous avez oublié la page.
+
+Passez de l'une à l'autre en haut à droite.
+
+## Comment fonctionne l'enregistrement
+
+Chaque section a son propre bouton **Enregistrer**, qui écrit à deux endroits à la fois :
+
+- **Les réglages** vont dans le fichier de configuration de l'appareil.
+- **Les secrets** sont gardés à part, et n'y sont jamais écrits.
+
+Les champs secrets vous montrent si quelque chose est enregistré, pas ce que
+c'est. Vous pouvez remplacer un secret, vous ne pouvez pas le relire. La plupart
+des changements demandent aussi de redémarrer le service qui les utilise, ce que
+fait la page **Services**.
+
+## Exporter et importer
+
+Chaque en-tête de section a un lien **YAML** qui montre les réglages bruts
+derrière elle, et la barre d'outils a **Exporter** et **Importer** pour toute la
+configuration.
+
+L'export ne contient aucun secret. Vous pouvez donc l'envoyer au support sans
+risque, et c'est un bon moyen de copier une configuration qui marche vers un
+site identique.
+
+## Et ensuite
+
+<div className="cy-grid cy-grid-3">
+  <a className="cy-card" href="connect"><h3>Le connecter</h3><p>Brokers et topics.</p></a>
+  <a className="cy-card" href="sensors"><h3>Ajouter des capteurs</h3><p>Appairer des appareils Zigbee.</p></a>
+  <a className="cy-card" href="zigbee"><h3>Gérer Zigbee</h3><p>Commande, groupes, firmware.</p></a>
+  <a className="cy-card" href="video"><h3>Comment marche la vidéo</h3><p>L'essentiel en deux minutes.</p></a>
+  <a className="cy-card" href="cameras"><h3>Ajouter des caméras</h3><p>IP, USB et distantes.</p></a>
+  <a className="cy-card" href="live-view"><h3>Regarder et diffuser</h3><p>La vidéo en direct, en entrée et en sortie.</p></a>
+  <a className="cy-card" href="integrations"><h3>Passerelles</h3><p>Alarmes, compteurs, accès.</p></a>
+  <a className="cy-card" href="middleware"><h3>Ce qui sort</h3><p>Transfert et signal de vie.</p></a>
+  <a className="cy-card" href="assistant"><h3>L'assistant</h3><p>Demandez à l'appareil lui-même.</p></a>
+  <a className="cy-card" href="alerts"><h3>Alertes</h3><p>Règles et notifications.</p></a>
+  <a className="cy-card" href="people"><h3>Utilisateurs</h3><p>Comptes et accès.</p></a>
+</div>
