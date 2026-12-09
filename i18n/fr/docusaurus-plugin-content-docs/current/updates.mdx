@@ -1,0 +1,72 @@
+---
+sidebar_position: 16
+title: Mises à jour
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Mises à jour
+
+<p className="lede">Trois choses se mettent à jour sur un appareil, chacune à son rythme. La page Mises à jour les garde séparées.</p>
+
+<img src={useBaseUrl('/img/screens/updates.png')} alt="La page Mises à jour" />
+
+## Services
+
+Ce que l'appareil fait tourner. Une mise à jour arrive quand Caytu publie une
+nouvelle version pour votre appareil.
+
+| Réglage | Ce qu'il fait |
+| --- | --- |
+| Mises à jour automatiques | Désactivé, rien ne change tant que vous ne le demandez pas |
+| Rechercher des mises à jour | À quelle fréquence, et à quelle heure |
+| Étaler sur | Un délai aléatoire, pour qu'un parc d'appareils n'appelle pas la plateforme au même moment |
+| Rattraper après un arrêt | Lancer une vérification manquée pendant que l'appareil était éteint |
+
+Appliquer une mise à jour redémarre les services, les flux et les tâches sont
+donc brièvement interrompus.
+
+Pour regarder sans rien changer :
+
+```bash
+caytu iot check-updates
+```
+
+## Logiciel de l'appareil
+
+Le logiciel Caytu lui-même. Si vous laissez les **mises à jour de sécurité
+automatiques** activées, les correctifs urgents s'installent dans l'heure et
+tout le reste pendant la nuit.
+
+La page vérifie mais n'installe jamais rien, car une installation depuis cette
+page remplacerait le logiciel qui l'affiche. Faites-le depuis un terminal :
+
+```bash
+caytu selfupdate check
+caytu selfupdate run
+caytu selfupdate rollback
+```
+
+## Passerelles
+
+Chaque [intégration](integrations) est liée à la version qu'elle exécute et se
+met à jour séparément. Vous pouvez donc en faire évoluer une sans toucher aux
+autres.
+
+## Une politique raisonnable
+
+- **Mises à jour de sécurité activées.** Ce sont celles que vous voulez sans
+  discussion.
+- **Mises à jour des services activées, avec un étalement**, partout où un bref
+  redémarrage ne gêne pas. Désactivées là où le moment compte, puis appliquées
+  de façon délibérée.
+
+:::tip[Télécharger n'est pas interrompre]
+Sur une connexion lente, vous pouvez tout récupérer d'abord, puis basculer en
+quelques secondes :
+
+```bash
+caytu iot pull        # downloads while the device keeps running
+caytu iot sync --force
+```
+:::
