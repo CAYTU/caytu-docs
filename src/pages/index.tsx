@@ -4,34 +4,42 @@ import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 import type { ReactNode } from "react";
 
+import { HOME_COPY, type HomeCopy } from "./_home.copy";
+
+// The words live in _home.copy.ts, one block per language. This file is layout.
+function useCopy(): HomeCopy {
+  const { i18n } = useDocusaurusContext();
+  return HOME_COPY[i18n.currentLocale] ?? HOME_COPY.en;
+}
+
 function Hero(): ReactNode {
+  const t = useCopy().hero;
   const art = useBaseUrl("/img/product/caytu-v2-home.webp");
   return (
     <header className="hero">
       <div className="hero__bg" style={{ backgroundImage: `url(${art})` }} />
       <div className="container hero__inner">
         <div className="hero__copy">
-          <span className="eyebrow">Caytu device docs</span>
+          <span className="eyebrow">{t.eyebrow}</span>
           <h1>
-            Put your device
-            <span>on the Caytu stack.</span>
+            {t.title}
+            <span>{t.titleAccent}</span>
           </h1>
-          <p>
-            A Raspberry Pi in a building, or a robot in the field. One command
-            enrols it, one dashboard runs it.
-          </p>
+          <p>{t.body}</p>
           <div className="btn-row">
             <Link className="btn btn-primary" to="/docs/quickstart">
-              Start in 15 minutes <span aria-hidden>&rarr;</span>
+              {t.start} <span aria-hidden>&rarr;</span>
             </Link>
             <Link className="btn btn-ghost" to="/docs/">
-              Browse the docs
+              {t.browse}
             </Link>
           </div>
           <div className="need">
-            <span className="chip">64-bit Linux</span>
-            <span className="chip">Root access</span>
-            <span className="chip">An internet connection</span>
+            {t.needs.map((n) => (
+              <span className="chip" key={n}>
+                {n}
+              </span>
+            ))}
           </div>
         </div>
       </div>
@@ -39,45 +47,62 @@ function Hero(): ReactNode {
   );
 }
 
-const STEPS = [
-  {
-    to: "/docs/create-device",
-    title: "Create the device",
-    body: "Add it on the Caytu platform and copy the enrolment link it gives you.",
-  },
-  {
-    to: "/docs/enroll",
-    title: "Run one command",
-    body: "The link installs everything, enrols the device and starts its services.",
-  },
-  {
-    to: "/docs/license",
-    title: "Activate the license",
-    body: "Paste your organization key and the license. Services start running.",
-  },
-  {
-    to: "/docs/dashboard",
-    title: "Open the dashboard",
-    body: "Set a password, then configure the device from your browser.",
-  },
-];
-
 function Steps(): ReactNode {
+  const t = useCopy().steps;
+  return (
+    <section className="section section--steps">
+      <div className="container">
+        <div className="stepper">
+          <div className="stepper__head">
+            <div>
+              <span className="eyebrow">{t.eyebrow}</span>
+              <h2>{t.title}</h2>
+            </div>
+            <p>{t.body}</p>
+          </div>
+          <ol className="stepper__list">
+            {t.items.map((s, i) => (
+              <li key={s.to}>
+                <Link to={s.to}>
+                  <span className="stepper__n">{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                  <span className="stepper__go">
+                    {t.go} <span aria-hidden>&rarr;</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ShowcaseImage({ src, alt }: { src: string; alt: string }): ReactNode {
+  return <img src={useBaseUrl(src)} alt={alt} loading="lazy" />;
+}
+
+function Showcase(): ReactNode {
+  const t = useCopy().showcase;
   return (
     <section className="section">
       <div className="container">
-        <span className="eyebrow">Four steps</span>
-        <h2>From a box to a working device</h2>
-        <p className="sub">
-          Nothing to compile, no cloud keys to handle. Each step has a page, and
-          they happen in this order.
-        </p>
-        <div className="steps">
-          {STEPS.map((s, i) => (
-            <Link className="cy-card" to={s.to} key={s.to}>
-              <span className="cy-step">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
+        <span className="eyebrow">{t.eyebrow}</span>
+        <h2>{t.title}</h2>
+        <p className="sub">{t.body}</p>
+        <div className="showcase">
+          {t.items.map((c) => (
+            <Link className="showcase__card" to={c.to} key={c.to}>
+              <div className={"showcase__media" + (c.focus === "right" ? " showcase__media--right" : "")}>
+                <ShowcaseImage src={c.img} alt={c.alt} />
+              </div>
+              <div className="showcase__body">
+                <span className="showcase__tag">{c.tag}</span>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+              </div>
             </Link>
           ))}
         </div>
@@ -87,54 +112,45 @@ function Steps(): ReactNode {
 }
 
 function Lanes(): ReactNode {
+  const copy = useCopy();
+  const c = copy.command;
+  const d = copy.dashboard;
   return (
     <section className="section section--alt">
       <div className="container">
         <div className="lane">
           <div>
-            <span className="eyebrow">One command</span>
-            <h3>Enrolment does the whole install</h3>
-            <p>
-              The link from the platform carries your device id and a one-time
-              token. Run it as root and it installs the CLI, sets up the
-              services, enrols the device and brings the stack up.
-            </p>
+            <span className="eyebrow">{c.eyebrow}</span>
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
             <div className="terminal">
-              <span className="c"># on the device</span>
+              <span className="c">{c.comment}</span>
               <br />
               <span className="p">$</span> curl -fsSL &quot;https://caytu.link/api/robots/enroll/est_...&quot; | sudo bash
             </div>
           </div>
           <div>
-            <img
-              className="cutout"
-              src={useBaseUrl("/img/product/sito-e.webp")}
-              alt="A Caytu Sito-E service robot"
-            />
+            <img className="cutout" src={useBaseUrl("/img/product/sito-e.webp")} alt={c.robotAlt} />
           </div>
         </div>
 
         <div className="lane lane--flip">
           <div>
             <div className="shot">
-              <img src={useBaseUrl("/img/screens/home-simple.png")} alt="The Caytu device dashboard" />
+              <img src={useBaseUrl("/img/screens/home-simple.png")} alt={d.shotAlt} />
             </div>
           </div>
           <div>
-            <span className="eyebrow">One dashboard</span>
-            <h3>Everything else is a browser tab</h3>
-            <p>
-              Brokers, sensors, cameras, alerts, people and updates. Settings
-              go to the config file. Passwords, tokens and keys do not, and
-              nothing shows one back to you.
-            </p>
+            <span className="eyebrow">{d.eyebrow}</span>
+            <h3>{d.title}</h3>
+            <p>{d.body}</p>
             <ul>
-              <li>A simple view for operators, a full one for admins</li>
-              <li>Per-person access to devices, cameras and doors</li>
-              <li>Works on the local network, with or without internet</li>
+              {d.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
             </ul>
-            <Link className="btn btn-ghost" to="/docs/dashboard">
-              See the dashboard <span aria-hidden>&rarr;</span>
+            <Link className="btn btn-outline" to="/docs/dashboard">
+              {d.cta} <span aria-hidden>&rarr;</span>
             </Link>
           </div>
         </div>
@@ -143,82 +159,74 @@ function Lanes(): ReactNode {
   );
 }
 
-const PATHS = [
-  {
-    to: "/docs/connect",
-    title: "Connect it",
-    body: "Point the device at your MQTT broker, local and remote.",
-  },
-  {
-    to: "/docs/sensors",
-    title: "Add sensors",
-    body: "Pair Zigbee devices and choose what they report.",
-  },
-  {
-    to: "/docs/cameras",
-    title: "Add cameras",
-    body: "Discover IP and USB cameras and watch them live.",
-  },
-  {
-    to: "/docs/live-view",
-    title: "Watch and publish",
-    body: "Live video in the browser, and out to a streaming service.",
-  },
-  {
-    to: "/docs/integrations",
-    title: "Bridges",
-    body: "Alarms, access control, batteries and meters.",
-  },
-  {
-    to: "/docs/middleware",
-    title: "What leaves",
-    body: "Decide which readings are forwarded to the platform.",
-  },
-  {
-    to: "/docs/assistant",
-    title: "The assistant",
-    body: "Ask the device what is wrong, and let it fix it with your approval.",
-  },
-  {
-    to: "/docs/alerts",
-    title: "Automate and alert",
-    body: "Rules, schedules, email and Telegram.",
-  },
-  {
-    to: "/docs/people",
-    title: "People and access",
-    body: "Accounts, and who may see which camera or door.",
-  },
-  {
-    to: "/docs/updates",
-    title: "Keep it current",
-    body: "Update the services, the bridges and the CLI itself.",
-  },
-  {
-    to: "/docs/robots",
-    title: "Set up a robot",
-    body: "What differs on the robotics product line.",
-  },
-  {
-    to: "/docs/reference/troubleshooting",
-    title: "When it breaks",
-    body: "The failures that actually happen, and what to check first.",
-  },
-];
+const ICONS: Record<string, ReactNode> = {
+  link: (
+    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+  ),
+  eye: (
+    <>
+      <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </>
+  ),
+  sliders: (
+    <path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5" />
+  ),
+  life: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M6 6l3.7 3.7M14.3 14.3 18 18M18 6l-3.7 3.7M9.7 14.3 6 18" />
+    </>
+  ),
+};
+
+function Icon({ name }: { name: string }): ReactNode {
+  return (
+    <svg
+      className="group__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {ICONS[name]}
+    </svg>
+  );
+}
 
 function Paths(): ReactNode {
+  const t = useCopy().paths;
   return (
     <section className="section">
       <div className="container">
-        <span className="eyebrow">Then</span>
-        <h2>Make it yours</h2>
-        <p className="sub">Short pages. Take the ones your site needs.</p>
-        <div className="cy-grid cy-grid-3">
-          {PATHS.map((p) => (
-            <Link className="cy-card" to={p.to} key={p.to}>
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
-            </Link>
+        <span className="eyebrow">{t.eyebrow}</span>
+        <h2>{t.title}</h2>
+        <p className="sub">{t.body}</p>
+        <div className="groups">
+          {t.groups.map((g) => (
+            <div className="group" key={g.icon}>
+              <div className="group__head">
+                <Icon name={g.icon} />
+                <div>
+                  <h3>{g.title}</h3>
+                  <p>{g.body}</p>
+                </div>
+              </div>
+              <ul>
+                {g.links.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to}>
+                      <strong>{l.title}</strong>
+                      <span>{l.body}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>
@@ -226,15 +234,41 @@ function Paths(): ReactNode {
   );
 }
 
-export default function Home(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
+function Help(): ReactNode {
+  const t = useCopy().help;
   return (
-    <Layout title="Device docs" description={siteConfig.tagline}>
+    <section className="section">
+      <div className="container">
+        <div className="help">
+          <div>
+            <h2>{t.title}</h2>
+            <p>{t.body}</p>
+          </div>
+          <div className="btn-row">
+            <Link className="btn btn-primary" to="/docs/reference/troubleshooting">
+              {t.troubleshooting} <span aria-hidden>&rarr;</span>
+            </Link>
+            <Link className="btn btn-ghost" href="mailto:info@caytu.com">
+              {t.contact}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home(): ReactNode {
+  const t = useCopy();
+  return (
+    <Layout title={t.metaTitle} description={t.metaDescription}>
       <Hero />
       <main>
         <Steps />
+        <Showcase />
         <Lanes />
         <Paths />
+        <Help />
       </main>
     </Layout>
   );
