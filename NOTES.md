@@ -269,3 +269,11 @@ links had become thirteen. No URL changed.
 
 **Not done: search.** The site has none. It is the largest remaining gap for a
 reader, and it needs a new dependency, so it waits for a yes.
+
+## 2026-12-09, later: the voice call on the assistant page
+
+- The owner asked for the voice call to be shown, with a GIF from a real run. `docs/assistant.mdx`, section "Talk to it", is rewritten: how to start a call, what the recording shows, voice setup, and the secure-page rule for the microphone.
+- `static/img/screens/assistant-call.gif` is a real Gemini Live call against the scratch dashboard (invented site DEMO-SITE), recorded in headless Chrome with a synthetic voice as the microphone. It is sped up 1.6 times and has no sound. The owner's key was used for the run and cleared from the scratch store afterwards.
+- The page now says voice uses the assistant's own key when the engine is from the same company, because that is what the code does. The earlier text said voice always needs its own key.
+- Found during the run, fixed in caytu-cli but not committed: the assistant's `get_stream_status` tool read a `state` field the stream service does not send, so the model answered that no camera was streaming.
+- Not tested: OpenAI Realtime against the real provider (no key). It was only run against a stand-in.
