@@ -1,0 +1,78 @@
+{
+  "link.title.Set up": {
+    "message": "Installer",
+    "description": "The title of the footer links column with title=Set up in the footer"
+  },
+  "link.title.Configure": {
+    "message": "Configurer",
+    "description": "The title of the footer links column with title=Configure in the footer"
+  },
+  "link.title.Help": {
+    "message": "Aide",
+    "description": "The title of the footer links column with title=Help in the footer"
+  },
+  "link.title.Caytu": {
+    "message": "Caytu",
+    "description": "The title of the footer links column with title=Caytu in the footer"
+  },
+  "link.item.label.Quickstart": {
+    "message": "Démarrage rapide",
+    "description": "The label of footer link with label=Quickstart linking to /docs/quickstart"
+  },
+  "link.item.label.Create a device": {
+    "message": "Créer un appareil",
+    "description": "The label of footer link with label=Create a device linking to /docs/create-device"
+  },
+  "link.item.label.Enrol it": {
+    "message": "L'enrôler",
+    "description": "The label of footer link with label=Enrol it linking to /docs/enroll"
+  },
+  "link.item.label.Activate the license": {
+    "message": "Activer la licence",
+    "description": "The label of footer link with label=Activate the license linking to /docs/license"
+  },
+  "link.item.label.The dashboard": {
+    "message": "Le tableau de bord",
+    "description": "The label of footer link with label=The dashboard linking to /docs/dashboard"
+  },
+  "link.item.label.Connect a broker": {
+    "message": "Connecter un broker",
+    "description": "The label of footer link with label=Connect a broker linking to /docs/connect"
+  },
+  "link.item.label.Cameras": {
+    "message": "Caméras",
+    "description": "The label of footer link with label=Cameras linking to /docs/cameras"
+  },
+  "link.item.label.Integrations": {
+    "message": "Intégrations",
+    "description": "The label of footer link with label=Integrations linking to /docs/integrations"
+  },
+  "link.item.label.Troubleshooting": {
+    "message": "Dépannage",
+    "description": "The label of footer link with label=Troubleshooting linking to /docs/reference/troubleshooting"
+  },
+  "link.item.label.CLI reference": {
+    "message": "Référence CLI",
+    "description": "The label of footer link with label=CLI reference linking to /docs/reference/cli"
+  },
+  "link.item.label.Contact Caytu": {
+    "message": "Contacter Caytu",
+    "description": "The label of footer link with label=Contact Caytu linking to mailto:info@caytu.com"
+  },
+  "link.item.label.caytu.ai": {
+    "message": "caytu.ai",
+    "description": "The label of footer link with label=caytu.ai linking to https://caytu.ai"
+  },
+  "link.item.label.Platform": {
+    "message": "Plateforme",
+    "description": "The label of footer link with label=Platform linking to https://caytu.link"
+  },
+  "link.item.label.LinkedIn": {
+    "message": "LinkedIn",
+    "description": "The label of footer link with label=LinkedIn linking to https://www.linkedin.com/company/caytu"
+  },
+  "copyright": {
+    "message": "© 2026 Caytu.",
+    "description": "The footer copyright"
+  }
+}
