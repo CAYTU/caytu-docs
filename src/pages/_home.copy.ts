@@ -35,6 +35,7 @@ export type HomeCopy = {
     points: string[];
     cta: string;
     shotAlt: string;
+    shot: string;
   };
   paths: {
     eyebrow: string;
@@ -135,6 +136,7 @@ const en: HomeCopy = {
     ],
     cta: "See the dashboard",
     shotAlt: "The Caytu device dashboard",
+    shot: "/img/screens/home-simple.png",
   },
   paths: {
     eyebrow: "Then",
@@ -242,7 +244,7 @@ const fr: HomeCopy = {
     items: [
       {
         to: "/docs/live-view",
-        img: "/img/screens/live-view.png",
+        img: "/img/screens/fr/live-view.png",
         alt: "Des caméras en lecture dans Live View",
         tag: "Vidéo",
         title: "Regarder chaque caméra",
@@ -250,7 +252,7 @@ const fr: HomeCopy = {
       },
       {
         to: "/docs/zigbee",
-        img: "/img/screens/zigbee-devices.png",
+        img: "/img/screens/fr/zigbee-devices.png",
         alt: "La page des appareils Zigbee",
         tag: "Capteurs",
         title: "Gérer votre réseau Zigbee",
@@ -258,7 +260,7 @@ const fr: HomeCopy = {
       },
       {
         to: "/docs/assistant",
-        img: "/img/screens/assistant-chat.png",
+        img: "/img/screens/fr/assistant-chat.png",
         alt: "L'assistant répond à une question",
         tag: "Assistant",
         focus: "right",
@@ -285,6 +287,7 @@ const fr: HomeCopy = {
     ],
     cta: "Voir le tableau de bord",
     shotAlt: "Le tableau de bord d'un appareil Caytu",
+    shot: "/img/screens/fr/home-simple.png",
   },
   paths: {
     eyebrow: "Ensuite",
