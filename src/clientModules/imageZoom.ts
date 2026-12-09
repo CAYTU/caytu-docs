@@ -33,7 +33,8 @@ function open(img: HTMLImageElement): void {
 
   const hint = document.createElement("span");
   hint.className = "cy-zoom__hint";
-  hint.textContent = "Click anywhere to close";
+  hint.textContent =
+    document.documentElement.lang === "fr" ? "Cliquez n'importe où pour fermer" : "Click anywhere to close";
   node.appendChild(hint);
 
   node.addEventListener("click", close);
