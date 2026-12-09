@@ -13,7 +13,7 @@ Three pages do the work:
 
 <div className="cy-grid cy-grid-3">
   <div className="cy-card"><h3>Devices</h3><p>Day to day. Switch things on and off.</p></div>
-  <div className="cy-card"><h3>Zigbee Devices</h3><p>What has joined, what it is reading, and pairing.</p></div>
+  <div className="cy-card"><h3>Zigbee Devices</h3><p>Pairing, controls, groups, firmware and the network map.</p></div>
   <div className="cy-card"><h3>Zigbee2MQTT</h3><p>The settings underneath.</p></div>
 </div>
 
@@ -31,19 +31,24 @@ different ones, and its documentation will say so.
 
 ## Let devices join
 
-On **Zigbee Devices**, press **Permit join**, then put the device into pairing
-the way its manual describes. It appears in the list as it joins, with what it
-can report.
+On **Zigbee Devices**, press **Add device**, then put the device into pairing
+the way its manual describes. It appears as it joins, with its picture and what
+it reports.
 
 <img src={useBaseUrl('/img/screens/zigbee-devices.png')} alt="Zigbee devices that have joined" />
 
-Each card has rename, remove, and the readings coming off that device right now.
-Pairing closes again on its own.
+Pairing closes again on its own. A green dot is a device that is answering, a
+red one is a device that has gone quiet. The switch on a card works straight
+away, and the readings update as they arrive, with no refresh.
 
 :::tip[Name them as they join]
-A list of hex addresses is unreadable six months later. Give each device a name
-that says where it is, like `cold-room-temp`, at the moment it joins.
+A list of hex addresses is unreadable six months later. Open the device and
+give it a name that says where it is, like `cold-room-temp`, at the moment it
+joins.
 :::
+
+Everything else you can do with a joined device, from dimming a lamp to
+updating its firmware, is on [Manage Zigbee devices](zigbee).
 
 ## Switch things from Devices
 
