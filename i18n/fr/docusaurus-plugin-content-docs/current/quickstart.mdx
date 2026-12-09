@@ -1,0 +1,103 @@
+---
+sidebar_position: 2
+title: Démarrage rapide
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Démarrage rapide
+
+<p className="lede">Quinze minutes, dont la plupart à attendre le téléchargement des images.</p>
+
+## 1. Créer l'appareil
+
+Connectez-vous sur [caytu.link](https://caytu.link), ajoutez votre appareil et
+copiez le lien d'enrôlement. [En savoir plus sur cette étape](create-device).
+
+## 2. Lancer le lien sur l'appareil
+
+```bash
+sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
+```
+
+Cela installe le CLI Caytu, enrôle l'appareil, installe Docker et démarre les
+services. [En savoir plus sur cette étape](enroll).
+
+:::tip[Sur une connexion lente]
+Lancez-le en mode détaché, pour qu'une session SSH coupée ne puisse pas l'arrêter :
+
+```bash
+sudo setsid nohup bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash' \
+  > /root/onboard.log 2>&1 < /dev/null &
+tail -f /root/onboard.log
+```
+:::
+
+## 3. Ouvrir le tableau de bord
+
+Allez sur `http://<ip-de-l-appareil>:8765` et choisissez un mot de passe. C'est
+le compte `admin` de cet appareil.
+
+<img src={useBaseUrl('/img/screens/first-connection.png')} alt="Choix du mot de passe du tableau de bord à la première connexion" width="420" />
+
+Gardez-le en lieu sûr. Il n'existe pas de lien de réinitialisation.
+
+## 4. Activer la licence
+
+Ouvrez **Licence** dans le menu latéral et suivez ces étapes dans l'ordre :
+
+1. Collez la clé de votre organisation (`ct_live_…`) et appuyez sur **Enregistrer la clé**.
+2. Collez le jeton de licence (`caytu-lic.v1.…`) et appuyez sur **Installer la licence**.
+3. Redémarrez les services.
+
+[En savoir plus sur cette étape](license).
+
+## 5. Le configurer
+
+<Tabs groupId="product" queryString>
+<TabItem value="iot" label="Infrastructure intelligente">
+
+| Page | Ce qu'il faut régler |
+| --- | --- |
+| **Identité** | Le nom de l'objet (thing name). Il préfixe chaque topic que l'appareil publie. |
+| **Broker local** | Hôte, port, préfixe des topics, identifiant et mot de passe du broker. |
+| **Broker distant** | Là où vont les mesures. |
+| **Contrôleur** | Le mode de diffusion. |
+
+[Connecter un broker](connect) couvre les quatre, y compris les deux réglages
+qui laissent le plus souvent un site silencieux.
+
+Prenez ensuite ce dont votre site a besoin : [capteurs](sensors),
+[caméras](cameras), [vidéo en direct](live-view), [passerelles](integrations),
+[ce qui sort de l'appareil](middleware), [alertes](alerts).
+
+Bloqué à un moment ? Demandez à l'assistant, dans le coin du tableau de bord :
+il peut lire cet appareil et vous dire ce qui ne va pas. Voir
+[l'assistant](assistant).
+
+</TabItem>
+<TabItem value="robot" label="Robotique">
+
+| Page | Ce qu'il faut régler |
+| --- | --- |
+| **Identité** | Le nom du client et de l'objet. |
+| **Broker MQTT** | Hôte, port, authentification, identifiants. |
+| **Topics** | Publier, s'abonner, ou les deux. |
+| **AWS** et **Flux vidéo** | Le canal de diffusion et le topic de la caméra. |
+
+[Robots](robots) couvre l'ensemble.
+
+</TabItem>
+</Tabs>
+
+## 6. Vérifier
+
+```bash
+caytu license status
+caytu iot status
+docker inspect -f '{{.Name}} {{.State.Running}}' $(docker ps -aq)
+```
+
+Les trois sont bons ? C'est terminé. Sinon, voir le [Dépannage](reference/troubleshooting).
