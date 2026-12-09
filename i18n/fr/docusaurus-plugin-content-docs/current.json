@@ -1,0 +1,30 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.docs.category.Set up": {
+    "message": "Installer",
+    "description": "The label for category 'Set up' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Configure": {
+    "message": "Configurer",
+    "description": "The label for category 'Configure' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Zigbee": {
+    "message": "Zigbee",
+    "description": "The label for category 'Zigbee' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Video": {
+    "message": "Vidéo",
+    "description": "The label for category 'Video' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Robots": {
+    "message": "Robots",
+    "description": "The label for category 'Robots' in sidebar 'docs'"
+  },
+  "sidebar.docs.category.Reference": {
+    "message": "Référence",
+    "description": "The label for category 'Reference' in sidebar 'docs'"
+  }
+}
