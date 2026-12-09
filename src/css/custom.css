@@ -333,8 +333,9 @@ a.cy-card:hover {
   z-index: 2;
 }
 
+/* Wide enough that the French headline stays on two lines. */
 .hero__copy {
-  max-width: 34rem;
+  max-width: 42rem;
 }
 
 .hero h1 {
@@ -436,6 +437,9 @@ a.cy-card:hover {
   gap: 2.5rem;
   align-items: center;
 }
+
+/* Without this the long command in the terminal widens the whole page on a phone. */
+.lane > * { min-width: 0; }
 
 .lane + .lane { margin-top: 3.5rem; }
 
@@ -590,6 +594,288 @@ a.cy-card:hover {
   background: var(--cy-blue);
 }
 
+/* A light-background button: the ghost one is drawn for the dark hero. */
+.btn-outline {
+  border: 1px solid var(--cy-border);
+  color: var(--ifm-color-primary);
+  background: var(--ifm-background-color);
+}
+.btn-outline:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+/* The four steps, on a card that sits across the bottom edge of the hero. */
+.hero { padding-bottom: 8rem; }
+
+.section--steps {
+  padding-top: 0;
+  margin-top: -5rem;
+  position: relative;
+  z-index: 3;
+}
+
+.stepper {
+  border: 1px solid var(--cy-border);
+  border-radius: 20px;
+  background: var(--ifm-background-surface-color, #fff);
+  box-shadow: 0 24px 70px rgba(2, 4, 12, 0.16);
+  padding: 2rem 2.2rem 1.4rem;
+}
+
+.stepper__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 1.8rem;
+}
+.stepper__head h2 { margin: 0; }
+.stepper__head .eyebrow { margin-bottom: 0.5rem; }
+.stepper__head p {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--cy-muted);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.stepper__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stepper__list li { position: relative; }
+
+/* The line that joins one number to the next. */
+.stepper__list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.95rem;
+  left: 3.9rem;
+  right: -0.9rem;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(80, 162, 255, 0.55), rgba(80, 162, 255, 0.12));
+}
+
+.stepper__list a {
+  display: block;
+  height: 100%;
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+.stepper__list a:hover {
+  background: rgba(80, 162, 255, 0.08);
+  text-decoration: none;
+}
+
+.stepper__n {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, #58a7ff, #0084d1);
+  box-shadow: 0 6px 18px rgba(0, 132, 209, 0.35);
+}
+
+.stepper__list h3 {
+  margin: 0.9rem 0 0.3rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.stepper__list p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--cy-muted);
+}
+.stepper__go {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.stepper__list a:hover .stepper__go,
+.stepper__list a:focus-visible .stepper__go {
+  opacity: 1;
+  transform: none;
+}
+
+/* Three things to look at, before anything to read. */
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.3rem;
+}
+
+.showcase__card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--cy-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--cy-surface);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.showcase__card:hover {
+  color: inherit;
+  text-decoration: none;
+  transform: translateY(-4px);
+  border-color: rgba(80, 162, 255, 0.5);
+  box-shadow: 0 22px 50px rgba(2, 4, 12, 0.14);
+}
+
+.showcase__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #061629;
+  border-bottom: 1px solid var(--cy-border);
+}
+/* Drawn larger than the frame and shifted left, so the frame shows the page
+   itself and not the dashboard's side menu. */
+.showcase__media img {
+  display: block;
+  width: 150%;
+  max-width: none;
+  margin: -3% 0 0 -27%;
+  transition: transform 0.5s ease;
+}
+/* The assistant's panel is on the right of its screenshot. */
+.showcase__media--right img { margin-left: -50%; }
+.showcase__card:hover .showcase__media img { transform: scale(1.04); }
+
+.showcase__body { padding: 1.15rem 1.3rem 1.35rem; }
+.showcase__tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cy-blue-deep);
+  background: rgba(80, 162, 255, 0.14);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+[data-theme="dark"] .showcase__tag { color: var(--cy-blue-soft); }
+.showcase__body h3 {
+  margin: 0.7rem 0 0.3rem;
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+}
+.showcase__body p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--cy-muted);
+}
+
+/* The rest of the docs, in four groups a reader can tell apart at a glance. */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.group {
+  border: 1px solid var(--cy-border);
+  border-radius: 16px;
+  background: var(--cy-surface);
+  padding: 1.2rem 0.7rem 0.7rem;
+}
+
+.group__head {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--cy-border);
+  margin-bottom: 0.5rem;
+}
+.group__icon {
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0.5rem;
+  border-radius: 10px;
+  color: var(--ifm-color-primary);
+  background: rgba(80, 162, 255, 0.14);
+}
+.group__head h3 { margin: 0 0 0.15rem; font-size: 1.05rem; }
+.group__head p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--cy-muted);
+}
+
+.group ul { list-style: none; margin: 0; padding: 0; }
+.group li a {
+  display: block;
+  padding: 0.5rem 0.6rem;
+  border-radius: 9px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.group li a:hover { background: rgba(80, 162, 255, 0.1); text-decoration: none; }
+.group li strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.group li a:hover strong { color: var(--ifm-color-primary); }
+.group li span {
+  display: block;
+  font-size: 0.83rem;
+  color: var(--cy-muted);
+}
+
+/* The last thing on the page: where to go when it does not work. */
+.help {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  border-radius: 20px;
+  padding: 2.2rem 2.4rem;
+  color: #eff2f5;
+  background:
+    radial-gradient(60% 140% at 88% 10%, rgba(0, 132, 209, 0.45), transparent 62%),
+    #050a17;
+  border: 1px solid rgba(142, 197, 255, 0.16);
+}
+.help h2 { margin: 0 0 0.4rem; color: #fff; }
+.help p { margin: 0; max-width: 32rem; color: #c2cedd; line-height: 1.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__card,
+  .showcase__media img,
+  .stepper__go,
+  .btn { transition: none; }
+  .showcase__card:hover,
+  .btn:hover { transform: none; }
+}
+
 @media (max-width: 996px) {
   .hero { min-height: 26rem; padding: 3rem 0; }
   .hero__bg { background-position: 76% center; }
@@ -603,4 +889,19 @@ a.cy-card:hover {
   .lane { grid-template-columns: 1fr; gap: 1.5rem; }
   .lane--flip > :first-child { order: 0; }
   .section { padding: 3rem 0; }
+  .hero { padding-bottom: 7rem; }
+  .stepper { padding: 1.5rem 1.2rem 1rem; }
+  .stepper__head { display: block; }
+  .stepper__head p { margin-top: 0.6rem; }
+  .stepper__list { grid-template-columns: 1fr 1fr; }
+  .stepper__list li::after { display: none; }
+  .stepper__go { opacity: 1; transform: none; }
+  .showcase { grid-template-columns: 1fr; }
+  .groups { grid-template-columns: 1fr 1fr; }
+  .help { padding: 1.6rem 1.4rem; }
+}
+
+@media (max-width: 600px) {
+  .stepper__list,
+  .groups { grid-template-columns: 1fr; }
 }
