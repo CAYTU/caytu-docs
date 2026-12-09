@@ -78,13 +78,51 @@ no spending limit.
 
 ## Talk to it
 
-The waveform icon starts a voice call, for when your hands are in a cabinet.
+A voice call is the same assistant with the same tools. Use it when your hands
+are in a cabinet and you cannot type.
+
+<img src={useBaseUrl('/img/screens/assistant-call.gif')} alt="A voice call with the assistant: it greets, answers which cameras are streaming, and shows a card to approve a change" />
+
+*A real call on a demo device, sped up. The recording has no sound.*
+
+### Start a call
+
+1. **Open the assistant** with the round button at the bottom right of the dashboard.
+2. **Press the waveform icon** at the top of the panel. The browser asks for the
+   microphone the first time. Allow it.
+3. **Just talk.** The assistant greets you first. The line under the orb says
+   whether it is listening or speaking. You can speak over it to interrupt.
+4. **Press End call** when you are done. Everything said in the call stays in the
+   conversation, so you can carry on by typing.
+
+### What happens in the recording
+
+1. The assistant greets and asks what is wrong.
+2. Asked which cameras are streaming, it checks the device and answers.
+3. Asked to change the device name, it does not change it. It puts a card on the
+   screen and says it is waiting.
+4. The change is made only after **Do it** is tapped. The assistant then asks to
+   restart a service to apply it, with a second card, and waits again.
+
+Saying "yes" out loud never approves anything. Only a tap does.
+
+### Set up voice
 
 <img src={useBaseUrl('/img/screens/assistant-voice.png')} alt="The voice settings" />
 
-Two engines, **OpenAI Realtime** and **Google Gemini Live**, each with a choice
-of voices. Voice needs its own key, so pick the engine that matches the key you
-already have.
+Open the assistant's settings and choose an engine, **OpenAI Realtime** or
+**Google Gemini Live**, and a voice. Pick the engine that matches the key you
+already have. If the assistant's own key is from the same company, voice uses
+it. If not, add a voice key from the other company.
+
+:::warning[The microphone needs a secure page]
+Browsers only give a page the microphone over HTTPS or on `localhost`. If you
+open the dashboard at `http://<device-ip>:8765`, the call cannot start and the
+assistant tells you so. Reach the dashboard through an SSH tunnel and open it as
+`127.0.0.1`. Typing works either way.
+:::
+
+A call needs internet, because the audio goes to the provider you chose.
 
 ## What it will not do
 
