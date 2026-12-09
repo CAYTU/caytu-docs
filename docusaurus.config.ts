@@ -41,7 +41,11 @@ const config: Config = {
 
   i18n: {
     defaultLocale: "en",
-    locales: ["en"],
+    locales: ["en", "fr"],
+    localeConfigs: {
+      en: { label: "English", htmlLang: "en" },
+      fr: { label: "Français", htmlLang: "fr" },
+    },
   },
 
   clientModules: ["./src/clientModules/imageZoom.ts"],
@@ -83,6 +87,7 @@ const config: Config = {
         { to: "/docs/robots", label: "Robots", position: "left" },
         { to: "/docs/reference/cli", label: "Reference", position: "left" },
         { href: "https://caytu.link", label: "Platform", position: "right" },
+        { type: "localeDropdown", position: "right" },
       ],
     },
     footer: {
