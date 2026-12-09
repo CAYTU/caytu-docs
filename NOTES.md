@@ -277,3 +277,34 @@ reader, and it needs a new dependency, so it waits for a yes.
 - The page now says voice uses the assistant's own key when the engine is from the same company, because that is what the code does. The earlier text said voice always needs its own key.
 - Found during the run, fixed in caytu-cli but not committed: the assistant's `get_stream_status` tool read a `state` field the stream service does not send, so the model answered that no camera was streaming.
 - Not tested: OpenAI Realtime against the real provider (no key). It was only run against a stand-in.
+
+## 2026-12-09, later still: the home page
+
+The owner asked for a better home page, looks and ease of use first. Changed in `src/pages/index.tsx` and `src/css/custom.css`; the hero copy and both "lane" sections are kept.
+
+- The four steps are now a numbered stepper on a card that overlaps the bottom of the hero, so the way in is the first thing after the headline.
+- New "What you get" row: three large cards with real screenshots (Live View, Zigbee, the assistant). The page had almost no picture of the product before.
+- The twelve equal "Make it yours" cards became four labelled groups with an icon each (Connect it, See it, Run it, Look it up). Zigbee, video, CLI and config reference are now linked from the home page.
+- New closing block, "Stuck on something?", with Troubleshooting and Contact.
+- Two faults fixed on the way: the "See the dashboard" button was nearly invisible on a light background, and the long command in the terminal block made the page scroll sideways on a phone.
+- Checked in light, dark and at phone width. Hover motion is switched off for readers who ask for reduced motion.
+
+## 2026-12-09, evening: French
+
+The owner asked for the docs in French and English (a local developer may read only French), and the same for the device dashboard later.
+
+- Docusaurus i18n is on: `locales: ["en", "fr"]`, English stays the default, a language menu is in the navbar. French lives under `/fr/`.
+- French files are in `i18n/fr/`. A page with no French file falls back to the English one, so the site can be translated page by page.
+- The home page text moved out of `src/pages/index.tsx` into `src/pages/_home.copy.ts`, one block per language. The page file is layout only.
+- Translated so far: home page, navbar, footer, sidebar labels, and eight pages (start here, quickstart, create device, enrol, license, dashboard, connect, sensors). Fourteen pages are still English in the French site.
+- Dashboard labels (**License**, **Save Key**, **Zigbee Devices**) are quoted in English inside the French text, because the dashboard itself is English today and so are the screenshots. When the dashboard gets French, the French pages and their screenshots need a second pass.
+- The French was written by Claude and has not been reviewed by a French speaker. It needs that before it is published.
+- `npm run start` serves one language at a time. Use `npm run start -- --locale fr`, or `npm run build && npm run serve` to get the language menu working across both.
+
+## 2026-12-09: every page in French
+
+- All 22 pages now have a French version in `i18n/fr/`. The pages quote the dashboard's French labels, taken from the dashboard's own French catalog, not translated a second time.
+- French headings that other pages link to carry the English anchor, written `\{#anchor}` because the pages are MDX.
+- English Live View page corrected: the Video setting to leave alone is "Send as-is". There is no "copy" option.
+- Screenshots on the French site still show the English dashboard. Not retaken yet.
+- Known gaps in the English pages, not fixed: the robots page lists a menu that no longer matches the robot dashboard, and several label names differ slightly from the dashboard (for example "Scan", "Restart", "DLMS concentrator").
