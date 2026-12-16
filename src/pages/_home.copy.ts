@@ -19,6 +19,7 @@ export type HomeCopy = {
     start: string;
     browse: string;
     needs: string[];
+    artAlt: string;
   };
   steps: { eyebrow: string; title: string; body: string; go: string; items: LinkCopy[] };
   showcase: {
@@ -27,7 +28,13 @@ export type HomeCopy = {
     body: string;
     items: (LinkCopy & { img: string; alt: string; tag: string; focus?: "right" })[];
   };
-  command: { eyebrow: string; title: string; body: string; comment: string; robotAlt: string };
+  kinds: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    items: (LinkCopy & { img: string; alt: string; tag: string; cta: string })[];
+  };
+  command: { eyebrow: string; title: string; body: string; comment: string };
   dashboard: {
     eyebrow: string;
     title: string;
@@ -57,6 +64,7 @@ const en: HomeCopy = {
     start: "Start in 15 minutes",
     browse: "Browse the docs",
     needs: ["64-bit Linux", "Root access", "An internet connection"],
+    artAlt: "The device dashboard, with cameras playing in Live View",
   },
   steps: {
     eyebrow: "Four steps",
@@ -118,12 +126,36 @@ const en: HomeCopy = {
       },
     ],
   },
+  kinds: {
+    eyebrow: "Two kinds of device",
+    title: "A building, or a robot",
+    body: "Same platform, same installer, same dashboard. What you configure is what differs.",
+    items: [
+      {
+        to: "/docs/quickstart",
+        img: "/img/product/iot-farm.webp",
+        alt: "A tablet held between rows of plants in a greenhouse",
+        tag: "Smart infrastructure",
+        title: "A gateway on site",
+        body: "A Raspberry Pi or another 64-bit Linux box, with the site's sensors, cameras, meters and alarms behind it.",
+        cta: "Start the quickstart",
+      },
+      {
+        to: "/docs/robots",
+        img: "/img/product/caytu-v2-home.webp",
+        alt: "A Caytu robot on open ground",
+        tag: "Robotics",
+        title: "A robot in the field",
+        body: "The same enrolment, with ROS 2 installed for you, a shorter settings tree and one broker instead of two.",
+        cta: "Set up a robot",
+      },
+    ],
+  },
   command: {
     eyebrow: "One command",
     title: "Enrolment does the whole install",
     body: "The link from the platform carries your device id and a one-time token. Run it as root and it installs the CLI, sets up the services, enrols the device and brings the stack up.",
     comment: "# on the device",
-    robotAlt: "A Caytu Sito-E service robot",
   },
   dashboard: {
     eyebrow: "One dashboard",
@@ -208,6 +240,7 @@ const fr: HomeCopy = {
     start: "Démarrer en 15 minutes",
     browse: "Parcourir la documentation",
     needs: ["Linux 64 bits", "Accès root", "Une connexion internet"],
+    artAlt: "Le tableau de bord de l'appareil, avec des caméras en lecture dans Live View",
   },
   steps: {
     eyebrow: "Quatre étapes",
@@ -269,12 +302,36 @@ const fr: HomeCopy = {
       },
     ],
   },
+  kinds: {
+    eyebrow: "Deux types d'appareil",
+    title: "Un bâtiment, ou un robot",
+    body: "Même plateforme, même installateur, même tableau de bord. Ce qui change, c'est ce que vous configurez.",
+    items: [
+      {
+        to: "/docs/quickstart",
+        img: "/img/product/iot-farm.webp",
+        alt: "Une tablette tenue entre des rangs de plants dans une serre",
+        tag: "Infrastructure intelligente",
+        title: "Une passerelle sur site",
+        body: "Un Raspberry Pi ou une autre machine Linux 64 bits, avec derrière elle les capteurs, caméras, compteurs et alarmes du site.",
+        cta: "Suivre le démarrage rapide",
+      },
+      {
+        to: "/docs/robots",
+        img: "/img/product/caytu-v2-home.webp",
+        alt: "Un robot Caytu sur un terrain dégagé",
+        tag: "Robotique",
+        title: "Un robot sur le terrain",
+        body: "Le même enrôlement, avec ROS 2 installé pour vous, un arbre de réglages plus court et un seul broker au lieu de deux.",
+        cta: "Configurer un robot",
+      },
+    ],
+  },
   command: {
     eyebrow: "Une commande",
     title: "L'enrôlement fait toute l'installation",
     body: "Le lien de la plateforme porte l'identifiant de votre appareil et un jeton à usage unique. Lancez-le en root : il installe le CLI, met en place les services, enrôle l'appareil et démarre l'ensemble.",
     comment: "# sur l'appareil",
-    robotAlt: "Un robot de service Caytu Sito-E",
   },
   dashboard: {
     eyebrow: "Un tableau de bord",
