@@ -5,103 +5,156 @@ import Layout from "@theme/Layout";
 import type { ReactNode } from "react";
 
 import { HOME_COPY, type HomeCopy } from "./_home.copy";
+import s from "./index.module.css";
 
-// The words live in _home.copy.ts, one block per language. This file is layout.
+// The words live in _home.copy.ts, one block per language. This file is layout,
+// and index.module.css is how it looks.
 function useCopy(): HomeCopy {
   const { i18n } = useDocusaurusContext();
   return HOME_COPY[i18n.currentLocale] ?? HOME_COPY.en;
 }
 
-function Hero(): ReactNode {
-  const t = useCopy().hero;
-  const art = useBaseUrl("/img/product/caytu-v2-home.webp");
+function Arrow(): ReactNode {
   return (
-    <header className="hero">
-      <div className="hero__bg" style={{ backgroundImage: `url(${art})` }} />
-      <div className="container hero__inner">
-        <div className="hero__copy">
-          <span className="eyebrow">{t.eyebrow}</span>
+    <span className={s.arrow} aria-hidden>
+      &rarr;
+    </span>
+  );
+}
+
+// A screenshot in a window frame. The page text names the image, so each
+// language shows the dashboard in that language.
+function Window({ src, alt, className }: { src: string; alt: string; className?: string }): ReactNode {
+  return (
+    <div className={s.window + (className ? " " + className : "")}>
+      <div className={s.windowBar} aria-hidden>
+        <i />
+        <i />
+        <i />
+      </div>
+      <img src={useBaseUrl(src)} alt={alt} />
+    </div>
+  );
+}
+
+function Hero(): ReactNode {
+  const copy = useCopy();
+  const t = copy.hero;
+  return (
+    <header className={s.hero}>
+      <div className={s.heroBackdrop} aria-hidden />
+      <div className={"container " + s.heroGrid}>
+        <div className={s.heroCopy}>
+          <span className={s.pill}>{t.eyebrow}</span>
           <h1>
             {t.title}
             <span>{t.titleAccent}</span>
           </h1>
           <p>{t.body}</p>
-          <div className="btn-row">
-            <Link className="btn btn-primary" to="/docs/quickstart">
-              {t.start} <span aria-hidden>&rarr;</span>
+          <div className={s.btnRow}>
+            <Link className={s.btn + " " + s.btnPrimary} to="/docs/quickstart">
+              {t.start} <Arrow />
             </Link>
-            <Link className="btn btn-ghost" to="/docs/">
+            <Link className={s.btn + " " + s.btnGhost} to="/docs/">
               {t.browse}
             </Link>
           </div>
-          <div className="need">
+          <ul className={s.needs}>
             {t.needs.map((n) => (
-              <span className="chip" key={n}>
-                {n}
-              </span>
+              <li key={n}>{n}</li>
             ))}
-          </div>
+          </ul>
+        </div>
+        <div className={s.heroArt}>
+          <Window src={copy.showcase.items[0].img} alt={t.artAlt} className={s.heroMain} />
+          <Window src={copy.dashboard.shot} alt="" className={s.heroFloat} />
         </div>
       </div>
     </header>
   );
 }
 
+function SectionHead({ eyebrow, title, body }: { eyebrow: string; title: string; body: string }): ReactNode {
+  return (
+    <div className={s.head}>
+      <span className={s.eyebrow}>{eyebrow}</span>
+      <h2>{title}</h2>
+      <p>{body}</p>
+    </div>
+  );
+}
+
 function Steps(): ReactNode {
   const t = useCopy().steps;
   return (
-    <section className="section section--steps">
+    <section className={s.section}>
       <div className="container">
-        <div className="stepper">
-          <div className="stepper__head">
-            <div>
-              <span className="eyebrow">{t.eyebrow}</span>
-              <h2>{t.title}</h2>
-            </div>
-            <p>{t.body}</p>
-          </div>
-          <ol className="stepper__list">
-            {t.items.map((s, i) => (
-              <li key={s.to}>
-                <Link to={s.to}>
-                  <span className="stepper__n">{i + 1}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                  <span className="stepper__go">
-                    {t.go} <span aria-hidden>&rarr;</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+        <SectionHead eyebrow={t.eyebrow} title={t.title} body={t.body} />
+        <ol className={s.steps}>
+          {t.items.map((step, i) => (
+            <li key={step.to}>
+              <Link to={step.to}>
+                <span className={s.stepN}>{String(i + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                <span className={s.go}>
+                  {t.go} <Arrow />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function KindImage({ src, alt }: { src: string; alt: string }): ReactNode {
+  return <img src={useBaseUrl(src)} alt={alt} loading="lazy" />;
+}
+
+function Kinds(): ReactNode {
+  const t = useCopy().kinds;
+  return (
+    <section className={s.section + " " + s.sectionAlt}>
+      <div className="container">
+        <SectionHead eyebrow={t.eyebrow} title={t.title} body={t.body} />
+        <div className={s.kinds}>
+          {t.items.map((k) => (
+            <Link className={s.kind} to={k.to} key={k.to}>
+              <KindImage src={k.img} alt={k.alt} />
+              <div className={s.kindBody}>
+                <span className={s.tag}>{k.tag}</span>
+                <h3>{k.title}</h3>
+                <p>{k.body}</p>
+                <span className={s.go}>
+                  {k.cta} <Arrow />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function ShowcaseImage({ src, alt }: { src: string; alt: string }): ReactNode {
-  return <img src={useBaseUrl(src)} alt={alt} loading="lazy" />;
-}
-
 function Showcase(): ReactNode {
   const t = useCopy().showcase;
   return (
-    <section className="section">
+    <section className={s.section}>
       <div className="container">
-        <span className="eyebrow">{t.eyebrow}</span>
-        <h2>{t.title}</h2>
-        <p className="sub">{t.body}</p>
-        <div className="showcase">
+        <SectionHead eyebrow={t.eyebrow} title={t.title} body={t.body} />
+        <div className={s.bento}>
           {t.items.map((c) => (
-            <Link className="showcase__card" to={c.to} key={c.to}>
-              <div className={"showcase__media" + (c.focus === "right" ? " showcase__media--right" : "")}>
-                <ShowcaseImage src={c.img} alt={c.alt} />
-              </div>
-              <div className="showcase__body">
-                <span className="showcase__tag">{c.tag}</span>
+            <Link className={s.tile} to={c.to} key={c.to}>
+              <div className={s.tileBody}>
+                <span className={s.tag}>{c.tag}</span>
                 <h3>{c.title}</h3>
                 <p>{c.body}</p>
+              </div>
+              <div className={s.tileMedia + (c.focus === "right" ? " " + s.tileMediaRight : "")}>
+                <KindImage src={c.img} alt={c.alt} />
               </div>
             </Link>
           ))}
@@ -116,43 +169,38 @@ function Lanes(): ReactNode {
   const c = copy.command;
   const d = copy.dashboard;
   return (
-    <section className="section section--alt">
-      <div className="container">
-        <div className="lane">
-          <div>
-            <span className="eyebrow">{c.eyebrow}</span>
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
-            <div className="terminal">
-              <span className="c">{c.comment}</span>
-              <br />
-              <span className="p">$</span> curl -fsSL &quot;https://caytu.link/api/robots/enroll/est_...&quot; | sudo bash
+    <section className={s.section + " " + s.sectionAlt}>
+      <div className={"container " + s.panels}>
+        <div className={s.panel}>
+          <span className={s.eyebrow}>{c.eyebrow}</span>
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+          <div className={s.terminal}>
+            <div className={s.windowBar} aria-hidden>
+              <i />
+              <i />
+              <i />
             </div>
-          </div>
-          <div>
-            <img className="cutout" src={useBaseUrl("/img/product/sito-e.webp")} alt={c.robotAlt} />
+            <pre>
+              <span className={s.termComment}>{c.comment}</span>
+              {"\n"}
+              <span className={s.termPrompt}>$</span> curl -fsSL &quot;https://caytu.link/api/robots/enroll/est_...&quot; | sudo bash
+            </pre>
           </div>
         </div>
 
-        <div className="lane lane--flip">
-          <div>
-            <div className="shot">
-              <img src={useBaseUrl(d.shot)} alt={d.shotAlt} />
-            </div>
-          </div>
-          <div>
-            <span className="eyebrow">{d.eyebrow}</span>
-            <h3>{d.title}</h3>
-            <p>{d.body}</p>
-            <ul>
-              {d.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-            <Link className="btn btn-outline" to="/docs/dashboard">
-              {d.cta} <span aria-hidden>&rarr;</span>
-            </Link>
-          </div>
+        <div className={s.panel}>
+          <span className={s.eyebrow}>{d.eyebrow}</span>
+          <h3>{d.title}</h3>
+          <p>{d.body}</p>
+          <ul className={s.checks}>
+            {d.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          <Link className={s.btn + " " + s.btnOutline} to="/docs/dashboard">
+            {d.cta} <Arrow />
+          </Link>
         </div>
       </div>
     </section>
@@ -184,7 +232,7 @@ const ICONS: Record<string, ReactNode> = {
 function Icon({ name }: { name: string }): ReactNode {
   return (
     <svg
-      className="group__icon"
+      className={s.groupIcon}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -201,21 +249,15 @@ function Icon({ name }: { name: string }): ReactNode {
 function Paths(): ReactNode {
   const t = useCopy().paths;
   return (
-    <section className="section">
+    <section className={s.section}>
       <div className="container">
-        <span className="eyebrow">{t.eyebrow}</span>
-        <h2>{t.title}</h2>
-        <p className="sub">{t.body}</p>
-        <div className="groups">
+        <SectionHead eyebrow={t.eyebrow} title={t.title} body={t.body} />
+        <div className={s.groups}>
           {t.groups.map((g) => (
-            <div className="group" key={g.icon}>
-              <div className="group__head">
-                <Icon name={g.icon} />
-                <div>
-                  <h3>{g.title}</h3>
-                  <p>{g.body}</p>
-                </div>
-              </div>
+            <div className={s.group} key={g.icon}>
+              <Icon name={g.icon} />
+              <h3>{g.title}</h3>
+              <p>{g.body}</p>
               <ul>
                 {g.links.map((l) => (
                   <li key={l.to}>
@@ -237,18 +279,18 @@ function Paths(): ReactNode {
 function Help(): ReactNode {
   const t = useCopy().help;
   return (
-    <section className="section">
+    <section className={s.section + " " + s.sectionLast}>
       <div className="container">
-        <div className="help">
+        <div className={s.help}>
           <div>
             <h2>{t.title}</h2>
             <p>{t.body}</p>
           </div>
-          <div className="btn-row">
-            <Link className="btn btn-primary" to="/docs/reference/troubleshooting">
-              {t.troubleshooting} <span aria-hidden>&rarr;</span>
+          <div className={s.btnRow}>
+            <Link className={s.btn + " " + s.btnPrimary} to="/docs/reference/troubleshooting">
+              {t.troubleshooting} <Arrow />
             </Link>
-            <Link className="btn btn-ghost" href="mailto:info@caytu.com">
+            <Link className={s.btn + " " + s.btnGhost} href="mailto:info@caytu.com">
               {t.contact}
             </Link>
           </div>
@@ -265,6 +307,7 @@ export default function Home(): ReactNode {
       <Hero />
       <main>
         <Steps />
+        <Kinds />
         <Showcase />
         <Lanes />
         <Paths />
