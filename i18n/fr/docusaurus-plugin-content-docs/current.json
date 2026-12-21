@@ -3,6 +3,10 @@
     "message": "Next",
     "description": "The label for version current"
   },
+  "sidebar.docs.category.Caytu devices": {
+    "message": "Appareils Caytu",
+    "description": "The label for category 'Caytu devices' in sidebar 'docs'"
+  },
   "sidebar.docs.category.Set up": {
     "message": "Installer",
     "description": "The label for category 'Set up' in sidebar 'docs'"
