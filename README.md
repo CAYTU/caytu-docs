@@ -27,6 +27,8 @@ Node 20 or newer.
 src/pages/index.tsx   the landing page, a custom React page
 src/css/custom.css    the whole design system
 src/clientModules/    click a screenshot to open it full screen
+src/theme/            the docs layout: sidebar with the brand block, top bar tools
+src/components/       DocTools: hide the sidebar, full screen
 docs/                 the documentation, served under /docs
   index.mdx           start here
   quickstart.mdx      the whole path in fifteen minutes
@@ -47,11 +49,28 @@ static/img/
 Docs are served under `/docs`, and `/` is the landing page. A new page needs an
 entry in `sidebars.ts`.
 
+## Docs layout
+
+A docs page follows the layout of a reference manual. The sidebar runs the full
+height and opens with the brand block (logo, title, language, links, search).
+The top bar spans the article only and carries tools: hide the sidebar, GitHub,
+full screen, colour mode. The page outline sits on the right under "Contents".
+On a narrow screen the ordinary navbar and its drawer are used.
+
+In `sidebars.ts`, top-level groups are captions (`collapsible: false`) and the
+groups inside them fold.
+
+Search is `@easyops-cn/docusaurus-search-local`: the index is built with the
+site, so there is no service behind it. It only exists in a production build.
+Under `npm run start` the box is there and finds nothing. To try it, run
+`npm run build && npm run serve`.
+
 ## Styling
 
 The palette comes from [caytu.ai](https://caytu.ai), which writes it in oklch.
 The sRGB values are documented at the top of `src/css/custom.css`. Type is
-Exo 2, as on the site. Dark is the default colour mode.
+Exo 2 on the landing page, as on the site, and Inter on the docs pages. Dark is
+the default colour mode.
 
 The page furniture is a small set of classes, all defined in that one file:
 `lede`, `eyebrow`, `cy-grid` with `cy-grid-2` or `cy-grid-3`, `cy-card`,
