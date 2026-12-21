@@ -50,6 +50,24 @@ const config: Config = {
 
   clientModules: ["./src/clientModules/imageZoom.ts"],
 
+  themes: [
+    [
+      // Search with no service behind it: the index is built with the site and
+      // shipped as a static file, so it works on GitHub Pages and offline. It
+      // only exists in a production build, not under `npm run start`.
+      "@easyops-cn/docusaurus-search-local",
+      {
+        hashed: true,
+        language: ["en", "fr"],
+        indexBlog: false,
+        docsRouteBasePath: "/docs",
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+        searchBarShortcutHint: true,
+      },
+    ],
+  ],
+
   presets: [
     [
       "classic",
@@ -58,6 +76,8 @@ const config: Config = {
           routeBasePath: "/docs",
           sidebarPath: "./sidebars.ts",
           editUrl: "https://github.com/CAYTU/caytu-docs/edit/main/",
+          // The sidebar already says where you are.
+          breadcrumbs: false,
         },
         blog: false,
         theme: {
@@ -82,11 +102,19 @@ const config: Config = {
         height: 22,
       },
       items: [
+        { type: "custom-sidebarToggle", position: "left" },
         { to: "/docs/quickstart", label: "Quickstart", position: "left" },
         { to: "/docs/dashboard", label: "Dashboard", position: "left" },
         { to: "/docs/robots", label: "Robots", position: "left" },
         { to: "/docs/reference/cli", label: "Reference", position: "left" },
         { href: "https://caytu.link", label: "Platform", position: "right" },
+        {
+          href: "https://github.com/CAYTU/caytu-docs",
+          position: "right",
+          className: "cy-tool cy-tool--github",
+          "aria-label": "GitHub repository",
+        },
+        { type: "custom-fullscreen", position: "right" },
         { type: "localeDropdown", position: "right" },
       ],
     },
