@@ -27,6 +27,10 @@
     "message": "Caytu Client",
     "description": "Navbar item with label Caytu Client"
   },
+  "item.label.Tutorials": {
+    "message": "Tutoriels",
+    "description": "Navbar item with label Tutorials"
+  },
   "item.label.caytu.link": {
     "message": "caytu.link",
     "description": "Navbar item with label caytu.link"
