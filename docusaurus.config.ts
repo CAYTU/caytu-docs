@@ -108,6 +108,7 @@ const config: Config = {
         { type: "docSidebar", sidebarId: "robots", label: "Robots", position: "left" },
         { type: "docSidebar", sidebarId: "client", label: "Caytu Client", position: "left" },
         { type: "docSidebar", sidebarId: "reference", label: "Reference", position: "left" },
+        { to: "/tutorials", label: "Tutorials", position: "left" },
         { type: "localeDropdown", position: "right" },
         { href: "https://caytu.link", label: "caytu.link", position: "right" },
       ],
