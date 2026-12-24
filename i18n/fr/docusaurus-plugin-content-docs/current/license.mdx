@@ -3,29 +3,39 @@ sidebar_position: 5
 title: Activer la licence
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Activer la licence
 
-<p className="lede">Les services vérifient la licence avant de démarrer. C'est donc l'étape entre un appareil déployé et un appareil qui fonctionne.</p>
+<p className="lede">Les services vérifient la licence avant de démarrer. La clé de votre organisation d'abord, la licence ensuite.</p>
 
-<img src={useBaseUrl('/img/screens/fr/license.png')} alt="La page Licence du tableau de bord" />
+Il vous faut deux éléments de la plateforme : [la clé de votre
+organisation](/docs/organization/api-keys) et [le jeton de
+licence](/docs/organization/licenses).
 
-## L'ordre compte
+## Les saisir
 
-### 1. Enregistrer la clé de votre organisation
+Ouvrez le tableau de bord de l'appareil, `http://<ip-de-l-appareil>:8765`.
 
-Collez la clé `ct_live_…` et appuyez sur **Enregistrer la clé**. L'activation en a besoin,
-elle doit donc être saisie en premier.
+<Shot name="license" alt="La page Licence du tableau de bord">
 
-### 2. Installer la licence
+1. Ouvrez **Licence**.
+2. Collez la clé qui commence par `ct_live_`.
+3. Appuyez sur **Enregistrer la clé**.
+4. Appuyez sur **Ajouter / remplacer la licence**, collez le jeton qui commence par `caytu-lic.v1.`, puis **Installer la licence**.
 
-Appuyez sur **Ajouter / remplacer la licence**, collez le jeton `caytu-lic.v1.…`, puis
-appuyez sur **Installer la licence**.
+</Shot>
 
-### 3. Redémarrer les services
+## Démarrer les services
 
-Chaque service lit sa licence au démarrage.
+Sur un nouvel appareil, ils attendaient la licence. Démarrez-les depuis un
+terminal :
+
+```bash
+sudo caytu iot bootstrap
+```
+
+Sur un robot, `sudo caytu robot bootstrap`. Quand vous remplacez la licence d'un
+appareil qui fonctionne déjà, un redémarrage depuis la page **Services** suffit.
 
 ## Ce que fait l'activation
 
@@ -44,12 +54,13 @@ caytu license install ./device.lic
 caytu license status
 ```
 
-Ajoutez `--config /etc/caytu/robot/config.yaml` pour un robot.
+Les mêmes commandes fonctionnent sur un robot.
 
 ## Renouveler
 
 Un renouvellement est un nouveau jeton installé par-dessus l'ancien. La clé de
-votre organisation est déjà sur l'appareil, il n'y a donc rien d'autre à coller.
+votre organisation est déjà sur l'appareil. Si elle a expiré depuis, [créez-en
+une nouvelle](/docs/organization/api-keys) et enregistrez-la d'abord.
 
 ```bash
 caytu license install ./renewed.lic
@@ -62,11 +73,11 @@ caytu license install ./renewed.lic
 | "This device must already be onboarded" | Enrôlez d'abord l'appareil, puis installez la licence. |
 | Device mismatch | L'appareil n'est pas dans l'organisation à laquelle cette clé appartient. |
 | 401 ou unauthorized | La clé a été révoquée, ou mal saisie. |
-| Activation limit reached | La licence a été utilisée sur autant d'appareils qu'elle le permet. Contactez Caytu. |
+| Already activated | La licence appartient à un autre appareil. Il en faut une par appareil. |
 | Signature invalid | Le jeton a été tronqué à la copie. Ils sont longs. Vérifiez les deux extrémités. |
 
 :::note[Réinstaller le système d'exploitation]
-Une installation neuve ressemble à un nouvel appareil, elle consomme donc une
-autre activation. Si votre quota est atteint, demandez d'abord à Caytu de
-libérer l'ancienne.
+Prenez un nouveau lien d'enrôlement depuis le **même** appareil sur la
+plateforme, pas depuis un nouveau. La licence appartient à cet appareil, vous
+pourrez donc l'installer à nouveau.
 :::
