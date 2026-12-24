@@ -1,0 +1,58 @@
+---
+sidebar_position: 3
+title: See and control a device
+---
+
+# See and control a device
+
+<p className="lede">Once a device is enrolled and licensed, you can watch its readings from anywhere, and send it commands.</p>
+
+## Open the live view
+
+Open **Devices** and click the device.
+
+<Shot name="device-page" alt="The page of a device">
+
+1. Press **Monitor**.
+
+</Shot>
+
+Pick topics on the left. Each one opens as a panel. Arrange them, then press
+**Save layout**.
+
+<Shot name="platform-monitor" alt="The live view of a device, with a panel for each reading" />
+
+A **topic** is one thing the device reports: a temperature, a switch, a camera, a
+position. The panel changes to suit it: a chart for a number, a map for a
+position.
+
+## The device page
+
+| Tab | What it holds |
+| --- | --- |
+| **Overview** | State, location and general information. |
+| **Management** | Change its state, who can see it, and delete it. |
+| **Deployment** | The services it may run, and a new enrolment link. |
+
+For a device another organization shares with you, you see **Overview** only.
+
+## Control it
+
+- **A robot.** Open its movement topic and drive with the keyboard, the on-screen
+  buttons or a gamepad. Read [Drive a robot](/docs/robots-drive) first, there is
+  a safety note.
+- **Switches and relays.** Use the **Devices** page of the
+  [device dashboard](/docs/dashboard).
+
+:::warning[Turn ON and Turn OFF on the platform]
+These buttons do not switch devices on an IoT box yet. Use the device dashboard
+for that.
+:::
+
+## Nothing shows up
+
+| What you see | Check |
+| --- | --- |
+| The device is offline | Its power and its internet connection. |
+| Online, but no topics | Its license. Services do not start without one. [Activate it](/docs/license). |
+| Topics, but no values | [What leaves the device](/docs/middleware), and the [streaming mode](/docs/connect). |
