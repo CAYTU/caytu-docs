@@ -19,9 +19,8 @@ title: Files and ports
 
 | Port | What |
 | --- | --- |
-| 8765 | The dashboard |
+| 8765 | The dashboard, with the camera player and web links |
 | 1883 | The local MQTT broker |
-| 1984 | The camera player and restream links |
 | 8554 | Camera streams, over RTSP |
 | 8555 | Camera streams, WebRTC media |
 
