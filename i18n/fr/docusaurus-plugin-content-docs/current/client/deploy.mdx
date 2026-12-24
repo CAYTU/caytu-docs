@@ -1,0 +1,112 @@
+---
+sidebar_position: 2
+title: Le déployer
+---
+
+
+# Déployer Caytu Client
+
+<p className="lede">Vous remplissez un court formulaire sur caytu.link et Caytu construit le déploiement. Rien à installer.</p>
+
+## Avant de commencer
+
+- Un forfait **Enterprise** actif.
+- Le rôle **Admin** dans votre organisation.
+- L'adresse e-mail de la personne qui l'administrera.
+- Une [licence](/docs/organization/licenses). Vous pouvez l'ajouter après, mais
+  d'ici là on n'accède qu'à la page de connexion.
+
+## Le créer
+
+Ouvrez **Facturation**, puis **Instances**.
+
+<Shot name="client-1-instances" alt="La liste des déploiements privés">
+
+1. Appuyez sur **Nouvelle instance**.
+
+</Shot>
+
+### 1. Où
+
+<Shot name="client-2-where" alt="Le choix de l'emplacement">
+
+1. Choisissez **Hébergée par Caytu**. Caytu s'occupe de la machine.
+2. Appuyez sur **Continuer**.
+
+</Shot>
+
+### 2. Forme
+
+<Shot name="client-3-shape" alt="Le choix de la forme, de la région et de la taille">
+
+1. Commencez par **Une machine**. Parlez à Caytu avant de choisir un cluster.
+2. La région la plus proche de vos utilisateurs. **Elle ne pourra pas changer.**
+3. **Moyenne** convient à un site normal, avec quelques dizaines d'appareils et un ou deux flux vidéo.
+
+</Shot>
+
+Ce sont les enregistrements qui prennent le plus de disque. Les montants mensuels
+de cette page sont des estimations : demandez à Caytu ce qui s'applique à votre
+contrat.
+
+### 3. Version
+
+<Shot name="client-4-version" alt="Le choix de la version">
+
+1. Gardez la version actuelle et appuyez sur **Continuer**.
+
+</Shot>
+
+### 4. Licence
+
+<Shot name="client-5-licence" alt="Le choix de la licence">
+
+1. Prenez votre licence, ou **Continuer sans licence** pour l'ajouter plus tard.
+2. Appuyez sur **Continuer**.
+
+</Shot>
+
+### 5. Détails
+
+<Shot name="client-6-details" alt="Le nom, l'adresse et l'administrateur">
+
+1. Un nom que vous reconnaîtrez.
+2. Le début de son adresse, `votre-nom.caytu.link` : 3 à 40 caractères, minuscules, chiffres et tirets.
+3. L'e-mail de l'administrateur. **Relisez-le**, l'invitation y est envoyée.
+4. Appuyez sur **Continuer**.
+
+</Shot>
+
+### 6. Vérification
+
+<Shot name="client-7-review" alt="Le résumé avant la création">
+
+1. Relisez tout, puis appuyez sur **Créer l'instance**.
+
+</Shot>
+
+## Pendant la construction
+
+La page montre chaque étape : la machine est construite, l'application démarre,
+l'administrateur est invité. La machine elle-même prend en général environ cinq
+minutes. Vous pouvez fermer la page.
+
+S'il affiche **En échec**, ouvrez l'erreur, puis appuyez sur **Réessayer**.
+
+Quand il tourne, l'administrateur reçoit un e-mail.
+[Première connexion](/docs/client/first-login).
+
+## Sur vos propres serveurs
+
+Caytu Client peut aussi tourner dans votre propre compte AWS, sur un serveur chez
+vous ou sur votre cluster Kubernetes. Vous ne pouvez pas le lancer vous-même depuis
+le formulaire : ce choix y est marqué **Indisponible**. [Écrivez à
+Caytu](mailto:info@caytu.com) et nous l'installons avec vous. Précisez :
+
+- où il doit tourner,
+- combien de sites, d'appareils et de caméras vous avez,
+- qui gère les serveurs ou le compte cloud chez vous,
+- si les serveurs ont accès à internet.
+
+Pour votre propre compte AWS, votre équipe cloud peut lire avant le [guide d'accès
+AWS](https://caytu.link/docs/aws-access).
