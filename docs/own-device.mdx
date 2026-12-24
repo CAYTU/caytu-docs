@@ -1,0 +1,275 @@
+---
+sidebar_position: 9
+title: Connect your own device
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Connect your own device
+
+<p className="lede">An ESP32, a PLC, a script: anything that speaks MQTT can join. It connects to the broker on your Caytu device, says which topics it has, and its readings show up on the platform.</p>
+
+## How it works
+
+<div className="cy-grid cy-grid-3">
+  <div className="cy-card"><h3>1. Connect</h3><p>To the Caytu device's broker, on your own network.</p></div>
+  <div className="cy-card"><h3>2. Announce</h3><p>Send one birth message that lists your topics.</p></div>
+  <div className="cy-card"><h3>3. Publish</h3><p>Send plain values on those topics.</p></div>
+</div>
+
+## What you need
+
+From the **Local Broker** page of the dashboard:
+
+| | |
+| --- | --- |
+| Address | the Caytu device's IP on your network, port `1883` |
+| Username, password | The dashboard never shows them back. If you do not have them, store new ones, then update everything else that uses the broker. |
+| Topics Prefix | The first part of every topic. The examples use `demo-farm`. |
+
+Give each device its own MQTT client ID. `controller` and `middleware` are taken.
+
+## Name your topics
+
+```
+demo-farm / greenhouse / air / temperature
+prefix      your own path      what it is
+```
+
+- **Start with the prefix, exactly.** Anything else never reaches the platform.
+- **End with what the value is.** The platform reads the name to choose the panel.
+
+| The name contains | On the platform |
+| --- | --- |
+| `temperature`, `humidity`, `voltage`, `current`, `power`, `energy`, `frequency`, `illuminance`, `water_flow` | A live value with its chart |
+| `state`, `switch`, `relay` | An ON or OFF panel |
+| anything else | The raw value |
+
+The whole topic is searched, not just the end. A temperature on
+`demo-farm/relay-room/temperature` shows up as an ON or OFF panel.
+
+## Send the birth message
+
+Publish it to `<prefix>/topics`. Each key is a group, each value is the list of
+full topics in it.
+
+```json
+{
+  "temperature": ["demo-farm/greenhouse/air/temperature"],
+  "humidity": ["demo-farm/greenhouse/air/humidity"],
+  "state": ["demo-farm/greenhouse/fan/state"],
+  "command": ["demo-farm/greenhouse/fan/command"]
+}
+```
+
+- **Real JSON, with double quotes.** With single quotes the message is ignored.
+- **A list every time**, even for one topic.
+- **Send it on every connection, then every minute, retained.** All devices share
+  this topic and the broker keeps only the last message, so repeating it is what
+  brings your device back after a restart.
+- **Only list your own topics.** Lists from several devices are added together.
+
+A topic that is not announced cannot be opened on the platform.
+
+:::note[Removing or renaming a topic]
+Topics are added, never removed, while the controller runs. After a rename,
+restart the controller from the **Services** page to clear the old one.
+:::
+
+## Publish values
+
+Plain text, one value per topic.
+
+| Send | Not |
+| --- | --- |
+| `22.5` | `22.5 °C` |
+| `-3` | `{"value": -3}` |
+| `ON`, `OFF` | `on`, `1` |
+
+## Take commands
+
+For something you can switch, use two topics with the same path:
+
+- `…/fan/command`: your device **listens** here for `ON` or `OFF`.
+- `…/fan/state`: your device **reports** here, retained, after it has switched.
+
+Announce both. It then appears on the **Devices** page of the dashboard, with its
+state and an ON and OFF.
+
+<Shot name="dash-devices" alt="The Devices page of the dashboard">
+
+1. Your device appears here. Press **ON** or **OFF** to try it.
+
+</Shot>
+
+:::warning[Switch from the dashboard for now]
+The **Turn ON** button in the platform's monitor does not reach these devices
+yet. Readings and states do show there.
+:::
+
+:::note[Pumps stop on their own]
+If the part just before `/command` is `pump`, as in `well/pump/command`, a
+platform command to turn it on is followed by an OFF after the controller's
+watering time, 5 seconds unless you change it. Do not rely on it as your only
+protection: put a limit in the device too.
+:::
+
+## A full example
+
+A temperature and humidity sensor, and a fan.
+
+<Tabs groupId="own-device" queryString>
+<TabItem value="esphome" label="ESPHome">
+
+```yaml
+esphome:
+  name: greenhouse
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+substitutions:
+  prefix: demo-farm            # Topics Prefix, from the Local Broker page
+  birth: >-
+    {"temperature":["demo-farm/greenhouse/air/temperature"],
+    "humidity":["demo-farm/greenhouse/air/humidity"],
+    "state":["demo-farm/greenhouse/fan/state"],
+    "command":["demo-farm/greenhouse/fan/command"]}
+
+mqtt:
+  broker: 192.168.1.50         # your Caytu device
+  port: 1883
+  username: !secret mqtt_username
+  password: !secret mqtt_password
+  client_id: greenhouse
+  discovery: false
+  birth_message:
+    topic: ${prefix}/topics
+    payload: ${birth}
+    retain: true
+
+interval:
+  - interval: 60s
+    then:
+      - mqtt.publish:
+          topic: ${prefix}/topics
+          payload: ${birth}
+          retain: true
+
+sensor:
+  - platform: dht
+    model: DHT22
+    pin: GPIO4
+    update_interval: 30s
+    temperature:
+      name: Air temperature
+      state_topic: ${prefix}/greenhouse/air/temperature
+    humidity:
+      name: Air humidity
+      state_topic: ${prefix}/greenhouse/air/humidity
+
+switch:
+  - platform: gpio
+    name: Fan
+    pin: GPIO16
+    state_topic: ${prefix}/greenhouse/fan/state
+    command_topic: ${prefix}/greenhouse/fan/command
+```
+
+</TabItem>
+<TabItem value="python" label="Python">
+
+Needs `paho-mqtt` 2 or later. Set `BROKER_HOST`, `BROKER_USER` and `BROKER_PASS`
+in the environment.
+
+```python
+import json, os, random, time
+import paho.mqtt.client as mqtt
+
+PREFIX = "demo-farm"              # Topics Prefix, from the Local Broker page
+BASE = f"{PREFIX}/greenhouse"
+
+BIRTH = {
+    "temperature": [f"{BASE}/air/temperature"],
+    "humidity": [f"{BASE}/air/humidity"],
+    "state": [f"{BASE}/fan/state"],
+    "command": [f"{BASE}/fan/command"],
+}
+
+
+def announce(client):
+    client.publish(f"{PREFIX}/topics", json.dumps(BIRTH), qos=1, retain=True)
+
+
+def on_connect(client, userdata, flags, reason_code, properties):
+    client.subscribe(f"{BASE}/fan/command")
+    announce(client)
+    client.publish(f"{BASE}/fan/state", "OFF", retain=True)
+
+
+def on_message(client, userdata, msg):
+    wanted = msg.payload.decode()
+    if wanted in ("ON", "OFF"):
+        # Switch the real output here, then report what it is now.
+        client.publish(f"{BASE}/fan/state", wanted, retain=True)
+
+
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="greenhouse")
+client.username_pw_set(os.environ["BROKER_USER"], os.environ["BROKER_PASS"])
+client.on_connect = on_connect
+client.on_message = on_message
+client.connect(os.environ["BROKER_HOST"], int(os.environ.get("BROKER_PORT", 1883)))
+client.loop_start()
+
+last_birth = time.monotonic()
+while True:
+    client.publish(f"{BASE}/air/temperature", f"{random.uniform(21, 24):.1f}")
+    client.publish(f"{BASE}/air/humidity", f"{random.uniform(55, 65):.0f}")
+    if time.monotonic() - last_birth > 60:
+        announce(client)
+        last_birth = time.monotonic()
+    time.sleep(5)
+```
+
+</TabItem>
+</Tabs>
+
+## See it on the platform
+
+Open the device on [caytu.link](https://caytu.link) and press **Monitor**. Your
+groups are in the **Topics** list. Press **+** next to a topic to open its panel,
+and **Save layout** to keep the arrangement.
+
+<img src={useBaseUrl('/img/screens/platform-monitor.png')} alt="Live temperature, humidity and fan state on the platform" />
+
+## If the device cannot send a birth message
+
+Some devices only publish. The [middleware](middleware) can announce them for
+you: add the last word of their topics, such as `temperature`, to **Allowed Data
+Types**. The topics still have to start with the prefix.
+
+## If it does not show up
+
+| What you see | Usually means |
+| --- | --- |
+| Connection refused, not authorized | Wrong username or password. Also normal for a few seconds while the Caytu device starts, so keep retrying. |
+| It connects, then drops, over and over | Two devices share a client ID. |
+| Nothing in the Topics list | The birth message is not valid JSON, or went to the wrong topic. |
+| The topic is listed, the panel stays empty | The topic does not start with the prefix, or nothing has been published since you opened it. |
+| The value shows as raw text | It has a unit or JSON around it. |
+
+Watch what your device really sends:
+
+```bash
+mosquitto_sub -h <device-ip> -u USER -P PASS -t 'demo-farm/#' -v
+```
