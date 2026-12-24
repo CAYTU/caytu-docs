@@ -1,0 +1,62 @@
+---
+sidebar_position: 2
+title: Organization keys
+---
+
+
+# Organization keys
+
+<p className="lede">You need a key to activate a device license. On the platform it is called an API token.</p>
+
+## Create one
+
+Open **Account**, then **API Tokens**.
+
+<Shot name="key-1-page" alt="The API Tokens page" use={[2]}>
+
+1. Press **Create Token**.
+
+</Shot>
+
+<Shot name="key-2-create" alt="The form for a new token" size="small">
+
+1. Name it after the place it is used, like `demo-farm-gateway`.
+2. Choose when it expires.
+3. Press **Create**.
+
+</Shot>
+
+<Shot name="key-3-copy" alt="The new token, shown once" size="small">
+
+1. Copy it now. **It is shown once.** If you lose it, create another and revoke this one.
+
+</Shot>
+
+:::note[If you cannot open the page]
+**API Tokens** needs the Enterprise plan, and the Admin role or ownership of the
+organization.
+:::
+
+Next: [activate a license](/docs/license).
+
+## Three things that look alike
+
+| | Starts with | Used for | Lasts |
+| --- | --- | --- | --- |
+| **Enrolment link** | `est_` | Adding one device | 15 minutes, one use |
+| **Organization key** | `ct_live_` | Activating licenses, programs | Until it expires or you revoke it |
+| **License token** | `caytu-lic.v1.` | Allowing one device to work | Until the license expires |
+
+## Keep it safe
+
+- Treat it like a password. It acts with the rights of the person who created it.
+- Never put it in an email, a chat, a screenshot or a code repository.
+- Use one key for each site, so that revoking one does not affect the rest.
+
+## Revoke one
+
+In **API Tokens**, revoke the key. It stops working immediately. You only see the
+keys you created, so a colleague's key has to be revoked by that colleague.
+
+A device whose license is already active keeps working. It needs a valid key again
+the next time you install a license on it.
