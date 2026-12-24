@@ -1,0 +1,93 @@
+---
+sidebar_position: 3
+title: First sign in
+---
+
+# First sign in
+
+<p className="lede">The administrator you named receives a link by email. From there, four things make the deployment yours.</p>
+
+## Open the invitation
+
+The link works **once**, for **7 days**. Open it, choose a password, then sign in.
+
+<Shot name="cc-1-login" alt="The sign in page of the deployment">
+
+1. The email address that received the invitation.
+2. Press **Sign In**.
+
+</Shot>
+
+Nothing arrived? Look in the spam folder. Then, on caytu.link, open **Billings**,
+**Instances**, your deployment, and press **Resend invitation**. The number of
+times per day is limited, so check the address first.
+
+## 1. Connect your email server
+
+Do this before inviting anyone, because invitations go through it. It is in
+**Admin Space**, **System Settings**.
+
+## 2. Add your brand
+
+<Shot name="cc-4-brand" alt="The company name, slogan and colours">
+
+1. Open **Admin Space**, then **System Settings**. Set the name, the slogan, the colours and the logos.
+
+</Shot>
+
+## 3. Invite people
+
+<Shot name="cc-2-users" alt="The Users tab of the Admin Space">
+
+1. Open **Admin Space**, then **Users**.
+2. Press **Invite User**.
+
+</Shot>
+
+<Shot name="cc-3-invite" alt="The invitation form" size="small">
+
+1. Their email address.
+2. Their role. Then choose the blocs they can see, and press **Send Invitation**.
+
+</Shot>
+
+| Role | What it can do |
+| --- | --- |
+| **User** | Follow the sites they are given. |
+| **Admin** | The same, and manage users. |
+| **Super admin** | Everything, including settings. The first account is one. |
+
+You can also create your own roles, limited to a zone, a period or certain parts
+of the application.
+
+## 4. Connect your devices
+
+Devices send their readings to an MQTT broker, and **MQTT Streamer** brings them
+in. Only a super admin can do this.
+
+<Shot name="cc-5-streamer" alt="The MQTT Streamer tab">
+
+1. Open **Admin Space**, then **MQTT Streamer**.
+2. Press **Create Configuration**.
+
+</Shot>
+
+<Shot name="cc-6-streamer-form" alt="The form for a new broker" size="small">
+
+1. The address of the broker, and its port.
+2. Open **Devices**, press **Add Device**, and give its **Device ID**, **Stack Name** and **Thing Name**.
+
+</Shot>
+
+Use the same stack name and thing name as in the
+[device's own settings](/docs/connect).
+
+:::note[Not sure which broker to use]
+Ask Caytu before you change a device that already works. The right address depends
+on how your deployment was set up.
+:::
+
+## The phone app
+
+Open **Admin Space**, **System Settings**, **Mobile Pairing**, and scan the QR code
+with the app.
