@@ -326,34 +326,6 @@
     "message": "Tags",
     "description": "The title of the tag list page"
   },
-  "sidebar.language.label": {
-    "message": "Langue",
-    "description": "Label above the language selector"
-  },
-  "sidebar.brand.home": {
-    "message": "Documentation des appareils Caytu, accueil",
-    "description": "Accessible name of the logo link in the docs sidebar"
-  },
-  "sidebar.brand.title": {
-    "message": "Documentation des appareils",
-    "description": "Site title under the logo in the docs sidebar"
-  },
-  "sidebar.brand.platform": {
-    "message": "Plateforme",
-    "description": "Link to the Caytu platform in the docs sidebar"
-  },
-  "docTools.sidebar.show": {
-    "message": "Afficher le menu"
-  },
-  "docTools.sidebar.hide": {
-    "message": "Masquer le menu"
-  },
-  "docTools.fullscreen.exit": {
-    "message": "Quitter le plein écran"
-  },
-  "docTools.fullscreen.enter": {
-    "message": "Plein écran"
-  },
   "theme.SearchBar.label": {
     "message": "Rechercher"
   },
@@ -374,5 +346,11 @@
   },
   "theme.SearchPage.documentsFound.plurals": {
     "message": "{count} document trouvé|{count} documents trouvés"
+  },
+  "shot.enlarge": {
+    "message": "Agrandir l'image"
+  },
+  "shot.close": {
+    "message": "Fermer"
   }
 }
