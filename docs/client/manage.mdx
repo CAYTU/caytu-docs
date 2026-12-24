@@ -1,0 +1,61 @@
+---
+sidebar_position: 4
+title: Look after it
+---
+
+# Look after your deployment
+
+<p className="lede">Updates, license, logs and shutting down are all on caytu.link: open Billings, then Instances, and pick yours. This takes the Admin role.</p>
+
+<Shot name="client-1-instances" alt="A deployment on the Instances page, with its version, license and logs" />
+
+## What each status means
+
+| Status | Meaning |
+| --- | --- |
+| **Provisioning** | It is being built. |
+| **Running** | It has started. If the application still refuses to work, check the license. |
+| **Failed** | It did not start. Open the error, then press **Try again**. |
+| **Terminated** | It is stopped. Its data is kept. |
+
+## Update
+
+Under **Version**, press **Update** and pick a release. Choose **Now**, or **At a
+time I choose** to do it when nobody is working. The application is unreachable
+for a short while. Your data and settings stay.
+
+## Add or change the license
+
+Press **Attach a licence** or **Change licence** and pick one. The deployment
+restarts and reports back within a few minutes.
+
+## Use your own address
+
+Press **Use your own domain**. The page shows the DNS records to add, which is a
+job for whoever manages your domain name.
+
+## Logs and restart
+
+**Logs** shows what each service wrote recently. Attach it when you ask for help,
+after removing passwords and links. **Restart** makes the application unreachable
+for about a minute and deletes nothing.
+
+## Stop it
+
+- **Terminate** stops it and keeps the data. **Restore** brings it back. The
+  address is released, so somebody else can take the name in the meantime.
+- **Destroy** deletes a terminated deployment, with its database, recordings and
+  files.
+
+:::danger[Destroy cannot be undone]
+Save what you need first.
+:::
+
+## Common problems
+
+| Problem | What to do |
+| --- | --- |
+| People can sign in, but nothing else works | There is no valid license. Attach one. |
+| The administrator's email never came | Check the address and the spam folder, then **Resend invitation**. |
+| A former colleague still has access | Remove them in the deployment too. Accounts are separate from caytu.link. |
+| It cannot be restored | Its address may have been taken. Contact Caytu. |
