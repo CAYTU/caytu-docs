@@ -8,9 +8,27 @@ import TabItem from '@theme/TabItem';
 
 # Enrol the device
 
-<p className="lede">One command. It installs the CLI, registers the device, installs Docker and starts the services.</p>
+<p className="lede">Copy one command from the platform and run it on the device. It does the rest.</p>
 
-## Run it
+## Before you run it
+
+- A 64-bit computer running **Debian, Ubuntu or Raspberry Pi OS (64-bit)**. For a
+  robot, Ubuntu 22.04 or 24.04.
+- Root access, `curl`, and an internet connection.
+- A link that is less than 15 minutes old.
+
+## Copy the command
+
+It is on the last step of [Create the device](/docs/create-device). You can also
+get a new one at any time from the device's page, with the Admin or Operator role.
+
+<Shot name="device-6-link" alt="The install command on the platform" use={[1]}>
+
+1. Copy it.
+
+</Shot>
+
+## Run it on the device
 
 ```bash
 sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
@@ -43,11 +61,26 @@ either: a relaunch picks up the layers already on disk.
 
 ```bash
 caytu auth whoami
-caytu iot status
 ```
 
-Then open `http://<device-ip>:8765` and set your password.
-[The dashboard](dashboard).
+The device also turns **Online** in the device list on the platform.
+
+A new device ends by saying its services are waiting for a license. That is
+expected.
+
+## Open its dashboard
+
+On the same network, go to `http://<device-ip>:8765`.
+
+<Shot name="first-connection" alt="Choosing the password of the dashboard" size="small">
+
+1. Choose a password of at least eight characters.
+2. Type it again.
+3. Press the button. Keep the password safe, there is no reset link.
+
+</Shot>
+
+Next: [activate the license](/docs/license).
 
 ## Doing it in pieces
 
@@ -86,8 +119,8 @@ caytu --version
 ```
 
 On Debian, Ubuntu and Raspberry Pi OS this sets up a signed package repository,
-so later upgrades are a normal `apt` upgrade. On other distributions it installs
-a self-contained build.
+so later upgrades are a normal `apt` upgrade. Other distributions are not
+supported for enrolment, because Docker is installed with `apt`.
 
 ## Starting over
 
