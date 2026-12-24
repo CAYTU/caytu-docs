@@ -23,7 +23,13 @@ Branchez la clé USB Zigbee, puis sur **Zigbee2MQTT** choisissez-la sous
 **Coordinateur**. Le tableau de bord l'attache à un nom stable : elle continue
 donc de fonctionner après un redémarrage, même si Linux renumérote les ports USB.
 
-<img src={useBaseUrl('/img/screens/fr/zigbee2mqtt.png')} alt="La page des réglages Zigbee2MQTT" />
+<Shot name="zigbee2mqtt" alt="La page des réglages Zigbee2MQTT">
+
+1. Les mesures à transmettre. Ajoutez-les une par une.
+2. La première partie de chaque topic Zigbee.
+3. La clé USB.
+
+</Shot>
 
 Changer de coordinateur recrée le service Zigbee. **Adaptateur** et **Débit (bauds)**
 sont préréglés pour les clés que nous livrons. Une autre clé peut en demander
@@ -57,7 +63,11 @@ variation d'une lampe à la mise à jour de son firmware, se trouve dans
 Tout ce qui, sur l'appareil, accepte une commande apparaît sur **Appareils**,
 Zigbee ou non, avec son état et un ON et un OFF.
 
-<img src={useBaseUrl('/img/screens/fr/devices.png')} alt="La page Appareils" />
+<Shot name="dash-devices" alt="La page Appareils">
+
+1. Appuyez sur **ON** ou **OFF**.
+
+</Shot>
 
 Cette page est aussi dans la vue Simple : quelqu'un qui ne doit jamais voir les
 réglages peut donc quand même faire fonctionner le site.
