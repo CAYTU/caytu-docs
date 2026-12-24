@@ -3,13 +3,16 @@ sidebar_position: 12
 title: Ce qui quitte l'appareil
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # Ce qui quitte l'appareil
 
 <p className="lede">Les capteurs, les passerelles et les caméras publient tous sur le broker de l'appareil. Le middleware est la porte entre ce broker et l'extérieur : il décide ce qui est transmis et ce qui reste sur place.</p>
 
-<img src={useBaseUrl('/img/screens/fr/middleware.png')} alt="La page Middleware" />
+<Shot name="middleware" alt="La page Middleware">
+
+1. Les types de mesures à accepter, comme `temperature`.
+2. Les topics à transmettre, comme `state`.
+
+</Shot>
 
 ## Les deux listes
 
@@ -18,10 +21,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 | **Types de données autorisés** | Les types de messages que le middleware accepte de traiter, comme `temperature`. Tout le reste est abandonné sur place. |
 | **Topics transmis** | Les topics transmis au broker distant, comme `state`. |
 
-Les deux se remplissent une entrée à la fois, et les deux sont vides au départ.
+Les deux se remplissent une entrée à la fois. Un nouvel appareil a déjà les entrées
+courantes, comme `temperature` et `state`. Ajoutez les types de vos propres capteurs.
 
-:::warning[Vide veut dire que rien ne sort]
-Un appareil sans topic transmis fonctionne parfaitement et n'envoie rien à la
+:::warning[Ce qui n'est pas listé ne sort pas]
+Un appareil sans topic transmis correspondant fonctionne parfaitement et n'envoie rien à la
 plateforme. Si des mesures manquent dans le cloud alors que le tableau de bord
 les affiche en local, cette page est le premier endroit où regarder.
 :::
