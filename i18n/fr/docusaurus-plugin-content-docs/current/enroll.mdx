@@ -8,9 +8,28 @@ import TabItem from '@theme/TabItem';
 
 # Enrôler l'appareil
 
-<p className="lede">Une seule commande. Elle installe le CLI, enregistre l'appareil, installe Docker et démarre les services.</p>
+<p className="lede">Copiez une commande depuis la plateforme et lancez-la sur l'appareil. Elle fait le reste.</p>
 
-## La lancer
+## Avant de commencer
+
+- Un ordinateur 64 bits sous **Debian, Ubuntu ou Raspberry Pi OS (64 bits)**. Pour
+  un robot, Ubuntu 22.04 ou 24.04.
+- Un accès root, `curl` et une connexion internet.
+- Un lien de moins de 15 minutes.
+
+## Copier la commande
+
+Elle est à la dernière étape de [Créer l'appareil](/docs/create-device). Vous
+pouvez aussi en obtenir une nouvelle à tout moment depuis la page de l'appareil,
+avec le rôle Admin ou Operator.
+
+<Shot name="device-6-link" alt="La commande d'installation sur la plateforme" use={[1]}>
+
+1. Copiez-la.
+
+</Shot>
+
+## La lancer sur l'appareil
 
 ```bash
 sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
@@ -43,11 +62,26 @@ perdu non plus : une relance reprend les couches déjà sur le disque.
 
 ```bash
 caytu auth whoami
-caytu iot status
 ```
 
-Ouvrez ensuite `http://<ip-de-l-appareil>:8765` et choisissez votre mot de passe.
-[Le tableau de bord](dashboard).
+L'appareil passe aussi à **Online** dans la liste des appareils de la plateforme.
+
+Un nouvel appareil termine en disant que ses services attendent une licence.
+C'est normal.
+
+## Ouvrir son tableau de bord
+
+Sur le même réseau, allez sur `http://<ip-de-l-appareil>:8765`.
+
+<Shot name="first-connection" alt="Choix du mot de passe du tableau de bord" size="small">
+
+1. Choisissez un mot de passe d'au moins huit caractères.
+2. Tapez-le une deuxième fois.
+3. Appuyez sur le bouton. Gardez ce mot de passe, il n'existe pas de lien de réinitialisation.
+
+</Shot>
+
+Ensuite : [activer la licence](/docs/license).
 
 ## Le faire par étapes
 
@@ -87,7 +121,8 @@ caytu --version
 
 Sur Debian, Ubuntu et Raspberry Pi OS, cela met en place un dépôt de paquets
 signé : les mises à jour suivantes sont donc une mise à jour `apt` ordinaire.
-Sur les autres distributions, cela installe une version autonome.
+Les autres distributions ne sont pas prises en charge pour l'enrôlement, car
+Docker est installé avec `apt`.
 
 ## Repartir de zéro
 
