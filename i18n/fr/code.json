@@ -333,7 +333,7 @@
     "message": "Aucun résultat"
   },
   "theme.SearchBar.seeAll": {
-    "message": "Voir les {count} résultats"
+    "message": "Voir tous les résultats"
   },
   "theme.SearchPage.emptyResultsTitle": {
     "message": "Rechercher dans la documentation"

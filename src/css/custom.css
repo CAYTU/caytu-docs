@@ -122,6 +122,24 @@
   border-radius: 8px;
 }
 
+/* Six tabs on a small laptop: keep the tabs whole, give up what can be spared.
+   caytu.link stays in the footer. */
+@media (min-width: 997px) and (max-width: 1380px) {
+  .navbar__title,
+  .navbar__items--right > a[href="https://caytu.link"],
+  .navbar kbd {
+    display: none;
+  }
+
+  .navbar__items:not(.navbar__items--right) > .navbar__link {
+    padding: 0 0.6rem;
+  }
+
+  .navbar__search-input {
+    width: 10rem;
+  }
+}
+
 /* ── menu ── */
 
 .theme-doc-sidebar-container {

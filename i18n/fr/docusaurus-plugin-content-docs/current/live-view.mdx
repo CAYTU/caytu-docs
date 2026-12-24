@@ -27,7 +27,7 @@ la connexion, et l'appareil arrête de lire cette caméra : regarder ne coûte r
 quand personne ne regarde.
 
 :::note[La Vue en direct est dans les deux vues]
-C'est l'une des cinq pages que garde la vue Simple. Un opérateur qui ne doit
+C'est l'une des pages que garde la vue Simple. Un opérateur qui ne doit
 jamais voir les réglages peut donc quand même regarder les caméras.
 :::
 
@@ -41,6 +41,9 @@ la vidéo.
 | **Auto** | Utilise AWS quand les certificats de l'appareil sont complets, sinon le mode local. C'est la valeur par défaut. |
 | **AWS KVS** | Les spectateurs se connectent par Amazon Kinesis Video Streams. Fonctionne de partout, sans port entrant. |
 | **Local** | Votre propre serveur de signalisation. Rien ne sort de votre réseau. |
+
+Avec **Auto**, appuyez sur **Afficher les réglages locaux** pour voir les champs
+locaux.
 
 Local demande une **URL de signalisation**, soit l'hôte et le port de ce
 serveur. Une **URL TURN** n'est nécessaire que si les spectateurs et l'appareil
@@ -75,7 +78,7 @@ programme demande.
 | --- | --- |
 | Un navigateur, pour vérifier que la caméra fonctionne | **Lecteur** |
 | Un enregistreur, VLC ou ffmpeg | **RTSP** |
-| Votre propre page web | **WebRTC** pour le délai le plus faible, **HLS** pour la compatibilité la plus large |
+| Une page web, pour des personnes connectées au tableau de bord | **WebRTC** pour le délai le plus faible, **HLS** pour la compatibilité la plus large |
 | Une vignette ou l'image d'une alerte | **Instantané** |
 
 La caméra n'est toujours lue qu'une seule fois, quel que soit le nombre de liens
@@ -83,9 +86,10 @@ utilisés. Un format que la caméra ne produit pas elle-même est converti sur
 l'appareil, ce qui consomme du CPU. Le MJPEG est toujours converti, c'est donc
 le plus coûteux.
 
-:::warning[Aucune authentification sur ces liens]
-Ils fonctionnent pour toute personne du réseau qui a l'adresse. Voir
-[les ports](video#ports) avant d'en partager un.
+:::warning[RTSP n'a aucune authentification]
+Les liens web ne s'ouvrent que dans un navigateur connecté au tableau de bord. Le
+lien RTSP fonctionne pour toute personne du réseau qui a l'adresse. Voir
+[les ports](video#ports) avant de le partager.
 :::
 
 ## Publier une caméra sur Internet \{#publish-a-camera-to-the-internet}

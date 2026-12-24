@@ -29,6 +29,7 @@ src/css/custom.css    colours, type, top bar, menu, article
 src/components/Shot   a screen with numbered markers and the lines under it
 src/components/Cards  links with a picture on top
 src/data/shots.json   every marked picture, and where its markers sit
+src/data/tutorials.ts the videos on the Tutorials page
 src/clientModules/    click a plain picture to open it full screen
 src/theme/            makes Shot, Cards and Card usable in any page
 docs/                 the documentation, served under /docs
@@ -77,6 +78,12 @@ Captures use invented data only: no customer, no price, no real address, no key.
 
 Each product is a tab in the top bar with its own menu, in `sidebars.ts`. A page
 lives in one menu. Another menu can point to it with `ref`.
+
+## Tutorials
+
+The **Tutorials** tab shows the videos listed in `src/data/tutorials.ts`. Upload
+the video to YouTube, then add its id and its title in both languages. While the
+list is empty, the page says videos are coming and points to the picture guides.
 
 ## Styling
 

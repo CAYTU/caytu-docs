@@ -26,7 +26,7 @@ the device stops pulling that camera: watching costs nothing when nobody is
 looking.
 
 :::note[Live View is in both views]
-It is one of the five pages the Simple view keeps, so an operator who should
+It is one of the pages the Simple view keeps, so an operator who should
 never see settings can still watch cameras.
 :::
 
@@ -40,6 +40,8 @@ video.
 | **Auto** | Use AWS when the device's certificates are complete, otherwise local. The default. |
 | **AWS KVS** | Viewers connect through Amazon Kinesis Video Streams. Works from anywhere, no inbound ports. |
 | **Local** | Your own signaling server. Nothing leaves your network. |
+
+With **Auto**, press **Show local settings** to see the local fields.
 
 Local needs a **Signaling URL**, the host and port of that server. A **TURN
 URL** is only needed when viewers and the device cannot reach each other
@@ -73,16 +75,17 @@ asks for.
 | --- | --- |
 | A browser, to check the camera works | **Player** |
 | A recorder, VLC or ffmpeg | **RTSP** |
-| Your own web page | **WebRTC** for the lowest delay, **HLS** for the widest support |
+| A web page, for people signed in to the dashboard | **WebRTC** for the lowest delay, **HLS** for the widest support |
 | A thumbnail or an alert picture | **Snapshot** |
 
 The camera is still pulled only once, however many of these are in use. A
 format the camera does not produce itself is converted on the device, which
 costs CPU. MJPEG is always converted, so it is the expensive one.
 
-:::warning[No login on these links]
-They work for anyone on the network who has the address. See
-[ports](video#ports) before you share one.
+:::warning[RTSP has no login]
+The web links only open in a browser signed in to the dashboard. The RTSP link
+works for anyone on the network who has the address. See [ports](video#ports)
+before you share it.
 :::
 
 ## Publish a camera to the internet
