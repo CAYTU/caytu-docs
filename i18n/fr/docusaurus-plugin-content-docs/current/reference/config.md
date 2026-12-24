@@ -19,9 +19,8 @@ title: Fichiers et ports
 
 | Port | Quoi |
 | --- | --- |
-| 8765 | Le tableau de bord |
+| 8765 | Le tableau de bord, avec le lecteur des caméras et les liens web |
 | 1883 | Le broker MQTT local |
-| 1984 | Le lecteur des caméras et les liens de rediffusion |
 | 8554 | Flux des caméras, en RTSP |
 | 8555 | Flux des caméras, média WebRTC |
 
