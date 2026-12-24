@@ -3,10 +3,6 @@
     "message": "Installer",
     "description": "The title of the footer links column with title=Set up in the footer"
   },
-  "link.title.Configure": {
-    "message": "Configurer",
-    "description": "The title of the footer links column with title=Configure in the footer"
-  },
   "link.title.Help": {
     "message": "Aide",
     "description": "The title of the footer links column with title=Help in the footer"
@@ -74,5 +70,17 @@
   "copyright": {
     "message": "© 2026 Caytu.",
     "description": "The footer copyright"
+  },
+  "link.title.Products": {
+    "message": "Produits",
+    "description": "Footer"
+  },
+  "link.item.label.Caytu platform": {
+    "message": "Plateforme Caytu",
+    "description": "Footer"
+  },
+  "link.item.label.Plans and billing": {
+    "message": "Forfaits et facturation",
+    "description": "Footer"
   }
 }
