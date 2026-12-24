@@ -3,13 +3,16 @@ sidebar_position: 12
 title: What leaves the device
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # What leaves the device
 
 <p className="lede">Sensors, bridges and cameras all publish to the broker on the device. The middleware is the gate between that broker and the outside: it decides what is forwarded and what stays home.</p>
 
-<img src={useBaseUrl('/img/screens/middleware.png')} alt="The Middleware page" />
+<Shot name="middleware" alt="The Middleware page">
+
+1. The kinds of reading to accept, such as `temperature`.
+2. The topics to send on, such as `state`.
+
+</Shot>
 
 ## The two lists
 
@@ -18,10 +21,11 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 | **Allowed Data Types** | The message types the middleware will process at all, such as `temperature`. Anything else is dropped where it is. |
 | **Forwarding Topics** | The topics that are passed on to the remote broker, such as `state`. |
 
-Both are added one entry at a time, and both start empty.
+Both are added one entry at a time. A new device starts with common entries, such
+as `temperature` and `state`. Add the types your own sensors use.
 
-:::warning[Empty means nothing goes out]
-A device with no forwarding topics works perfectly and sends nothing to the
+:::warning[Not listed means it stays home]
+A device with no matching forwarding topic works perfectly and sends nothing to the
 platform. If readings are missing from the cloud and the dashboard shows them
 locally, this page is the first place to look.
 :::
