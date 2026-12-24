@@ -3,89 +3,104 @@ sidebar_position: 17
 title: Set up a robot
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # Set up a robot
 
-<p className="lede">Same platform, same installer, same dashboard. A shorter settings tree and one broker instead of two.</p>
+<p className="lede">Caytu Robots connects a robot that runs ROS 2 to the platform, so you can see it and drive it from a browser.</p>
 
-<img src={useBaseUrl('/img/screens/robot-dashboard.png')} alt="The robot dashboard" />
+<Shot name="robot-dashboard" alt="The dashboard of a robot" />
 
-## Same as any device
+## Before you start
 
-[Create it on the platform](create-device), [run the enrolment
-link](enroll), [activate the license](license), then [open the
-dashboard](dashboard) and set a password.
+- **Ubuntu 22.04 or 24.04**, 64-bit, on the robot's computer. The installer sets
+  up ROS 2 for these. It keeps a ROS 2 that is already there.
+- Root access and an internet connection.
+- A robot whose drivers publish to ROS 2.
 
-Pick **robotics** as the product line when you create the device. The enrolment
-script does the rest, including installing ROS 2, which is the slow part of a
-first run.
+:::warning[Raspberry Pi OS and Debian]
+The installer cannot set up ROS 2 there by itself. Use Ubuntu.
+:::
+
+## 1. Create it on the platform
+
+Follow [Create the device](create-device). In step 1, choose the **category**
+that matches: Ground Vehicle, Aerial Vehicle, Forklift, AgBOT or Telepresence. The category is
+what makes it a robot, so do not choose **IoT Device**.
+
+<Shot name="device-1-identity" alt="Step 1 of the form, with the categories" use={[1]}>
+
+1. Name the robot. Then, in the list below, pick the kind of robot it is.
+
+</Shot>
+
+In step 3, the services are already selected:
+
+| Service | What it does |
+| --- | --- |
+| `zenoh-router` | Carries messages inside the robot |
+| `caytu-controller` | Shows ROS topics on the platform and passes commands to ROS |
+| `caytu-stream` | Sends the camera as live video |
+| `telepresence-control` | For telepresence robots only |
+
+## 2. Enrol it
+
+Run the command from the platform on the robot:
 
 ```bash
 sudo bash -c 'curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" | bash'
 ```
 
-## What is different
+It installs Docker, ROS 2 if needed, and the Caytu services. ROS 2 is the slow
+part. [More on this step](enroll).
 
-| | Smart infrastructure | Robotics |
-| --- | --- | --- |
-| Commands | `caytu iot …` | `caytu robot …` |
-| Extra install | Docker | Docker and ROS 2 |
-| Brokers | Local and remote | One |
-| Dashboard | The full tree | Identity, License, Updates, Broker, Topics, Stream |
+:::note[A message you can ignore]
+The installer ends by suggesting `caytu robot status`. That command does not
+exist. Use the checks at the bottom of this page.
+:::
 
-## Configure it
+## 3. Activate the license
 
-### Identity
-
-**Client / Thing Name**, like `caytu-robot-01`. It identifies the robot and
-prefixes its topics.
-
-### MQTT Broker
-
-| Field | Notes |
-| --- | --- |
-| Host, Port | 8883 with TLS, 1883 without |
-| Auth Type | Certificate, username and password, or none |
-| Credentials | Stored, never shown back |
-| QoS, Keepalive | 1 and 60 suit most robots |
-| Auto Reconnect | Yes. Raise the maximum delay on a patchy link. |
-
-Certificate authentication turns TLS on by itself.
-
-### Topics
-
-| Field | Example |
-| --- | --- |
-| Mode | `publish`, `subscribe` or `both` |
-| Subscribe Topic | `robot/command` |
-| Publish Topic | `robot/telemetry` |
-
-A robot that only reports uses `publish`. One that takes commands uses `both`,
-and the subscribe topic has to match what the sender uses.
-
-### Video
-
-| Field | Notes |
-| --- | --- |
-| Streaming channel | The signalling channel for this robot |
-| Image Topic | The ROS 2 topic the streamer reads, like `camera_front/image_raw` |
-
-That is a ROS 2 topic, not an MQTT one. Get it from the robot:
+Open `http://<robot-ip>:8765`, choose a password, then follow
+[Activate the license](license). When it is done, start the services:
 
 ```bash
-ros2 topic list | grep image
+sudo caytu robot bootstrap
 ```
 
-### Networking
+## 4. Check the settings
 
-DDS settings, under Advanced. Leave them alone unless two robots on one network
-are discovering each other when they should not.
+Enrolment fills in the broker, the topics and the certificates. **On a normally
+enrolled robot, leave them as they are.** This is what each page is for:
 
-## Check it
+| Page | What it holds |
+| --- | --- |
+| **Identity** | The name of the robot, the first part of its topics. |
+| **MQTT Broker** | The connection to the platform. |
+| **Topics** | Where commands come in and where data goes out. |
+| **AWS**, **Video Stream** | The video channel and the ROS image topic. |
+| **Networking (DDS)** | How ROS programs find each other. Change it only if two robots on one network see each other. |
+| **License**, **Updates** | The license and the versions. |
+
+The [assistant](assistant) works on robots too.
+
+## 5. Check that it works
 
 ```bash
 caytu auth whoami
-caytu license status --config /etc/caytu/robot/config.yaml
-caytu robot config validate
+caytu license status
+docker inspect -f '{{.Name}} {{.State.Running}}' $(docker ps -aq)
+ros2 topic list
 ```
+
+Then open the robot on the platform and press **Monitor**. Its ROS topics are
+listed on the left.
+
+Next: [drive it](robots-drive).
+
+## If something is wrong
+
+| What you see | What to do |
+| --- | --- |
+| Services do not start | Check the license, then run `sudo caytu robot bootstrap` again. |
+| `ros2` is not found | Load ROS first: `source /opt/ros/humble/setup.bash`, or `jazzy` on Ubuntu 24.04. |
+| The robot is online with no topics | Check that `ros2 topic list` shows your topics on the robot itself. |
+| `caytu robot config validate` complains about AWS | It asks for video settings even on a robot without a camera. |
