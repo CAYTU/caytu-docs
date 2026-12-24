@@ -1,0 +1,60 @@
+---
+sidebar_position: 3
+title: Voir et commander un appareil
+---
+
+
+# Voir et commander un appareil
+
+<p className="lede">Une fois l'appareil enrôlé et sous licence, vous suivez ses mesures où que vous soyez et vous lui envoyez des commandes.</p>
+
+## Ouvrir la vue en direct
+
+Ouvrez **Appareils** et cliquez sur l'appareil.
+
+<Shot name="device-page" alt="La page d'un appareil">
+
+1. Appuyez sur **Moniteur**.
+
+</Shot>
+
+Choisissez des topics à gauche. Chacun s'ouvre dans un panneau. Disposez-les, puis
+appuyez sur **Save layout**.
+
+<Shot name="platform-monitor" alt="La vue en direct d'un appareil, avec un panneau par mesure" />
+
+Un **topic** est une chose que l'appareil rapporte : une température, un
+interrupteur, une caméra, une position. Le panneau s'adapte : une courbe pour un
+nombre, une carte pour une position.
+
+## La page de l'appareil
+
+| Onglet | Ce qu'il contient |
+| --- | --- |
+| **Overview** | L'état, le lieu et les informations générales. |
+| **Management** | Changer son état, qui peut le voir, et le supprimer. |
+| **Deployment** | Les services qu'il peut faire tourner, et un nouveau lien d'enrôlement. |
+
+Pour un appareil partagé par une autre organisation, vous ne voyez que
+**Overview**.
+
+## Le commander
+
+- **Un robot.** Ouvrez son topic de mouvement et pilotez au clavier, avec les
+  boutons à l'écran ou une manette. Lisez d'abord [Piloter un
+  robot](/docs/robots-drive), il y a une consigne de sécurité.
+- **Interrupteurs et relais.** Utilisez la page **Appareils** du [tableau de bord
+  de l'appareil](/docs/dashboard).
+
+:::warning[Turn ON et Turn OFF sur la plateforme]
+Ces boutons ne commandent pas encore les appareils d'un boîtier IoT. Passez par le
+tableau de bord de l'appareil.
+:::
+
+## Rien ne s'affiche
+
+| Ce que vous voyez | À vérifier |
+| --- | --- |
+| L'appareil est hors ligne | Son alimentation et sa connexion internet. |
+| En ligne, mais aucun topic | Sa licence. Les services ne démarrent pas sans elle. [L'activer](/docs/license). |
+| Des topics, mais aucune valeur | [Ce qui sort de l'appareil](/docs/middleware), et le [mode de diffusion](/docs/connect). |
