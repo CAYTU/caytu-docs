@@ -1,0 +1,50 @@
+---
+title: Drive a robot
+---
+
+# Drive a robot
+
+<p className="lede">Open the robot in Monitor, then use the keyboard, the on-screen buttons or a gamepad.</p>
+
+:::danger[The robot can keep moving for up to 5 seconds]
+If your connection drops while you drive, the robot can continue its last command
+for up to five seconds before it stops. Several people can also send commands at
+the same time.
+
+- Keep someone next to the robot who can press its emergency stop.
+- Do not drive where people can walk into its path.
+- Start with the lowest speed.
+- Agree on who is driving.
+
+This is not a safety system. The robot needs its own emergency stop and its own
+obstacle protection.
+:::
+
+## Drive
+
+1. Open **Devices**, choose the robot, press **Monitor**.
+2. Open its movement topic. It is usually called `cmd_vel`.
+3. Lower the speed first, then try a short move.
+
+| Action | Keys |
+| --- | --- |
+| Move | `W` `A` `S` `D`, or `I` `J` `K` `L` |
+| Speed forward and back | `Q` and `E` |
+| Speed when turning | `Z` and `C` |
+
+You can also use the buttons on the screen, or a PlayStation or Xbox gamepad.
+Letting go sends a stop.
+
+## What else you can watch
+
+Open any topic the robot publishes. The platform has panels for charts, maps,
+position, laser scans, joints and logs. A topic without its own panel is shown as
+raw data.
+
+## If it does not move
+
+| Check | How |
+| --- | --- |
+| The topic type | It must be `Twist` or `TwistStamped`: `ros2 topic info /cmd_vel` |
+| The command arrives | On the robot: `ros2 topic echo /cmd_vel` while you drive |
+| The robot is ready | Many robots ignore commands until their motors are enabled |
