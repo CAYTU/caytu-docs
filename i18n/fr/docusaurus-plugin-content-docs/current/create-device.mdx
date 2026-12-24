@@ -1,0 +1,131 @@
+---
+sidebar_position: 3
+title: Créer l'appareil
+---
+
+
+# Créer l'appareil
+
+<p className="lede">Cinq courtes étapes sur caytu.link. Vous repartez avec une commande à lancer sur l'appareil.</p>
+
+:::note[Forfait, rôle et langue]
+Il faut le rôle Admin et un forfait qui comprend des appareils.
+[Forfaits](/docs/organization/billing). Une partie de la plateforme n'existe
+qu'en anglais : les boutons sont cités tels qu'ils apparaissent.
+:::
+
+## Se connecter
+
+Allez sur [caytu.link](https://caytu.link).
+
+<Shot name="login" alt="La page de connexion de caytu.link" size="small">
+
+1. Votre e-mail ou votre nom d'utilisateur.
+2. Votre mot de passe.
+3. Appuyez sur **Se connecter**.
+
+</Shot>
+
+## Ajouter un appareil
+
+<Shot name="devices" alt="La liste des appareils sur la plateforme">
+
+1. Ouvrez **Appareils**.
+2. Appuyez sur **Add Device**.
+
+</Shot>
+
+## 1. Identity
+
+<Shot name="device-1-identity" alt="Étape 1, le nom et la catégorie">
+
+1. Donnez-lui un nom que vous reconnaîtrez.
+2. Choisissez **IoT Device** pour un site avec des capteurs, des compteurs ou des caméras. Pour un robot, prenez le type de robot.
+
+</Shot>
+
+:::warning[La catégorie décide du logiciel installé]
+**Meter** et **Senelec** installent le logiciel des robots. Pour un boîtier Caytu
+qui lit des compteurs, choisissez **IoT Device**.
+:::
+
+## 2. Platform
+
+<Shot name="device-2-platform" alt="Étape 2, le nom de stack">
+
+1. Tapez un **Stack Name** court, comme `demo-farm`. Chaque topic de l'appareil commence par ce nom, donc n'y touchez plus ensuite.
+2. Laissez **Public Device** désactivé, sauf si toutes les organisations doivent voir cet appareil.
+
+</Shot>
+
+## 3. Policy
+
+Ce sont les services que l'appareil fera tourner. La liste est déjà remplie.
+
+<Shot name="device-3-policy" alt="Étape 3, la liste des services">
+
+1. Gardez les services cochés.
+2. Cochez aussi ce dont votre site a besoin, comme `zigbee2mqtt` pour des capteurs Zigbee.
+
+</Shot>
+
+[Le rôle de chaque service](/docs/services). Vous pourrez changer cette liste plus
+tard, dans l'onglet **Deployment** de l'appareil.
+
+**Teleport enabled** permet au support d'ouvrir une session enregistrée sur
+l'appareil, sans ouvrir de port sur votre réseau.
+
+## 4. Placement
+
+<Shot name="device-4-placement" alt="Étape 4, la carte">
+
+1. Cliquez là où se trouve l'appareil. Cela sert seulement à le placer sur la carte, et vous pouvez passer cette étape.
+
+</Shot>
+
+## 5. Connect
+
+<Shot name="device-5-create" alt="Étape 5, avant la création de l'appareil">
+
+1. Appuyez sur **Create device and get install link**.
+
+</Shot>
+
+Votre commande apparaît.
+
+<Shot name="device-6-link" alt="La commande d'installation et le temps qu'il lui reste">
+
+1. Copiez la commande.
+2. Trop tard, ou déjà utilisée ? Appuyez sur **Regenerate** pour en avoir une nouvelle.
+
+</Shot>
+
+:::warning[La commande est secrète, ne sert qu'une fois et dure 15 minutes]
+Allumez l'appareil et ouvrez un terminal avant. Toute personne qui a la commande
+peut ajouter une machine à la place de cet appareil.
+:::
+
+## Deux autres éléments à réunir
+
+Ils servent après l'enrôlement, pour [activer la licence](/docs/license).
+
+<Cards>
+  <Card to="/docs/organization/api-keys" shot="key-3-copy" title="La clé de votre organisation">Elle commence par ct_live_</Card>
+  <Card to="/docs/organization/licenses" shot="licence-2-request" title="Le jeton de licence">Demandez-le tôt. Caytu examine chaque demande.</Card>
+</Cards>
+
+Ensuite : [enrôler l'appareil](/docs/enroll).
+
+<details>
+<summary>Lire le script avant de le lancer</summary>
+
+Le lien ne sert qu'une fois. Enregistrez le script, puis lancez le fichier
+enregistré :
+
+```bash
+curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" > enroll.sh
+less enroll.sh
+sudo bash enroll.sh
+```
+
+</details>
