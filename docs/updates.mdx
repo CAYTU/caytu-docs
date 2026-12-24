@@ -3,13 +3,16 @@ sidebar_position: 16
 title: Updates
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # Updates
 
 <p className="lede">Three things update on a device, on their own schedules. The Updates page keeps them apart.</p>
 
-<img src={useBaseUrl('/img/screens/updates.png')} alt="The Updates page" />
+<Shot name="updates" alt="The Updates page">
+
+1. Turn on to update without being asked.
+2. How often to look, and at what time.
+
+</Shot>
 
 ## Services
 
@@ -23,6 +26,8 @@ your device.
 | Spread over | A random delay, so a fleet does not all call home at once |
 | Catch up after downtime | Run a check missed while the device was off |
 
+Automatic updates are off on a new IoT device, until you turn them on.
+
 Applying an update restarts services, so streams and jobs pause briefly.
 
 To look without changing anything:
@@ -30,6 +35,14 @@ To look without changing anything:
 ```bash
 caytu iot check-updates
 ```
+
+To apply it:
+
+```bash
+sudo caytu iot check-updates --install
+```
+
+On a robot, use `caytu robot` instead.
 
 ## Device software
 
@@ -55,12 +68,3 @@ individually, so you can move one without touching the rest.
 - **Security updates on.** These are the ones you want without a conversation.
 - **Service updates on, with a spread**, anywhere a brief restart is fine. Off
   where timing matters, then apply deliberately.
-
-:::tip[Downloading is not downtime]
-On a slow connection you can fetch everything first and switch over in seconds:
-
-```bash
-caytu iot pull        # downloads while the device keeps running
-caytu iot sync --force
-```
-:::
