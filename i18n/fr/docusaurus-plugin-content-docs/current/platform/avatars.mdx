@@ -1,0 +1,141 @@
+---
+sidebar_position: 2
+title: Avatars
+---
+
+
+# Avatars
+
+<p className="lede">Un avatar est un assistant avec un visage et une voix. Vous lui donnez un nom et un contexte, vous le lancez, et les gens lui parlent.</p>
+
+Il peut accueillir des visiteurs, répondre aux questions dans un musée ou
+remplacer un concierge d'hôtel. Il tourne dans le cloud, donc sans appareil.
+
+:::note[Ce n'est pas l'image d'un appareil]
+L'image que vous pouvez ajouter en [créant un appareil](/docs/create-device) n'est
+qu'une image. Elle ne crée pas d'avatar.
+:::
+
+## Qui vous pouvez choisir
+
+<div className="faces">
+
+![Omar](/img/avatars/omar.webp) **Omar**
+
+![Fatou](/img/avatars/fatou.webp) **Fatou**
+
+![Khadija](/img/avatars/khadija.webp) **Khadija**
+
+![Modou](/img/avatars/modou.webp) **Modou**
+
+![Birima, un anneau de lumières bleues](/img/avatars/birima.webp) **Birima**, voix seule
+
+</div>
+
+Votre liste peut être différente. Certains avatars sont réservés à une organisation.
+
+## En lancer un
+
+### 1. Créer une tâche
+
+Appuyez sur **New Task** en haut à gauche.
+
+<Shot name="avatar-1-type" alt="La page Nouvelle tâche, avec Avatar choisi">
+
+1. Choisissez **Avatar**.
+2. Donnez un nom à la tâche.
+
+</Shot>
+
+### 2. Choisir un visage
+
+<Shot name="avatar-2-choose" alt="La liste des avatars">
+
+1. Cliquez sur un visage. La ligne en dessous dit ce qu'il a de particulier. Gardez **Instance** pour un seul avatar. **Pool** en fait tourner plusieurs copies, pour beaucoup de visiteurs.
+
+</Shot>
+
+### 3. Lui dire ce qu'il doit savoir
+
+<Shot name="avatar-3-context" alt="Le contexte de l'avatar et le résumé">
+
+1. Le nom auquel il répond.
+2. Le contexte. C'est la partie qui compte, voir [plus bas](#écrire-un-bon-contexte).
+3. Vérifiez vos crédits, puis appuyez sur **Créer la tâche**.
+
+</Shot>
+
+Le démarrage prend un moment. Quand il tourne, ouvrez la tâche et appuyez sur
+**Aller à l'avatar**.
+
+:::note[Besoin d'un autre visage ou d'une autre voix ?]
+Les avatars de la liste sont préparés par Caytu. Demandez celui qui manque. Vous
+le personnalisez avec le nom, le contexte et les modèles.
+:::
+
+## Écrire un bon contexte
+
+Le contexte est tout ce que l'avatar sait de votre situation. Écrivez-le comme si
+vous briefiez un nouveau collègue :
+
+```text
+Vous accueillez les visiteurs de la journée portes ouvertes de Demo Farm.
+La visite commence à 10 h et dure une heure.
+Le parking est derrière le bâtiment principal.
+Si vous ne savez pas, envoyez les gens à l'accueil.
+```
+
+- Vous pouvez joindre un fichier à la place : `.txt`, `.md`, `.json` ou `.pdf`.
+- Donnez des faits : horaires, lieux, prix qu'il peut citer.
+- Dites quoi faire quand il ne sait pas.
+- N'y mettez ni mot de passe ni donnée personnelle. Toute personne qui lui parle
+  pourrait les lui faire répéter.
+
+## Choisir les modèles et la voix
+
+Dans **Agent Configuration**, passez de **Basic** à **Advanced** pour choisir les
+fournisseurs d'IA, les modèles et les services.
+
+<Shot name="avatar-4-advanced" alt="Les options avancées de l'avatar">
+
+1. Passez à **Advanced**.
+2. Activez un fournisseur. Ses modèles apparaissent en dessous.
+
+</Shot>
+
+## Choisir ce qui s'affiche autour de lui
+
+<Shot name="avatar-5-display" alt="La liste Affichage par défaut" size="small">
+
+1. Choisissez l'écran qui s'ouvre avec l'avatar, par exemple un tableau de vols, un hôtel, un musée ou un cours. **Aucun** montre l'avatar seul.
+
+</Shot>
+
+## Lui parler
+
+- **Maintenez le bouton pour parler**, puis relâchez.
+- Ou écrivez dans la discussion.
+- Un code QR permet d'utiliser un téléphone comme micro.
+
+:::warning[Le lien est une clé]
+Toute personne qui a le code QR ou le lien copié peut rejoindre la session sans se
+connecter. Ne le donnez qu'aux personnes concernées.
+:::
+
+## Ce que cela consomme
+
+Un avatar consomme des crédits tant qu'il tourne, que quelqu'un lui parle ou non.
+Ils sont prélevés à la fin de la session. **Terminez la session quand vous avez
+fini.**
+
+Si vos crédits sont épuisés, les avatars en cours s'arrêtent.
+[Crédits](/docs/organization/billing).
+
+## S'il ne démarre pas
+
+| Ce que vous voyez | Que faire |
+| --- | --- |
+| Il est refusé tout de suite | Vérifiez vos crédits et votre forfait. |
+| Il a échoué | Lancez-en un nouveau. Une session en échec ne peut pas redémarrer. |
+| L'image ne s'affiche pas | Réessayez. Si cela dure, terminez la session et lancez-en une autre. |
+| Il ne vous entend pas | Autorisez le micro dans le navigateur, puis choisissez le bon. |
