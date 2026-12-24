@@ -3,18 +3,25 @@ sidebar_position: 2
 title: Démarrage rapide
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Démarrage rapide
 
-<p className="lede">Quinze minutes, dont la plupart à attendre le téléchargement des images.</p>
+<p className="lede">Tout le parcours sur une page. Pour le détail d'une étape, ouvrez son lien.</p>
 
 ## 1. Créer l'appareil
 
-Connectez-vous sur [caytu.link](https://caytu.link), ajoutez votre appareil et
-copiez le lien d'enrôlement. [En savoir plus sur cette étape](create-device).
+Connectez-vous sur [caytu.link](https://caytu.link), appuyez sur **Add Device**,
+choisissez la catégorie **IoT Device** pour un site avec des capteurs, et copiez
+la commande d'installation à la fin. Elle dure 15 minutes. [Toutes les étapes, en
+images](/docs/create-device).
+
+<Shot name="device-6-link" alt="La commande d'installation" use={[1]}>
+
+1. Copiez la commande.
+
+</Shot>
 
 ## 2. Lancer le lien sur l'appareil
 
@@ -40,17 +47,29 @@ tail -f /root/onboard.log
 Allez sur `http://<ip-de-l-appareil>:8765` et choisissez un mot de passe. C'est
 le compte `admin` de cet appareil.
 
-<img src={useBaseUrl('/img/screens/fr/first-connection.png')} alt="Choix du mot de passe du tableau de bord à la première connexion" width="420" />
+<Shot name="first-connection" alt="Choix du mot de passe du tableau de bord" size="small">
+
+1. Choisissez un mot de passe.
+2. Tapez-le une deuxième fois.
+3. Appuyez sur le bouton.
+
+</Shot>
 
 Gardez-le en lieu sûr. Il n'existe pas de lien de réinitialisation.
 
 ## 4. Activer la licence
 
-Ouvrez **Licence** dans le menu latéral et suivez ces étapes dans l'ordre :
+<Shot name="license" alt="La page Licence du tableau de bord">
 
-1. Collez la clé de votre organisation (`ct_live_…`) et appuyez sur **Enregistrer la clé**.
-2. Collez le jeton de licence (`caytu-lic.v1.…`) et appuyez sur **Installer la licence**.
-3. Redémarrez les services.
+1. Ouvrez **Licence**.
+2. Collez la clé de votre organisation, `ct_live_…`.
+3. Appuyez sur **Enregistrer la clé**.
+4. Appuyez sur **Ajouter / remplacer la licence** et collez le jeton, `caytu-lic.v1.…`.
+
+</Shot>
+
+Démarrez ensuite les services avec `sudo caytu iot bootstrap`, ou `sudo caytu
+robot bootstrap` sur un robot.
 
 [En savoir plus sur cette étape](license).
 
@@ -69,7 +88,8 @@ Ouvrez **Licence** dans le menu latéral et suivez ces étapes dans l'ordre :
 [Connecter un broker](connect) couvre les quatre, y compris les deux réglages
 qui laissent le plus souvent un site silencieux.
 
-Prenez ensuite ce dont votre site a besoin : [capteurs](sensors),
+Prenez ensuite ce dont votre site a besoin : [capteurs](sensors), [vos
+propres appareils](own-device),
 [caméras](cameras), [vidéo en direct](live-view), [passerelles](integrations),
 [ce qui sort de l'appareil](middleware), [alertes](alerts).
 
@@ -82,12 +102,10 @@ il peut lire cet appareil et vous dire ce qui ne va pas. Voir
 
 | Page | Ce qu'il faut régler |
 | --- | --- |
-| **Identité** | Le nom du client et de l'objet. |
-| **Broker MQTT** | Hôte, port, authentification, identifiants. |
-| **Topics** | Publier, s'abonner, ou les deux. |
-| **AWS** et **Flux vidéo** | Le canal de diffusion et le topic de la caméra. |
+| **Identité**, **Broker MQTT**, **Topics** | Remplis par l'enrôlement. Laissez-les tels quels. |
+| **Réseau** | Seulement si deux robots d'un même réseau se voient. |
 
-[Robots](robots) couvre l'ensemble.
+[Installer un robot](robots) couvre le reste.
 
 </TabItem>
 </Tabs>
@@ -95,8 +113,8 @@ il peut lire cet appareil et vous dire ce qui ne va pas. Voir
 ## 6. Vérifier
 
 ```bash
+caytu auth whoami
 caytu license status
-caytu iot status
 docker inspect -f '{{.Name}} {{.State.Running}}' $(docker ps -aq)
 ```
 
