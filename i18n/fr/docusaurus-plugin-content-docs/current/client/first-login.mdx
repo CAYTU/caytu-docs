@@ -1,0 +1,95 @@
+---
+sidebar_position: 3
+title: Première connexion
+---
+
+
+# Première connexion
+
+<p className="lede">L'administrateur que vous avez désigné reçoit un lien par e-mail. Ensuite, quatre actions font du déploiement le vôtre.</p>
+
+## Ouvrir l'invitation
+
+Le lien sert **une fois**, pendant **7 jours**. Ouvrez-le, choisissez un mot de
+passe, puis connectez-vous.
+
+<Shot name="cc-1-login" alt="La page de connexion du déploiement">
+
+1. L'adresse e-mail qui a reçu l'invitation.
+2. Appuyez sur le bouton de connexion.
+
+</Shot>
+
+Rien reçu ? Regardez dans les indésirables. Ensuite, sur caytu.link, ouvrez
+**Facturation**, **Instances**, votre déploiement, et appuyez sur **Renvoyer l'invitation**. Le
+nombre d'envois par jour est limité, donc vérifiez d'abord l'adresse.
+
+## 1. Connecter votre serveur d'e-mail
+
+Faites-le avant d'inviter quelqu'un, car les invitations passent par lui. C'est
+dans **Espace Admin**, **Paramètres système**.
+
+## 2. Ajouter votre marque
+
+<Shot name="cc-4-brand" alt="Le nom de l'entreprise, le slogan et les couleurs">
+
+1. Ouvrez **Espace Admin**, puis **Paramètres système**. Réglez le nom, le slogan, les couleurs et les logos.
+
+</Shot>
+
+## 3. Inviter des personnes
+
+<Shot name="cc-2-users" alt="L'onglet Utilisateurs de l'Espace Admin">
+
+1. Ouvrez **Espace Admin**, puis **Utilisateurs**.
+2. Appuyez sur **Inviter un utilisateur**.
+
+</Shot>
+
+<Shot name="cc-3-invite" alt="Le formulaire d'invitation" size="small">
+
+1. Son adresse e-mail.
+2. Son rôle. Choisissez ensuite les blocs qu'elle peut voir, puis **Envoyer l'invitation**.
+
+</Shot>
+
+| Rôle | Ce qu'il permet |
+| --- | --- |
+| **Utilisateur** | Suivre les sites qu'on lui donne. |
+| **Admin** | La même chose, et gérer les utilisateurs. |
+| **Super admin** | Tout, y compris les réglages. Le premier compte en est un. |
+
+Vous pouvez aussi créer vos propres rôles, limités à une zone, une période ou
+certaines parties de l'application.
+
+## 4. Connecter vos appareils
+
+Les appareils envoient leurs mesures à un broker MQTT, et le **Streamer MQTT** les
+fait entrer. Seul un super admin peut le faire.
+
+<Shot name="cc-5-streamer" alt="L'onglet Streamer MQTT">
+
+1. Ouvrez **Espace Admin**, puis **Streamer MQTT**.
+2. Appuyez sur **Créer une configuration**.
+
+</Shot>
+
+<Shot name="cc-6-streamer-form" alt="Le formulaire d'un nouveau broker" size="small">
+
+1. L'adresse du broker, et son port.
+2. Ouvrez **Appareils**, appuyez sur **Ajouter un appareil**, et donnez son identifiant, son **Stack Name** et son **Thing Name**.
+
+</Shot>
+
+Reprenez le stack name et le thing name des [réglages de
+l'appareil](/docs/connect).
+
+:::note[Vous ne savez pas quel broker utiliser ?]
+Demandez à Caytu avant de modifier un appareil qui fonctionne. La bonne adresse
+dépend de la façon dont votre déploiement a été installé.
+:::
+
+## L'application mobile
+
+Ouvrez **Espace Admin**, **Paramètres système**, la partie sur l'association
+mobile, et scannez le code QR avec l'application.
