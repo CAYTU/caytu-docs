@@ -68,15 +68,16 @@ Enregistrez, puis redémarrez-le depuis **Services**.
 
 | Port | Ce qui écoute |
 | --- | --- |
-| 1984 | Le lecteur et les liens de rediffusion |
+| 8765 | Le tableau de bord, avec le lecteur et les liens web |
 | 8554 | RTSP, pour les enregistreurs et les lecteurs de bureau |
 | 8555 | Le média WebRTC |
 
-:::warning[Ces liens n'ont aucune authentification]
-Toute personne qui peut joindre l'appareil sur ces ports peut regarder. Les
-comptes du tableau de bord limitent ce qu'une personne voit dans le tableau de
-bord, pas qui peut ouvrir une adresse de flux. Gardez l'appareil sur un réseau
-de confiance, et ne redirigez pas ces ports vers Internet. Pour les spectateurs
+:::warning[RTSP n'a aucune authentification]
+Le lecteur et les liens web demandent la connexion au tableau de bord. Pas RTSP :
+toute personne qui peut joindre le port 8554 peut regarder. Sur un appareil qui
+n'a pas encore été mis à jour, le port 1984 est ouvert de la même façon. Gardez
+l'appareil sur un réseau de confiance, et ne redirigez pas ces ports vers
+Internet. Pour les spectateurs
 hors du site, utilisez plutôt le backend WebRTC.
 :::
 
