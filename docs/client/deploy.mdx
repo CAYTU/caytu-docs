@@ -1,0 +1,110 @@
+---
+sidebar_position: 2
+title: Deploy it
+---
+
+# Deploy Caytu Client
+
+<p className="lede">You fill in a short form on caytu.link and Caytu builds the deployment. Nothing to install.</p>
+
+## Before you start
+
+- An active **Enterprise** plan.
+- The **Admin** role in your organization.
+- The email address of the person who will administer it.
+- A [license](/docs/organization/licenses). You can add it afterwards, but until
+  then people can only reach the sign-in page.
+
+## Create it
+
+Open **Billings**, then **Instances**.
+
+<Shot name="client-1-instances" alt="The list of private deployments">
+
+1. Press **New instance**.
+
+</Shot>
+
+### 1. Where
+
+<Shot name="client-2-where" alt="Choosing where it runs">
+
+1. Choose **Caytu hosted**. Caytu runs the machine for you.
+2. Press **Continue**.
+
+</Shot>
+
+### 2. Shape
+
+<Shot name="client-3-shape" alt="Choosing the shape, the region and the size">
+
+1. Start with **One machine**. Talk to Caytu before you choose a cluster.
+2. The region closest to your users. **It cannot be changed later.**
+3. **Medium** suits a normal site, with tens of devices and one or two video streams.
+
+</Shot>
+
+Recordings take the most disk space. The monthly figures on this page are
+estimates, so ask Caytu what applies to your contract.
+
+### 3. Version
+
+<Shot name="client-4-version" alt="Choosing the version">
+
+1. Keep the current release and press **Continue**.
+
+</Shot>
+
+### 4. Licence
+
+<Shot name="client-5-licence" alt="Choosing the licence">
+
+1. Pick your license, or **Continue without a licence** and attach it later.
+2. Press **Continue**.
+
+</Shot>
+
+### 5. Details
+
+<Shot name="client-6-details" alt="The name, the address and the administrator">
+
+1. A name you will recognise.
+2. The start of its address, `your-name.caytu.link`: 3 to 40 lowercase letters, digits and hyphens.
+3. The administrator's email. **Check it twice**, the invitation goes there.
+4. Press **Continue**.
+
+</Shot>
+
+### 6. Review
+
+<Shot name="client-7-review" alt="The summary before creating the deployment">
+
+1. Check everything, then press **Create instance**.
+
+</Shot>
+
+## While it builds
+
+The page shows each step: the machine is built, the application starts, the
+administrator is invited. The machine itself usually takes about five minutes.
+You can close the page.
+
+If it says **Failed**, open the error, then press **Try again**.
+
+When it is running, the administrator receives an email.
+[Sign in for the first time](/docs/client/first-login).
+
+## On your own servers
+
+Caytu Client can also run in your own AWS account, on a server at your site, or
+on your own Kubernetes cluster. You cannot start these from the form yourself: in
+the list they show as **Unavailable**. [Write to Caytu](mailto:info@caytu.com)
+and we set it up with you. It helps to say:
+
+- where it should run,
+- how many sites, devices and cameras you have,
+- who manages the servers or the cloud account on your side,
+- whether the servers can reach the internet.
+
+For your own AWS account, your cloud team can read the
+[AWS access guide](https://caytu.link/docs/aws-access) beforehand.
