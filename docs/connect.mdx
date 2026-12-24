@@ -3,8 +3,6 @@ sidebar_position: 7
 title: Connect a broker
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # Connect a broker
 
 <p className="lede">A smart infrastructure device talks to two brokers: a local one inside the device, and a remote one where your data goes.</p>
@@ -21,7 +19,14 @@ fleet of Raspberry Pis is not useful.
 
 ## Local broker
 
-<img src={useBaseUrl('/img/screens/local-broker.png')} alt="The Local MQTT Broker page" />
+<Shot name="local-broker" alt="The Local MQTT Broker page">
+
+1. The broker address. See the warning below.
+2. The username and password your sensors will use. Press **Store** for each.
+3. The first part of every topic. Required.
+4. Press **Save**.
+
+</Shot>
 
 | Field | What to put |
 | --- | --- |
@@ -41,7 +46,13 @@ perfectly healthy. It is the single most common reason a new site stays quiet.
 
 ## Remote broker
 
-<img src={useBaseUrl('/img/screens/remote-broker.png')} alt="The Remote MQTT Broker page" />
+<Shot name="remote-broker" alt="The Remote MQTT Broker page">
+
+1. Where readings are sent.
+2. Three certificates. After a normal enrolment they already show as stored.
+3. Press **Save** if you changed something.
+
+</Shot>
 
 Two shapes, depending on where your data goes.
 
