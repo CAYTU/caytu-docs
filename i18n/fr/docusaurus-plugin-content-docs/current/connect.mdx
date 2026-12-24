@@ -3,8 +3,6 @@ sidebar_position: 7
 title: Connecter un broker
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # Connecter un broker
 
 <p className="lede">Un appareil d'infrastructure intelligente parle à deux brokers : un broker local, dans l'appareil, et un broker distant, là où vont vos données.</p>
@@ -21,7 +19,14 @@ du système, ce qui n'aide pas sur une flotte de Raspberry Pi.
 
 ## Broker local
 
-<img src={useBaseUrl('/img/screens/fr/local-broker.png')} alt="La page Broker MQTT local" />
+<Shot name="local-broker" alt="La page Broker MQTT local">
+
+1. L'adresse du broker. Voir l'avertissement plus bas.
+2. L'identifiant et le mot de passe qu'utiliseront vos capteurs. Appuyez sur **Stocker** pour chacun.
+3. La première partie de chaque topic. Obligatoire.
+4. Appuyez sur **Enregistrer**.
+
+</Shot>
 
 | Champ | Quoi mettre |
 | --- | --- |
@@ -42,7 +47,13 @@ site qui reste silencieux.
 
 ## Broker distant
 
-<img src={useBaseUrl('/img/screens/fr/remote-broker.png')} alt="La page Broker MQTT distant" />
+<Shot name="remote-broker" alt="La page Broker MQTT distant">
+
+1. Là où les mesures sont envoyées.
+2. Trois certificats. Après un enrôlement normal, ils apparaissent déjà comme stockés.
+3. Appuyez sur **Enregistrer** si vous avez changé quelque chose.
+
+</Shot>
 
 Deux cas, selon l'endroit où vont vos données.
 

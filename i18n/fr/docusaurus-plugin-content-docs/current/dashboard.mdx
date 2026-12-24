@@ -3,8 +3,6 @@ sidebar_position: 6
 title: Le tableau de bord
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # Le tableau de bord
 
 <p className="lede">Chaque appareil sert son propre tableau de bord sur le réseau local. C'est là que vous le configurez, et le seul endroit où l'on saisit des secrets.</p>
@@ -20,7 +18,13 @@ Il démarre avec l'appareil, il n'y a donc rien à lancer.
 La première visite vous demande de choisir un mot de passe d'au moins huit
 caractères. C'est le mot de passe de `admin`, le compte propriétaire de l'appareil.
 
-<img src={useBaseUrl('/img/screens/fr/first-connection.png')} alt="Choix du mot de passe du tableau de bord" width="420" />
+<Shot name="first-connection" alt="Choix du mot de passe du tableau de bord" size="small">
+
+1. Choisissez un mot de passe.
+2. Tapez-le une deuxième fois.
+3. Appuyez sur le bouton.
+
+</Shot>
 
 :::warning[Il n'existe pas de lien de réinitialisation]
 Si vous perdez ce mot de passe, le seul moyen de revenir est un terminal sur
@@ -29,16 +33,15 @@ l'appareil. Mettez-le dès maintenant dans votre gestionnaire de mots de passe.
 
 ## Deux vues
 
-<img src={useBaseUrl('/img/screens/fr/home-simple.png')} alt="L'accueil du tableau de bord en vue Simple" />
+<Shot name="home-simple" alt="L'accueil du tableau de bord en vue Simple">
 
-**Simple** est la vue de tous les jours : appareils, vidéo en direct, portes, et
-une tuile pour les services et une pour les mises à jour.
+1. Les pages de tous les jours : appareils, vidéo en direct, portes, services et mises à jour.
+2. Passez en **Avancé** pour tous les réglages.
 
-**Avancé** est l'arbre complet des réglages, regroupés à gauche. Une zone de
-recherche se trouve au-dessus : c'est le moyen le plus rapide de retrouver un
-réglage dont vous avez oublié la page.
+</Shot>
 
-Passez de l'une à l'autre en haut à droite.
+En **Avancé**, la zone de recherche au-dessus du menu retrouve un réglage par son
+nom.
 
 ## Comment fonctionne l'enregistrement
 
@@ -64,16 +67,11 @@ site identique.
 
 ## Et ensuite
 
-<div className="cy-grid cy-grid-3">
-  <a className="cy-card" href="connect"><h3>Le connecter</h3><p>Brokers et topics.</p></a>
-  <a className="cy-card" href="sensors"><h3>Ajouter des capteurs</h3><p>Appairer des appareils Zigbee.</p></a>
-  <a className="cy-card" href="zigbee"><h3>Gérer Zigbee</h3><p>Commande, groupes, firmware.</p></a>
-  <a className="cy-card" href="video"><h3>Comment marche la vidéo</h3><p>L'essentiel en deux minutes.</p></a>
-  <a className="cy-card" href="cameras"><h3>Ajouter des caméras</h3><p>IP, USB et distantes.</p></a>
-  <a className="cy-card" href="live-view"><h3>Regarder et diffuser</h3><p>La vidéo en direct, en entrée et en sortie.</p></a>
-  <a className="cy-card" href="integrations"><h3>Passerelles</h3><p>Alarmes, compteurs, accès.</p></a>
-  <a className="cy-card" href="middleware"><h3>Ce qui sort</h3><p>Transfert et signal de vie.</p></a>
-  <a className="cy-card" href="assistant"><h3>L'assistant</h3><p>Demandez à l'appareil lui-même.</p></a>
-  <a className="cy-card" href="alerts"><h3>Alertes</h3><p>Règles et notifications.</p></a>
-  <a className="cy-card" href="people"><h3>Utilisateurs</h3><p>Comptes et accès.</p></a>
-</div>
+<Cards>
+  <Card to="/docs/connect" shot="local-broker" title="Le connecter">Brokers et topics.</Card>
+  <Card to="/docs/sensors" shot="zigbee2mqtt" title="Ajouter des capteurs">Appairer des appareils Zigbee.</Card>
+  <Card to="/docs/cameras" shot="stream-status" title="Ajouter des caméras">IP, USB et distantes.</Card>
+  <Card to="/docs/middleware" shot="middleware" title="Ce qui sort de l'appareil">Choisir ce qui est transmis.</Card>
+  <Card to="/docs/people" shot="people" title="Utilisateurs">Donner un accès à quelqu'un.</Card>
+  <Card to="/docs/updates" shot="updates" title="Mises à jour">Choisir quand elles ont lieu.</Card>
+</Cards>

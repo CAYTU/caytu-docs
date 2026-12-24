@@ -63,7 +63,7 @@ export function onRouteDidUpdate(): void {
     if (!target || !(target instanceof HTMLImageElement)) {
       return;
     }
-    if (target.closest(".cy-zoom") || target.closest("a")) {
+    if (target.closest(".cy-zoom") || target.closest("a, button, dialog")) {
       return;
     }
     if (!target.matches(SELECTOR)) {

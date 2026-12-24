@@ -3,18 +3,24 @@ sidebar_position: 2
 title: Quickstart
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
 # Quickstart
 
-<p className="lede">Fifteen minutes, most of it waiting for images to download.</p>
+<p className="lede">The whole path on one page. For more detail on a step, open its link.</p>
 
 ## 1. Create the device
 
-Sign in at [caytu.link](https://caytu.link), add your device, and copy the
-enrolment link. [More on this step](create-device).
+Sign in at [caytu.link](https://caytu.link), press **Add Device**, choose the
+**IoT Device** category for a site with sensors, and copy the install command at
+the end. It lasts 15 minutes. [Every step, with pictures](/docs/create-device).
+
+<Shot name="device-6-link" alt="The install command" use={[1]}>
+
+1. Copy the command.
+
+</Shot>
 
 ## 2. Run the link on the device
 
@@ -40,17 +46,29 @@ tail -f /root/onboard.log
 Go to `http://<device-ip>:8765` and choose a password. That is the `admin`
 account for this device.
 
-<img src={useBaseUrl('/img/screens/first-connection.png')} alt="Choosing the dashboard password on first connection" width="420" />
+<Shot name="first-connection" alt="Choosing the dashboard password" size="small">
+
+1. Choose a password.
+2. Type it again.
+3. Press the button.
+
+</Shot>
 
 Keep it somewhere safe. There is no reset link.
 
 ## 4. Activate the license
 
-Open **License** in the sidebar and do these in order:
+<Shot name="license" alt="The License page of the device dashboard">
 
-1. Paste your organization key (`ct_live_…`) and press **Save Key**.
-2. Paste the license token (`caytu-lic.v1.…`) and press **Install License**.
-3. Restart the services.
+1. Open **License**.
+2. Paste your organization key, `ct_live_…`.
+3. Press **Save Key**.
+4. Press **Add / Replace License** and paste the license token, `caytu-lic.v1.…`.
+
+</Shot>
+
+Then start the services with `sudo caytu iot bootstrap`, or `sudo caytu robot
+bootstrap` on a robot.
 
 [More on this step](license).
 
@@ -69,7 +87,8 @@ Open **License** in the sidebar and do these in order:
 [Connecting a broker](connect) covers all four, including the two settings that
 most often leave a site quiet.
 
-Then take what your site needs: [sensors](sensors), [cameras](cameras),
+Then take what your site needs: [sensors](sensors), [your own
+devices](own-device), [cameras](cameras),
 [live video](live-view), [bridges](integrations), [what leaves the
 device](middleware), [alerts](alerts).
 
@@ -81,12 +100,10 @@ read this device and tell you what is wrong. See [the assistant](assistant).
 
 | Page | What to set |
 | --- | --- |
-| **Identity** | The client and thing name. |
-| **MQTT Broker** | Host, port, auth, credentials. |
-| **Topics** | Publish, subscribe, or both. |
-| **AWS** and **Video Stream** | Streaming channel and the camera topic. |
+| **Identity**, **MQTT Broker**, **Topics** | Filled in by enrolment. Leave them as they are. |
+| **Networking** | Only if two robots on one network see each other. |
 
-[Robots](robots) covers the lot.
+[Set up a robot](robots) covers the rest.
 
 </TabItem>
 </Tabs>
@@ -94,8 +111,8 @@ read this device and tell you what is wrong. See [the assistant](assistant).
 ## 6. Check it
 
 ```bash
+caytu auth whoami
 caytu license status
-caytu iot status
 docker inspect -f '{{.Name}} {{.State.Running}}' $(docker ps -aq)
 ```
 

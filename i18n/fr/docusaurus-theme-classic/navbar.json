@@ -1,19 +1,11 @@
 {
   "title": {
-    "message": "Docs appareils",
+    "message": "Docs",
     "description": "The title in the navbar"
   },
   "logo.alt": {
     "message": "Caytu",
     "description": "The alt text of navbar logo"
-  },
-  "item.label.Quickstart": {
-    "message": "Démarrage rapide",
-    "description": "Navbar item with label Quickstart"
-  },
-  "item.label.Dashboard": {
-    "message": "Tableau de bord",
-    "description": "Navbar item with label Dashboard"
   },
   "item.label.Robots": {
     "message": "Robots",
@@ -26,5 +18,17 @@
   "item.label.Platform": {
     "message": "Plateforme",
     "description": "Navbar item with label Platform"
+  },
+  "item.label.IoT": {
+    "message": "IoT",
+    "description": "Navbar item with label IoT"
+  },
+  "item.label.Caytu Client": {
+    "message": "Caytu Client",
+    "description": "Navbar item with label Caytu Client"
+  },
+  "item.label.caytu.link": {
+    "message": "caytu.link",
+    "description": "Navbar item with label caytu.link"
   }
 }

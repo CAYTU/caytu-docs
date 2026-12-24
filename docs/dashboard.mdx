@@ -3,8 +3,6 @@ sidebar_position: 6
 title: The dashboard
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # The dashboard
 
 <p className="lede">Every device serves its own dashboard on the local network. It is where you configure it, and the only place secrets are entered.</p>
@@ -20,7 +18,13 @@ It starts with the device, so there is nothing to launch.
 The first visit asks you to choose a password, at least eight characters. That
 is the password for `admin`, the account that owns the device.
 
-<img src={useBaseUrl('/img/screens/first-connection.png')} alt="Choosing the dashboard password" width="420" />
+<Shot name="first-connection" alt="Choosing the dashboard password" size="small">
+
+1. Choose a password.
+2. Type it again.
+3. Press the button.
+
+</Shot>
 
 :::warning[There is no reset link]
 If you lose this password, the only way back is a terminal on the device. Put it
@@ -29,16 +33,14 @@ in your password manager now.
 
 ## Two views
 
-<img src={useBaseUrl('/img/screens/home-simple.png')} alt="The dashboard home in Simple view" />
+<Shot name="home-simple" alt="The dashboard home in Simple view">
 
-**Simple** is the day-to-day view: devices, live video, doors, and a tile each
-for services and updates.
+1. Everyday pages: devices, live video, doors, services and updates.
+2. Switch to **Advanced** for every setting.
 
-**Advanced** is the full settings tree, grouped down the left. There is a search
-box above it, which is the quickest way to find a setting whose page you cannot
-remember.
+</Shot>
 
-Switch between them at the top right.
+In **Advanced**, use the search box above the menu to find a setting by name.
 
 ## How saving works
 
@@ -61,16 +63,11 @@ way to copy a working setup to an identical site.
 
 ## Where to next
 
-<div className="cy-grid cy-grid-3">
-  <a className="cy-card" href="connect"><h3>Connect it</h3><p>Brokers and topics.</p></a>
-  <a className="cy-card" href="sensors"><h3>Add sensors</h3><p>Pair Zigbee devices.</p></a>
-  <a className="cy-card" href="zigbee"><h3>Manage Zigbee</h3><p>Control, groups, firmware.</p></a>
-  <a className="cy-card" href="video"><h3>How video works</h3><p>The two minute picture.</p></a>
-  <a className="cy-card" href="cameras"><h3>Add cameras</h3><p>IP, USB and remote.</p></a>
-  <a className="cy-card" href="live-view"><h3>Watch and publish</h3><p>Live video, in and out.</p></a>
-  <a className="cy-card" href="integrations"><h3>Bridges</h3><p>Alarms, meters, access.</p></a>
-  <a className="cy-card" href="middleware"><h3>What leaves</h3><p>Forwarding and heartbeat.</p></a>
-  <a className="cy-card" href="assistant"><h3>The assistant</h3><p>Ask the device itself.</p></a>
-  <a className="cy-card" href="alerts"><h3>Alerts</h3><p>Rules and notifications.</p></a>
-  <a className="cy-card" href="people"><h3>People</h3><p>Accounts and access.</p></a>
-</div>
+<Cards>
+  <Card to="/docs/connect" shot="local-broker" title="Connect it">Brokers and topics.</Card>
+  <Card to="/docs/sensors" shot="zigbee2mqtt" title="Add sensors">Pair Zigbee devices.</Card>
+  <Card to="/docs/cameras" shot="stream-status" title="Add cameras">IP, USB and remote.</Card>
+  <Card to="/docs/middleware" shot="middleware" title="What leaves the device">Choose what is sent on.</Card>
+  <Card to="/docs/people" shot="people" title="People">Give someone a login.</Card>
+  <Card to="/docs/updates" shot="updates" title="Updates">Choose when they run.</Card>
+</Cards>

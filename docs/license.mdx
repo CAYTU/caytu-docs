@@ -3,29 +3,38 @@ sidebar_position: 5
 title: Activate the license
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # Activate the license
 
-<p className="lede">Services check the license before they start, so this is the step between a deployed device and a working one.</p>
+<p className="lede">Services check the license before they start. Your organization key goes in first, then the license.</p>
 
-<img src={useBaseUrl('/img/screens/license.png')} alt="The License page in the dashboard" />
+You need two things from the platform: [your organization
+key](/docs/organization/api-keys) and [the license
+token](/docs/organization/licenses).
 
-## Order matters
+## Put them in
 
-### 1. Save your organization key
+Open the device dashboard, `http://<device-ip>:8765`.
 
-Paste the `ct_live_…` key and press **Save Key**. Activation needs it, so it has
-to go in first.
+<Shot name="license" alt="The License page of the device dashboard">
 
-### 2. Install the license
+1. Open **License**.
+2. Paste the key that starts with `ct_live_`.
+3. Press **Save Key**.
+4. Press **Add / Replace License**, paste the token that starts with `caytu-lic.v1.`, then **Install License**.
 
-Press **Add / Replace License**, paste the `caytu-lic.v1.…` token, press
-**Install License**.
+</Shot>
 
-### 3. Restart the services
+## Start the services
 
-Each service reads its license when it starts.
+On a new device they have been waiting for the license. Start them from a
+terminal:
+
+```bash
+sudo caytu iot bootstrap
+```
+
+On a robot, `sudo caytu robot bootstrap`. When you replace a license on a device
+that already works, a restart from the **Services** page is enough.
 
 ## What activation does
 
@@ -44,12 +53,13 @@ caytu license install ./device.lic
 caytu license status
 ```
 
-Add `--config /etc/caytu/robot/config.yaml` for a robot.
+The same commands work on a robot.
 
 ## Renewing
 
 A renewal is a new token installed over the old one. Your organization key is
-already on the device, so there is nothing else to paste.
+already on the device. If it has expired since, [create a new
+one](/docs/organization/api-keys) and save it first.
 
 ```bash
 caytu license install ./renewed.lic
@@ -62,10 +72,10 @@ caytu license install ./renewed.lic
 | "This device must already be onboarded" | Enrol the device first, then license it. |
 | Device mismatch | The device is not in the organization that key belongs to. |
 | 401 or unauthorized | The key was revoked, or mistyped. |
-| Activation limit reached | The license has been used on as many devices as it allows. Contact Caytu. |
+| Already activated | The license belongs to another device. Each device needs its own. |
 | Signature invalid | The token was truncated when it was copied. They are long. Check both ends. |
 
 :::note[Reinstalling the operating system]
-A fresh install looks like a new device, so it uses another activation. If your
-allowance is full, ask Caytu to release the old one first.
+Get a new enrolment link from the **same** device on the platform, not from a new
+one. The license belongs to that device, so you can install it again.
 :::

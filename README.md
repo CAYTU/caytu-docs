@@ -25,15 +25,17 @@ Node 20 or newer.
 
 ```
 src/pages/index.tsx   the landing page, a custom React page
-src/css/custom.css    the whole design system
-src/clientModules/    click a screenshot to open it full screen
-src/theme/            the docs layout: sidebar with the brand block, top bar tools
-src/components/       DocTools: hide the sidebar, full screen
+src/css/custom.css    colours, type, top bar, menu, article
+src/components/Shot   a screen with numbered markers and the lines under it
+src/components/Cards  links with a picture on top
+src/data/shots.json   every marked picture, and where its markers sit
+src/clientModules/    click a plain picture to open it full screen
+src/theme/            makes Shot, Cards and Card usable in any page
 docs/                 the documentation, served under /docs
   index.mdx           start here
   quickstart.mdx      the whole path in fifteen minutes
-  create-device.md enroll.mdx license.mdx              set up
-  dashboard.mdx connect.mdx sensors.mdx zigbee.mdx
+  create-device.mdx enroll.mdx license.mdx              set up
+  dashboard.mdx connect.mdx sensors.mdx zigbee.mdx own-device.mdx
   video.mdx cameras.mdx live-view.mdx
   integrations.mdx middleware.mdx
   assistant.mdx alerts.md people.mdx updates.mdx       configure
@@ -42,28 +44,39 @@ docs/                 the documentation, served under /docs
 static/img/
   logo.png            navbar logo, dark mode
   logo-light.png      navbar logo, light mode, dark ink
-  screens/            dashboard captures
+  guide/              marked captures of the platform and Caytu Client
+  screens/            captures of the device dashboard
   product/            product imagery from caytu.ai
 ```
 
 Docs are served under `/docs`, and `/` is the landing page. A new page needs an
 entry in `sidebars.ts`.
 
-## Docs layout
+## Picture guides
 
-A docs page follows the layout of a reference manual. The sidebar runs the full
-height and opens with the brand block (logo, title, language, links, search).
-The top bar spans the article only and carries tools: hide the sidebar, GitHub,
-full screen, colour mode. The page outline sits on the right under "Contents".
-On a narrow screen the ordinary navbar and its drawer are used.
+People follow pictures more than text, so a guide is a series of `Shot`:
 
-In `sidebars.ts`, top-level groups are captions (`collapsible: false`) and the
-groups inside them fold.
+```mdx
+<Shot name="device-1-identity" alt="Step 1 of the form">
 
-Search is `@easyops-cn/docusaurus-search-local`: the index is built with the
-site, so there is no service behind it. It only exists in a production build.
-Under `npm run start` the box is there and finds nothing. To try it, run
-`npm run build && npm run serve`.
+1. Give it a name.
+2. Choose **IoT Device**.
+
+</Shot>
+```
+
+`name` is an entry in `src/data/shots.json`. Each marker is
+`[left, top, width, height]`, in percent of the picture, so nothing is drawn on
+the image itself. The list needs one line per marker. `use={[2]}` shows only some
+of them, and `size="small"` suits a dialog. A French page takes the French
+picture when there is one.
+
+Captures use invented data only: no customer, no price, no real address, no key.
+
+## Menus
+
+Each product is a tab in the top bar with its own menu, in `sidebars.ts`. A page
+lives in one menu. Another menu can point to it with `ref`.
 
 ## Styling
 

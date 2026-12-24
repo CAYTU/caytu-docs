@@ -1,62 +1,52 @@
 import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 
 /**
- * Top-level groups are captions: always open, no arrow. The groups inside them
- * fold, and open on their own when the page being read is in one.
+ * One menu per product, opened by the tabs in the top bar.
+ *
+ * A page has one home. Where another product needs it too, it is listed there
+ * with `ref`, which links to it without moving it.
  */
+const group = (label: string, items: any[]) => ({
+  type: "category" as const,
+  label,
+  collapsible: false,
+  items,
+});
+const ref = (id: string, label: string) => ({ type: "ref" as const, id, label });
+
 const sidebars: SidebarsConfig = {
-  docs: [
-    {
-      type: "category",
-      label: "Caytu devices",
-      collapsible: false,
-      items: ["index", "quickstart"],
-    },
-    {
-      type: "category",
-      label: "Set up",
-      collapsible: false,
-      items: ["create-device", "enroll", "license"],
-    },
-    {
-      type: "category",
-      label: "Configure",
-      collapsible: false,
-      items: [
-        "dashboard",
-        "connect",
-        {
-          type: "category",
-          label: "Zigbee",
-          collapsed: true,
-          items: ["sensors", "zigbee"],
-        },
-        {
-          type: "category",
-          label: "Video",
-          collapsed: true,
-          items: ["video", "cameras", "live-view"],
-        },
-        "integrations",
-        "middleware",
-        "assistant",
-        "alerts",
-        "people",
-        "updates",
-      ],
-    },
-    {
-      type: "category",
-      label: "Robots",
-      collapsible: false,
-      items: ["robots"],
-    },
-    {
-      type: "category",
-      label: "Reference",
-      collapsible: false,
-      items: ["reference/cli", "reference/config", "reference/troubleshooting"],
-    },
+  platform: [
+    group("Get started", ["index", "platform/index"]),
+    group("Your organization", [
+      "organization/index",
+      "organization/api-keys",
+      "organization/licenses",
+      "organization/billing",
+    ]),
+    group("Devices", [ref("create-device", "Create the device"), "platform/monitor"]),
+    group("Avatars", ["platform/avatars"]),
+  ],
+  iot: [
+    group("Connect a device", ["quickstart", "create-device", "enroll", "license", "dashboard"]),
+    group("Set it up", ["services", "connect", "own-device", "integrations", "middleware"]),
+    group("Zigbee", ["sensors", "zigbee"]),
+    group("Video", ["video", "cameras", "live-view"]),
+    group("Day to day", ["assistant", "alerts", "people", "updates"]),
+  ],
+  robots: [
+    group("Connect a robot", [
+      "robots",
+      ref("create-device", "Create it on the platform"),
+      ref("enroll", "Enrol it"),
+      ref("license", "Activate the license"),
+    ]),
+    group("Use it", ["robots-drive", ref("platform/monitor", "See it live")]),
+  ],
+  client: [
+    group("Caytu Client", ["client/index", "client/deploy", "client/first-login", "client/manage"]),
+  ],
+  reference: [
+    group("Reference", ["reference/troubleshooting", "reference/cli", "reference/config"]),
   ],
 };
 

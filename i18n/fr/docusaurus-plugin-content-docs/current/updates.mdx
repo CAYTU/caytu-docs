@@ -3,13 +3,16 @@ sidebar_position: 16
 title: Mises à jour
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-
 # Mises à jour
 
 <p className="lede">Trois choses se mettent à jour sur un appareil, chacune à son rythme. La page Mises à jour les garde séparées.</p>
 
-<img src={useBaseUrl('/img/screens/fr/updates.png')} alt="La page Mises à jour" />
+<Shot name="updates" alt="La page Mises à jour">
+
+1. Activez pour mettre à jour sans qu'on le demande.
+2. La fréquence des vérifications, et l'heure.
+
+</Shot>
 
 ## Services
 
@@ -23,6 +26,9 @@ nouvelle version pour votre appareil.
 | Étaler sur | Un délai aléatoire, pour qu'un parc d'appareils n'appelle pas la plateforme au même moment |
 | Rattraper après un arrêt | Lancer une vérification manquée pendant que l'appareil était éteint |
 
+Les mises à jour automatiques sont désactivées sur un nouvel appareil IoT, tant que
+vous ne les activez pas.
+
 Appliquer une mise à jour redémarre les services, les flux et les tâches sont
 donc brièvement interrompus.
 
@@ -31,6 +37,14 @@ Pour regarder sans rien changer :
 ```bash
 caytu iot check-updates
 ```
+
+Pour l'appliquer :
+
+```bash
+sudo caytu iot check-updates --install
+```
+
+Sur un robot, utilisez `caytu robot`.
 
 ## Logiciel de l'appareil
 
@@ -60,13 +74,3 @@ autres.
 - **Mises à jour des services activées, avec un étalement**, partout où un bref
   redémarrage ne gêne pas. Désactivées là où le moment compte, puis appliquées
   de façon délibérée.
-
-:::tip[Télécharger n'est pas interrompre]
-Sur une connexion lente, vous pouvez tout récupérer d'abord, puis basculer en
-quelques secondes :
-
-```bash
-caytu iot pull        # downloads while the device keeps running
-caytu iot sync --force
-```
-:::

@@ -1,0 +1,63 @@
+---
+sidebar_position: 2
+title: Clés d'organisation
+---
+
+
+# Clés d'organisation
+
+<p className="lede">Il faut une clé pour activer la licence d'un appareil. Sur la plateforme, elle s'appelle un jeton API.</p>
+
+## En créer une
+
+Ouvrez **Compte**, puis **Jetons API**.
+
+<Shot name="key-1-page" alt="La page Jetons API" use={[2]}>
+
+1. Appuyez sur **Creer un Jeton**.
+
+</Shot>
+
+<Shot name="key-2-create" alt="Le formulaire d'un nouveau jeton" size="small">
+
+1. Donnez-lui le nom de l'endroit où il sert, comme `demo-farm-gateway`.
+2. Choisissez quand il expire.
+3. Appuyez sur **Creer**.
+
+</Shot>
+
+<Shot name="key-3-copy" alt="Le nouveau jeton, affiché une seule fois" size="small">
+
+1. Copiez-le maintenant. **Il n'est affiché qu'une fois.** Si vous le perdez, créez-en un autre et révoquez celui-ci.
+
+</Shot>
+
+:::note[Si vous ne pouvez pas ouvrir la page]
+**Jetons API** demande le forfait Enterprise, et le rôle Admin ou d'être
+propriétaire de l'organisation.
+:::
+
+Ensuite : [activer une licence](/docs/license).
+
+## Trois choses qui se ressemblent
+
+| | Commence par | Sert à | Dure |
+| --- | --- | --- | --- |
+| **Lien d'enrôlement** | `est_` | Ajouter un appareil | 15 minutes, une seule fois |
+| **Clé d'organisation** | `ct_live_` | Activer des licences, des programmes | Jusqu'à son expiration ou sa révocation |
+| **Jeton de licence** | `caytu-lic.v1.` | Autoriser un appareil à fonctionner | Jusqu'à la fin de la licence |
+
+## La protéger
+
+- Traitez-la comme un mot de passe. Elle a les droits de la personne qui l'a créée.
+- Ne la mettez jamais dans un e-mail, une discussion, une capture d'écran ou un dépôt de code.
+- Utilisez une clé par site : en révoquer une ne touche pas les autres.
+
+## En révoquer une
+
+Dans **Jetons API**, révoquez la clé. Elle cesse aussitôt de fonctionner. Vous ne
+voyez que les clés que vous avez créées : celle d'un collègue doit être révoquée
+par ce collègue.
+
+Un appareil dont la licence est déjà active continue de fonctionner. Il lui faudra
+une clé valide la prochaine fois que vous y installerez une licence.

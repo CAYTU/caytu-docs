@@ -1,0 +1,70 @@
+---
+title: Les services
+---
+
+# Les services
+
+<p className="lede">Un appareil Caytu IoT fait tourner plusieurs petits programmes, chacun avec un seul rôle. Voici ce qu'ils font, et lesquels il vous faut.</p>
+
+Vous les choisissez sur la plateforme, à l'étape 3 quand vous
+[créez l'appareil](/docs/create-device), ou plus tard dans son onglet
+**Deployment**. Vous les configurez dans le [tableau de bord](/docs/dashboard).
+
+## Toujours présents
+
+Ces quatre services sont déjà cochés. Gardez-les.
+
+| Service | Ce qu'il fait |
+| --- | --- |
+| `mqtt-broker` | Le point de rencontre dans l'appareil. Tout y est publié. |
+| `mqtt-proxy` | La porte d'entrée du broker. Il laisse entrer les capteurs une fois le contrôleur prêt. |
+| `iot-controller` | Relie l'appareil à la plateforme. Envoie les mesures, reçoit les commandes. |
+| `middleware` | Décide de [ce qui peut sortir de l'appareil](/docs/middleware). |
+
+## À ajouter selon vos besoins
+
+| Service | Pour | Où le régler |
+| --- | --- | --- |
+| `zigbee2mqtt` | Utiliser des capteurs, prises et interrupteurs Zigbee | [Ajouter des capteurs](/docs/sensors) |
+| `iot-stream` | Envoyer les caméras à la plateforme. `go2rtc`, qui les affiche, vient avec. | [Comment marche la vidéo](/docs/video) |
+| `auto-control` | Agir tout seul : « s'il fait trop chaud, démarrer le ventilateur » | Page du contrôle automatique |
+| `events-tracker` | Transformer des mesures en événements et en avertissements | [Alertes](/docs/alerts) |
+| `mqtt-job` | Envoyer des commandes à heures fixes | Page **Planifications et tâches** |
+| `data-logger` | Enregistrer les mesures dans des fichiers et les envoyer vers votre stockage | Plus bas |
+| `files-cleaner` | Supprimer les vieux fichiers pour que le disque ne se remplisse pas | Plus bas |
+
+Les [passerelles](/docs/integrations), pour les alarmes, les compteurs et le
+contrôle d'accès, s'ajoutent depuis le tableau de bord, pas depuis cette liste.
+
+## Enregistreur de données
+
+Dans le tableau de bord, sous **Avancé**, **Services**, **Enregistreur de données**.
+
+| Réglage | Quoi mettre |
+| --- | --- |
+| Bucket | L'espace de stockage qui reçoit les fichiers |
+| Adresse S3 ou MinIO | Seulement pour votre propre serveur de stockage |
+| Région | Où se trouve le bucket, pour un stockage cloud |
+| Intervalle | Les secondes entre deux fichiers. 60 au minimum. |
+
+## Nettoyage
+
+Sous **Avancé**, dans la partie maintenance. Réglez combien de jours garder les
+fichiers de données, les enregistrements et les journaux. Pour voir ce qui serait
+supprimé, sans rien supprimer :
+
+```bash
+sudo caytu iot cleanup run --dry-run
+```
+
+## Contrôle de santé
+
+Sous **Avancé**, **Services**, **Contrôle de santé**. L'appareil surveille ses
+propres messages et redémarre ce qui ne répond plus. Les valeurs par défaut
+conviennent à la plupart des sites. Augmentez le délai des messages si vos capteurs
+parlent rarement, sinon il peut redémarrer des services qui vont bien.
+
+## Si un service ne démarre pas
+
+Vérifiez d'abord la [licence](/docs/license). Le contrôleur, le middleware, le
+service des caméras et la plupart des autres ne tournent pas sans elle.

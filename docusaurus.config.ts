@@ -15,8 +15,8 @@ const url = process.env.DOCS_URL ?? "https://caytu.github.io";
 const baseUrl = process.env.DOCS_BASE_URL ?? "/caytu-docs/";
 
 const config: Config = {
-  title: "Caytu Device Docs",
-  tagline: "Put your device on the Caytu stack. Enrol it, license it, run it.",
+  title: "Caytu Docs",
+  tagline: "The platform, your devices, your robots and your private deployment.",
   favicon: "img/favicon.svg",
 
   url,
@@ -90,36 +90,29 @@ const config: Config = {
   themeConfig: {
     image: "img/product/caytu-v2-home.webp",
     colorMode: {
-      defaultMode: "dark",
-      respectPrefersColorScheme: true,
+      defaultMode: "light",
+      respectPrefersColorScheme: false,
     },
     navbar: {
-      title: "Device docs",
+      title: "Docs",
       logo: {
         alt: "Caytu",
         src: "img/logo-light.png",
         srcDark: "img/logo.png",
         height: 22,
       },
+      // One tab per product. Each opens its own menu, see sidebars.ts.
       items: [
-        { type: "custom-sidebarToggle", position: "left" },
-        { to: "/docs/quickstart", label: "Quickstart", position: "left" },
-        { to: "/docs/dashboard", label: "Dashboard", position: "left" },
-        { to: "/docs/robots", label: "Robots", position: "left" },
-        { to: "/docs/reference/cli", label: "Reference", position: "left" },
-        { href: "https://caytu.link", label: "Platform", position: "right" },
-        {
-          href: "https://github.com/CAYTU/caytu-docs",
-          position: "right",
-          className: "cy-tool cy-tool--github",
-          "aria-label": "GitHub repository",
-        },
-        { type: "custom-fullscreen", position: "right" },
+        { type: "docSidebar", sidebarId: "platform", label: "Platform", position: "left" },
+        { type: "docSidebar", sidebarId: "iot", label: "IoT", position: "left" },
+        { type: "docSidebar", sidebarId: "robots", label: "Robots", position: "left" },
+        { type: "docSidebar", sidebarId: "client", label: "Caytu Client", position: "left" },
+        { type: "docSidebar", sidebarId: "reference", label: "Reference", position: "left" },
         { type: "localeDropdown", position: "right" },
+        { href: "https://caytu.link", label: "caytu.link", position: "right" },
       ],
     },
     footer: {
-      style: "dark",
       links: [
         {
           title: "Set up",
@@ -131,12 +124,13 @@ const config: Config = {
           ],
         },
         {
-          title: "Configure",
+          title: "Products",
           items: [
-            { label: "The dashboard", to: "/docs/dashboard" },
-            { label: "Connect a broker", to: "/docs/connect" },
-            { label: "Cameras", to: "/docs/cameras" },
-            { label: "Integrations", to: "/docs/integrations" },
+            { label: "Caytu platform", to: "/docs/platform" },
+            { label: "Caytu IoT", to: "/docs/services" },
+            { label: "Caytu Robots", to: "/docs/robots" },
+            { label: "Caytu Client", to: "/docs/client" },
+            { label: "Plans and billing", to: "/docs/organization/billing" },
           ],
         },
         {

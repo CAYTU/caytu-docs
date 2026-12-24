@@ -1,0 +1,128 @@
+---
+sidebar_position: 3
+title: Create the device
+---
+
+
+# Create the device
+
+<p className="lede">Five short steps on caytu.link. You leave with one command to run on the device.</p>
+
+:::note[Plan and role]
+You need the Admin role and a plan that includes devices. [Plans](/docs/organization/billing).
+:::
+
+## Sign in
+
+Go to [caytu.link](https://caytu.link).
+
+<Shot name="login" alt="The sign in page of caytu.link" size="small">
+
+1. Your email or username.
+2. Your password.
+3. Press **Sign in**.
+
+</Shot>
+
+## Add a device
+
+<Shot name="devices" alt="The list of devices on the platform">
+
+1. Open **Devices**.
+2. Press **Add Device**.
+
+</Shot>
+
+## 1. Identity
+
+<Shot name="device-1-identity" alt="Step 1 of the form, with the name and the category">
+
+1. Give it a name you will recognise.
+2. Choose **IoT Device** for a site with sensors, meters or cameras. For a robot, pick the kind of robot.
+
+</Shot>
+
+:::warning[The category decides which software is installed]
+**Meter** and **Senelec** install the robot software. For a Caytu box that reads
+meters, choose **IoT Device**.
+:::
+
+## 2. Platform
+
+<Shot name="device-2-platform" alt="Step 2 of the form, with the stack name">
+
+1. Type a short **Stack Name**, like `demo-farm`. Every topic of the device starts with it, so do not change it later.
+2. Leave **Public Device** off, unless every organization should see this device.
+
+</Shot>
+
+## 3. Policy
+
+These are the services the device will run. The list is already filled in.
+
+<Shot name="device-3-policy" alt="Step 3 of the form, with the list of services">
+
+1. Keep the services that are ticked.
+2. Tick what your site needs as well, such as `zigbee2mqtt` for Zigbee sensors.
+
+</Shot>
+
+[What each service does](/docs/services). You can change this later from the
+device's **Deployment** tab.
+
+**Teleport enabled** lets support open a recorded session on the device, without
+opening a port on your network.
+
+## 4. Placement
+
+<Shot name="device-4-placement" alt="Step 4 of the form, with a map">
+
+1. Click where the device is. This only places it on the map, and you can skip it.
+
+</Shot>
+
+## 5. Connect
+
+<Shot name="device-5-create" alt="Step 5 of the form, before the device is created">
+
+1. Press **Create device and get install link**.
+
+</Shot>
+
+Your command appears.
+
+<Shot name="device-6-link" alt="The install command, with the time it has left">
+
+1. Copy the command.
+2. Too late, or already used? Press **Regenerate** for a new one.
+
+</Shot>
+
+:::warning[The command is secret, works once, and lasts 15 minutes]
+Switch the device on and open a terminal first. Anyone who has the command can
+add a machine as this device.
+:::
+
+## Two more things to collect
+
+You need them after enrolment, to [activate the license](/docs/license).
+
+<Cards>
+  <Card to="/docs/organization/api-keys" shot="key-3-copy" title="Your organization key">Starts with ct_live_</Card>
+  <Card to="/docs/organization/licenses" shot="licence-2-request" title="The license token">Ask early. Caytu reviews each request.</Card>
+</Cards>
+
+Next: [enrol the device](/docs/enroll).
+
+<details>
+<summary>Read the script before you run it</summary>
+
+The link works once, so save the script and run the file you saved:
+
+```bash
+curl -fsSL "https://caytu.link/api/robots/enroll/est_XXXX" > enroll.sh
+less enroll.sh
+sudo bash enroll.sh
+```
+
+</details>

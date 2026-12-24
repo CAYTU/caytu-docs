@@ -15,14 +15,14 @@ caytu license     licensing
 caytu selfupdate  the Caytu software itself
 ```
 
-Swap `iot` for `robot` throughout if you are on a robot.
+Most tables below are for `caytu iot`. Robots have a shorter list, at [Robots](#robots).
 
 ## Setting up
 
 | Command | What it does |
 | --- | --- |
 | `caytu iot setup` | Background services, timers and the dashboard |
-| `caytu iot install` | Docker, and ROS 2 on a robot |
+| `caytu iot install` | Docker |
 | `caytu iot onboard` | Enrol, install, deploy, all in one |
 | `caytu iot bootstrap` | Fetch what this device should run, and run it |
 | `caytu auth whoami` | Is this device enrolled, and as what |
@@ -32,8 +32,8 @@ Swap `iot` for `robot` throughout if you are on a robot.
 
 | Command | What it does |
 | --- | --- |
-| `caytu iot status` | What is running |
-| `caytu iot logs` | Service logs |
+| `caytu iot status` | The scheduled jobs, and when they last ran. For the services themselves, see [Troubleshooting](troubleshooting#a-service-says-it-is-running-but-it-is-not). |
+| `caytu iot logs` | Logs of the scheduled jobs |
 | `caytu iot restart` | Restart the timers |
 | `caytu iot config ui` | Serve the dashboard, if it is not already |
 | `caytu iot config show` | Print the effective configuration |
@@ -55,8 +55,8 @@ Swap `iot` for `robot` throughout if you are on a robot.
 | Command | What it does |
 | --- | --- |
 | `caytu iot check-updates` | Is there a newer release. Changes nothing. |
-| `caytu iot pull` | Download new images while the device keeps running |
-| `caytu iot sync` | Apply a new release |
+| `caytu iot check-updates --install` | Apply it. Add `--service <name>` for one service only. |
+| `caytu iot sync` | What the automatic update runs. Does nothing more than check while automatic updates are off. |
 | `caytu selfupdate check` / `run` / `rollback` | The Caytu software itself |
 
 ## Integrations
@@ -73,9 +73,26 @@ Swap `iot` for `robot` throughout if you are on a robot.
 | --- | --- |
 | `--config <path>` | Use a different configuration file |
 | `--dry-run` | On `bootstrap` and `cleanup run`, show without doing |
-| `--force` | On `sync`, apply even if nothing looks changed |
+| `--force` | On `sync`, run even though automatic updates are off |
+
+## Robots
+
+| Command | What it does |
+| --- | --- |
+| `caytu robot setup` | Background services and the dashboard |
+| `caytu robot install` | Docker and ROS 2 |
+| `caytu robot onboard` | Enrol, install, deploy, all in one |
+| `caytu robot bootstrap` | Fetch what this robot should run, and run it |
+| `caytu robot check-updates` | Is there a newer release. Add `--install` to apply it. |
+| `caytu robot sync` | What the automatic update runs |
+| `caytu robot config show` / `validate` / `ui` | Print the configuration, check it, serve the dashboard |
+
+`caytu auth`, `caytu license` and `caytu selfupdate` work the same on both. There
+is no `status`, `logs`, `restart` or `uninstall` for robots.
 
 ## Removing everything
+
+On an IoT device:
 
 ```bash
 caytu iot uninstall

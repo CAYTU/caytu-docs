@@ -1,0 +1,50 @@
+---
+title: Piloter un robot
+---
+
+# Piloter un robot
+
+<p className="lede">Ouvrez le robot dans la vue en direct, puis utilisez le clavier, les boutons à l'écran ou une manette.</p>
+
+:::danger[Le robot peut continuer à avancer jusqu'à 5 secondes]
+Si votre connexion tombe pendant que vous pilotez, le robot peut poursuivre sa
+dernière commande jusqu'à cinq secondes avant de s'arrêter. Plusieurs personnes
+peuvent aussi envoyer des commandes en même temps.
+
+- Gardez près du robot quelqu'un qui peut appuyer sur son arrêt d'urgence.
+- Ne pilotez pas là où des gens peuvent croiser sa route.
+- Commencez à la vitesse la plus basse.
+- Mettez-vous d'accord sur qui pilote.
+
+Ceci n'est pas un système de sécurité. Le robot doit avoir son propre arrêt
+d'urgence et sa propre protection contre les obstacles.
+:::
+
+## Piloter
+
+1. Ouvrez **Appareils**, choisissez le robot, appuyez sur **Moniteur**.
+2. Ouvrez son topic de mouvement. Il s'appelle en général `cmd_vel`.
+3. Baissez d'abord la vitesse, puis essayez un petit mouvement.
+
+| Action | Touches |
+| --- | --- |
+| Se déplacer | `W` `A` `S` `D`, ou `I` `J` `K` `L` |
+| Vitesse en avant et en arrière | `Q` et `E` |
+| Vitesse en rotation | `Z` et `C` |
+
+Vous pouvez aussi utiliser les boutons à l'écran, ou une manette PlayStation ou
+Xbox. Relâcher envoie un arrêt.
+
+## Ce que vous pouvez aussi suivre
+
+Ouvrez n'importe quel topic publié par le robot. La plateforme a des panneaux pour
+les courbes, les cartes, la position, les scans laser, les articulations et les
+journaux. Un topic sans panneau propre s'affiche en données brutes.
+
+## S'il ne bouge pas
+
+| À vérifier | Comment |
+| --- | --- |
+| Le type du topic | Il doit être `Twist` ou `TwistStamped` : `ros2 topic info /cmd_vel` |
+| La commande arrive | Sur le robot : `ros2 topic echo /cmd_vel` pendant que vous pilotez |
+| Le robot est prêt | Beaucoup de robots ignorent les commandes tant que leurs moteurs ne sont pas activés |

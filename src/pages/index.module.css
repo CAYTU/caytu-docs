@@ -1,865 +1,272 @@
-/**
- * The home page. Layout is index.tsx, words are _home.copy.ts.
- *
- * The hero and the closing banner are always dark, in both themes: they carry
- * the brand. Everything between them follows the reader's theme through the
- * --cy-* and --ifm-* variables set in custom.css.
- */
-
-/* ─────────────────────────── shared ─────────────────────────── */
-
-.section {
-  padding: 5.5rem 0;
-}
-
-.sectionAlt {
-  background: var(--cy-surface);
-  border-block: 1px solid var(--cy-border);
-}
-
-.sectionLast {
-  padding-top: 0;
-}
-
-.eyebrow {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ifm-color-primary);
-  margin-bottom: 0.9rem;
-}
-
-.head {
-  max-width: 44rem;
-  margin-bottom: 3rem;
-}
-
-.head h2 {
-  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin: 0 0 0.8rem;
-}
-
-.head p {
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.6;
-  color: var(--cy-muted);
-}
-
-.arrow {
-  display: inline-block;
-  transition: transform 0.18s ease;
-}
-
-a:hover .arrow {
-  transform: translateX(4px);
-}
-
-.go {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ifm-color-primary);
-}
-
-.tag {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ifm-color-primary);
-  background: rgba(80, 162, 255, 0.12);
-  border: 1px solid rgba(80, 162, 255, 0.26);
-  border-radius: 999px;
-  padding: 0.24rem 0.7rem;
-}
-
-.btnRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  padding: 0.78rem 1.5rem;
-  font-size: 0.98rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-}
-
-.btn:hover {
-  text-decoration: none;
-  transform: translateY(-1px);
-}
-
-.btnPrimary {
-  background: linear-gradient(180deg, #5cabff 0%, #0b7fd6 100%);
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(0, 132, 209, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-
-.btnPrimary:hover {
-  color: #fff;
-  box-shadow: 0 14px 38px rgba(0, 132, 209, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-
-/* Drawn for a dark background: the hero and the closing banner. */
-.btnGhost {
-  border: 1px solid rgba(142, 197, 255, 0.32);
-  color: #dce8f7;
-  background: rgba(142, 197, 255, 0.06);
-}
-
-.btnGhost:hover {
-  color: #fff;
-  border-color: rgba(142, 197, 255, 0.65);
-  background: rgba(142, 197, 255, 0.1);
-}
-
-.btnOutline {
-  border: 1px solid var(--cy-border);
-  color: var(--ifm-color-primary);
-  background: var(--ifm-background-color);
-}
-
-.btnOutline:hover {
-  border-color: var(--ifm-color-primary);
-  color: var(--ifm-color-primary);
-}
-
-/* A screenshot or a terminal, in a window frame. */
-.window {
-  border-radius: 14px;
-  border: 1px solid rgba(142, 197, 255, 0.22);
-  background: #0a1120;
-  overflow: hidden;
-}
-
-.window img {
-  display: block;
-  width: 100%;
-}
-
-.windowBar {
-  display: flex;
-  gap: 0.4rem;
-  padding: 0.6rem 0.85rem;
-  background: #0a1120;
-  border-bottom: 1px solid rgba(142, 197, 255, 0.12);
-}
-
-.windowBar i {
-  width: 0.56rem;
-  height: 0.56rem;
-  border-radius: 50%;
-  background: rgba(142, 197, 255, 0.24);
-}
-
-/* ─────────────────────────── hero ─────────────────────────── */
-
 .hero {
-  position: relative;
-  overflow: hidden;
-  background: #02040c;
-  color: #eff2f5;
-  padding: 5.5rem 0 7rem;
-  border-bottom: 1px solid rgba(142, 197, 255, 0.12);
-}
-
-/* Two soft lights and a dot grid that fades out toward the edges. */
-.heroBackdrop {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(42rem 30rem at 78% 34%, rgba(0, 132, 209, 0.34), transparent 70%),
-    radial-gradient(30rem 24rem at 4% 0%, rgba(79, 217, 239, 0.13), transparent 70%),
-    radial-gradient(36rem 20rem at 60% 110%, rgba(80, 162, 255, 0.16), transparent 70%);
-}
-
-.heroBackdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(142, 197, 255, 0.2) 1px, transparent 1px);
-  background-size: 26px 26px;
-  mask-image: radial-gradient(70% 75% at 50% 35%, #000 0%, transparent 100%);
-  -webkit-mask-image: radial-gradient(70% 75% at 50% 35%, #000 0%, transparent 100%);
-}
-
-.heroGrid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #b9d8ff;
-  border: 1px solid rgba(142, 197, 255, 0.26);
-  background: rgba(142, 197, 255, 0.07);
-  border-radius: 999px;
-  padding: 0.38rem 0.95rem;
-  margin-bottom: 1.6rem;
-}
-
-.pill::before {
-  content: "";
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: #4fd9ef;
-  box-shadow: 0 0 0 4px rgba(79, 217, 239, 0.18);
+  padding: 4.5rem 0 3.5rem;
+  color: #dcebfb;
+  background: linear-gradient(115deg, #0a2f5c 0%, #0b5ea8 62%, #0d86cf 100%);
 }
 
 .hero h1 {
-  /* Sized so the French headline, the longer one, holds in three lines. */
-  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.04;
-  text-wrap: balance;
-  letter-spacing: -0.04em;
+  margin: 0 0 0.6rem;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   color: #fff;
-  margin: 0 0 1.4rem;
 }
 
-.hero h1 span {
-  display: block;
-  background: linear-gradient(92deg, #8ec5ff 0%, #50a2ff 45%, #4fd9ef 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  /* Room for the descenders, which the clipped gradient would otherwise cut. */
-  padding-bottom: 0.12em;
+.hero p {
+  margin: 0 0 1.8rem;
+  font-size: 1.2rem;
 }
 
-.heroCopy > p {
-  font-size: 1.16rem;
-  line-height: 1.6;
-  color: #b7c5d8;
-  max-width: 31rem;
-  margin: 0 0 2.1rem;
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(100%, 38rem);
+  padding: 0.95rem 1.15rem;
+  font: inherit;
+  font-size: 1.08rem;
+  color: #54647c;
+  background: #fff;
+  border: 0;
+  border-radius: 10px;
+  cursor: text;
 }
 
-.needs {
+.search:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.hero .popular {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0 0;
-  font-size: 0.88rem;
-  color: #8fa0b8;
+  gap: 0.35rem 1.1rem;
+  margin: 1.2rem 0 0;
+  font-size: 0.97rem;
 }
 
-.needs li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.needs li::before {
-  content: "";
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background: rgba(79, 217, 239, 0.16)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234fd9ef' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-5'/%3E%3C/svg%3E")
-    center / 100% no-repeat;
-}
-
-/* The dashboard, tilted a little and let run off the right edge. */
-.heroArt {
-  position: relative;
-  perspective: 1800px;
-}
-
-.heroMain {
-  width: 140%;
-  transform: rotateY(-11deg) rotateX(4deg);
-  transform-origin: left center;
-  box-shadow:
-    0 40px 90px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(142, 197, 255, 0.08),
-    0 0 90px rgba(0, 132, 209, 0.3);
-}
-
-.heroFloat {
-  position: absolute;
-  left: -9%;
-  bottom: -13%;
-  width: 66%;
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(142, 197, 255, 0.1);
-}
-
-/* ─────────────────────────── four steps ─────────────────────────── */
-
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.steps li {
-  position: relative;
-}
-
-.steps a {
-  display: block;
-  height: 100%;
-  padding: 1.9rem 1.6rem 1.6rem 0;
-  border-top: 1px solid var(--cy-border);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color 0.2s ease;
-}
-
-/* The dot that sits on the line, one per step. */
-.steps a::before {
-  content: "";
-  position: absolute;
-  top: -0.3rem;
-  left: 0;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--ifm-background-color);
-  border: 2px solid var(--ifm-color-primary);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.steps a:hover {
-  border-top-color: var(--ifm-color-primary);
-  text-decoration: none;
-}
-
-.steps a:hover::before {
-  background: var(--ifm-color-primary);
-  box-shadow: 0 0 0 5px rgba(80, 162, 255, 0.18);
-}
-
-.stepN {
-  display: block;
-  font-size: 2.7rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  margin-bottom: 1.1rem;
-  background: linear-gradient(180deg, var(--ifm-color-primary) 10%, rgba(80, 162, 255, 0.42) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.steps h3 {
-  font-size: 1.14rem;
-  letter-spacing: -0.015em;
-  margin: 0 0 0.45rem;
-}
-
-.steps p {
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--cy-muted);
-  margin: 0 0 1rem;
-}
-
-/* ─────────────────────────── two kinds of device ─────────────────────────── */
-
-.kinds {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem;
-}
-
-.kind {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 25rem;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--cy-border);
-  background: #02040c;
+.popular a {
   color: #fff;
-  text-decoration: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.kind img {
+.section {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.section h2,
+.help h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.9rem;
+}
+
+.sub {
+  color: var(--cy-muted);
+}
+
+/* ── products ── */
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+  margin-top: 1.5rem;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  overflow: hidden;
+  background: var(--cy-panel);
+  border: 1px solid var(--cy-line);
+  border-radius: 12px;
+}
+
+.productCover {
+  position: relative;
+  min-height: 15rem;
+  background: var(--cy-tint);
+}
+
+.productCover img {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-/* Dark from the bottom up, so the words read on any photograph. */
-.kind::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(2, 4, 12, 0.96) 0%, rgba(2, 4, 12, 0.72) 36%, rgba(2, 4, 12, 0.08) 72%);
-}
-
-.kind:hover {
-  color: #fff;
-  text-decoration: none;
-  transform: translateY(-3px);
-  border-color: rgba(80, 162, 255, 0.55);
-  box-shadow: 0 26px 60px rgba(0, 60, 120, 0.3);
-}
-
-.kind:hover img {
-  transform: scale(1.04);
-}
-
-.kindBody {
-  position: relative;
-  z-index: 1;
-  padding: 1.9rem;
-  max-width: 32rem;
-}
-
-.kindBody .tag {
-  color: #b9d8ff;
-  background: rgba(2, 4, 12, 0.5);
-  border-color: rgba(142, 197, 255, 0.36);
-  backdrop-filter: blur(6px);
-}
-
-.kindBody h3 {
-  font-size: 1.65rem;
-  letter-spacing: -0.025em;
-  color: #fff;
-  margin: 0.9rem 0 0.5rem;
-}
-
-.kindBody p {
-  color: #c4d0df;
-  line-height: 1.55;
-  margin: 0 0 1.1rem;
-}
-
-.kindBody .go {
-  color: #8ec5ff;
-}
-
-/* ─────────────────────────── what you get ─────────────────────────── */
-
-.bento {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 1.4rem;
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  border-radius: 20px;
-  border: 1px solid var(--cy-border);
-  background:
-    radial-gradient(120% 90% at 100% 100%, rgba(80, 162, 255, 0.1), transparent 60%),
-    var(--cy-surface);
-  overflow: hidden;
-  color: inherit;
-  text-decoration: none;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.tile:first-child {
-  grid-row: span 2;
-}
-
-.tile:hover {
-  color: inherit;
-  text-decoration: none;
-  transform: translateY(-3px);
-  border-color: rgba(80, 162, 255, 0.5);
-  box-shadow: 0 24px 56px rgba(0, 60, 120, 0.2);
-}
-
-.tileBody {
-  padding: 1.8rem 1.8rem 1.4rem;
-}
-
-.tileBody h3 {
-  font-size: 1.35rem;
-  letter-spacing: -0.02em;
-  margin: 0.9rem 0 0.45rem;
-}
-
-.tile:first-child .tileBody h3 {
-  font-size: 1.7rem;
-}
-
-.tileBody p {
-  margin: 0;
-  color: var(--cy-muted);
-  line-height: 1.55;
-  max-width: 30rem;
-}
-
-/* The screenshot comes up from the bottom right corner of the tile. The image
-   is taken out of the flow so it never decides the height of the tile. */
-.tileMedia {
-  position: relative;
-  flex: none;
-  height: 16rem;
-  margin-left: 1.8rem;
-  border-top-left-radius: 12px;
-  border: 1px solid var(--cy-border);
-  border-right: 0;
-  border-bottom: 0;
-  overflow: hidden;
-  background: #0a1120;
-  box-shadow: -12px -10px 40px rgba(2, 4, 12, 0.18);
-}
-
-.tileMedia img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: block;
-  width: 150%;
-  max-width: none;
-  /* Past the dashboard's own menu and header, to the part the tile is about. */
-  transform: translate(-22%, -32%);
-}
-
-/* The tall tile fills whatever height the two beside it add up to. */
-.tile:first-child .tileMedia {
-  flex: 1;
-  height: auto;
-  min-height: 18rem;
-}
-
-.tile:first-child .tileMedia img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: left top;
-  transform: none;
 }
 
-.tileMediaRight img {
-  left: auto;
-  right: 0;
-  transform: translateY(-32%);
+.productCover img[src*="sito-e"] {
+  object-fit: contain;
+  object-position: center;
 }
 
-/* ─────────────────────────── one command, one dashboard ─────────────────────────── */
-
-.panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4rem;
-  align-items: start;
+.productBody {
+  padding: 1.3rem 1.4rem 1.4rem;
 }
 
-.panel h3 {
-  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin: 0 0 0.8rem;
-}
-
-.panel p {
-  color: var(--cy-muted);
-  line-height: 1.65;
-  margin: 0 0 1.6rem;
-}
-
-.terminal {
-  border-radius: 14px;
-  border: 1px solid rgba(142, 197, 255, 0.2);
-  background: #04070f;
-  overflow: hidden;
-  box-shadow: 0 22px 50px rgba(2, 4, 12, 0.28);
-}
-
-.terminal pre {
-  margin: 0;
-  padding: 1.15rem 1.25rem 1.3rem;
-  background: none;
-  border-radius: 0;
-  font-family: var(--ifm-font-family-monospace);
-  font-size: 0.85rem;
-  line-height: 1.8;
-  color: #cfe0f3;
-  overflow-x: auto;
-}
-
-.termPrompt {
-  color: #4fd9ef;
-}
-
-.termComment {
-  color: #6b7a8f;
-}
-
-.checks {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.8rem;
-}
-
-.checks li {
-  position: relative;
-  padding-left: 1.9rem;
-  margin-bottom: 0.7rem;
-  line-height: 1.5;
-}
-
-.checks li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.18em;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 50%;
-  background: rgba(80, 162, 255, 0.16)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2350a2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8.3l2.3 2.3 4.7-5'/%3E%3C/svg%3E")
-    center / 100% no-repeat;
-}
-
-/* ─────────────────────────── the rest of the docs ─────────────────────────── */
-
-.groups {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.4rem;
-}
-
-.groupIcon {
-  width: 2.6rem;
-  height: 2.6rem;
-  padding: 0.6rem;
-  border-radius: 12px;
-  color: var(--ifm-color-primary);
-  background: rgba(80, 162, 255, 0.12);
-  border: 1px solid rgba(80, 162, 255, 0.26);
-  margin-bottom: 1.1rem;
-}
-
-.group h3 {
-  font-size: 1.2rem;
-  letter-spacing: -0.02em;
+.productBody h3 {
   margin: 0 0 0.3rem;
+  font-size: 1.4rem;
 }
 
-.group > p {
-  font-size: 0.93rem;
-  line-height: 1.5;
+.productBody h3 a {
+  color: var(--ifm-heading-color);
+}
+
+.productBody p {
+  margin: 0 0 0.9rem;
+  line-height: 1.45;
   color: var(--cy-muted);
-  margin: 0 0 1.1rem;
-  min-height: 2.8rem;
 }
 
-.group ul {
-  list-style: none;
-  padding: 0.5rem 0 0;
+.productBody ul {
   margin: 0;
-  border-top: 1px solid var(--cy-border);
+  padding: 0;
+  list-style: none;
 }
 
-.group li a {
-  display: block;
-  margin: 0 -0.75rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 10px;
-  color: inherit;
-  text-decoration: none;
-  transition: background 0.16s ease;
+.productBody li + li {
+  margin-top: 0.4rem;
 }
 
-.group li a:hover {
-  background: rgba(80, 162, 255, 0.1);
-  text-decoration: none;
+/* ── the path ── */
+
+.band {
+  background: var(--cy-tint);
 }
 
-.group li strong {
-  display: block;
-  font-size: 0.96rem;
-  font-weight: 600;
+.path {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+  margin: 1.8rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
 }
 
-.group li a:hover strong {
-  color: var(--ifm-color-primary);
+.path li {
+  counter-increment: step;
 }
 
-.group li span {
-  display: block;
-  font-size: 0.86rem;
-  color: var(--cy-muted);
-}
-
-/* ─────────────────────────── closing banner ─────────────────────────── */
-
-.help {
+.path a {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  align-items: center;
-  justify-content: space-between;
-  padding: 3rem;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1px solid rgba(142, 197, 255, 0.2);
-  background:
-    radial-gradient(34rem 18rem at 88% 50%, rgba(0, 132, 209, 0.42), transparent 70%),
-    radial-gradient(24rem 14rem at 0% 0%, rgba(79, 217, 239, 0.12), transparent 70%),
-    #050a16;
+  flex-direction: column;
+  color: var(--cy-muted);
+  line-height: 1.45;
 }
 
-.help h2 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  letter-spacing: -0.03em;
+.path a:hover {
+  text-decoration: none;
+}
+
+.path a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.path strong {
+  margin: 0.8rem 0 0.1rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ifm-heading-color);
+}
+
+.path a::before {
+  content: counter(step);
+  position: absolute;
+  z-index: 1;
+  top: -0.8rem;
+  left: -0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.1rem;
+  font-weight: 700;
   color: #fff;
-  margin: 0 0 0.5rem;
+  background: var(--cy-pin);
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.pathCover {
+  display: block;
+  height: 10.5rem;
+  overflow: hidden;
+  border: 1px solid var(--cy-line-strong);
+  border-radius: 10px;
+}
+
+.pathCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+@media (min-width: 997px) {
+  .guides > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── help ── */
+
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 4.5rem;
 }
 
 .help p {
-  max-width: 34rem;
   margin: 0;
-  color: #c2cedd;
-  line-height: 1.6;
+  color: var(--cy-muted);
 }
 
-/* ─────────────────────────── smaller screens ─────────────────────────── */
+.helpLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 
 @media (max-width: 996px) {
-  .section {
-    padding: 3.5rem 0;
+  .products {
+    grid-template-columns: 1fr;
   }
 
-  .sectionLast {
-    padding-top: 0;
-  }
-
-  .head {
-    margin-bottom: 2.2rem;
-  }
-
-  .hero {
-    padding: 3.5rem 0 5rem;
-  }
-
-  .heroGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3rem;
-  }
-
-  /* Flat and inside the page: a tilted image running off a phone looks broken. */
-  .heroMain {
-    width: 100%;
-    transform: none;
-  }
-
-  .heroFloat {
-    left: auto;
-    right: -4%;
-    bottom: -11%;
-    width: 60%;
-  }
-
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 1.5rem;
-  }
-
-  .kinds,
-  .bento,
-  .panels {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .bento {
-    grid-template-rows: none;
-  }
-
-  .tile:first-child {
-    grid-row: auto;
-  }
-
-  .panels {
-    gap: 3rem;
-  }
-
-  .groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .group > p {
-    min-height: 0;
-  }
-
-  .help {
-    padding: 2rem 1.6rem;
+  .path {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2.2rem;
   }
 }
 
 @media (max-width: 600px) {
-  .steps,
-  .groups {
-    grid-template-columns: minmax(0, 1fr);
+  .hero {
+    padding: 2.8rem 0 2.4rem;
   }
 
-  .kind {
-    min-height: 21rem;
+  .product {
+    grid-template-columns: 1fr;
   }
 
-  .heroFloat {
-    display: none;
+  .productCover {
+    min-height: 11rem;
   }
 
-  /* The image is narrower here, so the box that shows it is shorter too. */
-  .tile:not(:first-child) .tileMedia {
-    height: 12.5rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn,
-  .arrow,
-  .kind,
-  .kind img,
-  .tile {
-    transition: none;
-  }
-
-  .btn:hover,
-  .kind:hover,
-  .tile:hover,
-  .kind:hover img,
-  a:hover .arrow {
-    transform: none;
+  .path {
+    grid-template-columns: 1fr;
+    padding: 0 0.4rem;
   }
 }
