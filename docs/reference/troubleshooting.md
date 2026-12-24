@@ -45,17 +45,21 @@ docker inspect -f '{{.Name}} {{.State.Running}} {{.State.ExitCode}}' $(docker ps
 
 ## Services will not start
 
-Check the license first. Every service needs a valid one.
+Check the license first. Almost every service needs a valid one.
 
 ```bash
 caytu license status
 ```
 
-If that is fine, read the logs for the service that is failing from the
+If you have just installed it, start the services with `sudo caytu iot bootstrap`,
+or `sudo caytu robot bootstrap`.
+
+If that is fine, read the logs of the service that is failing from the
 **Services** page, or:
 
 ```bash
-caytu iot logs
+docker ps -a --format '{{.Names}}'
+docker logs --tail 100 <name>
 ```
 
 ## The disk is full
@@ -120,6 +124,5 @@ dashboard, which carries no secrets:
 caytu --version
 caytu auth whoami
 caytu license status
-caytu iot status
 docker inspect -f '{{.Name}} {{.State.Running}} {{.State.ExitCode}}' $(docker ps -aq)
 ```
