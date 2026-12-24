@@ -3,32 +3,76 @@
     "message": "Next",
     "description": "The label for version current"
   },
-  "sidebar.docs.category.Caytu devices": {
-    "message": "Appareils Caytu",
-    "description": "The label for category 'Caytu devices' in sidebar 'docs'"
+  "sidebar.platform.category.Get started": {
+    "message": "Pour commencer",
+    "description": "The label for category 'Get started' in sidebar 'platform'"
   },
-  "sidebar.docs.category.Set up": {
-    "message": "Installer",
-    "description": "The label for category 'Set up' in sidebar 'docs'"
+  "sidebar.platform.category.Your organization": {
+    "message": "Votre organisation",
+    "description": "The label for category 'Your organization' in sidebar 'platform'"
   },
-  "sidebar.docs.category.Configure": {
-    "message": "Configurer",
-    "description": "The label for category 'Configure' in sidebar 'docs'"
+  "sidebar.platform.category.Devices": {
+    "message": "Appareils",
+    "description": "The label for category 'Devices' in sidebar 'platform'"
   },
-  "sidebar.docs.category.Zigbee": {
+  "sidebar.platform.category.Avatars": {
+    "message": "Avatars",
+    "description": "The label for category 'Avatars' in sidebar 'platform'"
+  },
+  "sidebar.iot.category.Connect a device": {
+    "message": "Connecter un appareil",
+    "description": "The label for category 'Connect a device' in sidebar 'iot'"
+  },
+  "sidebar.iot.category.Set it up": {
+    "message": "Le régler",
+    "description": "The label for category 'Set it up' in sidebar 'iot'"
+  },
+  "sidebar.iot.category.Zigbee": {
     "message": "Zigbee",
-    "description": "The label for category 'Zigbee' in sidebar 'docs'"
+    "description": "The label for category 'Zigbee' in sidebar 'iot'"
   },
-  "sidebar.docs.category.Video": {
+  "sidebar.iot.category.Video": {
     "message": "Vidéo",
-    "description": "The label for category 'Video' in sidebar 'docs'"
+    "description": "The label for category 'Video' in sidebar 'iot'"
   },
-  "sidebar.docs.category.Robots": {
-    "message": "Robots",
-    "description": "The label for category 'Robots' in sidebar 'docs'"
+  "sidebar.iot.category.Day to day": {
+    "message": "Au quotidien",
+    "description": "The label for category 'Day to day' in sidebar 'iot'"
   },
-  "sidebar.docs.category.Reference": {
+  "sidebar.robots.category.Connect a robot": {
+    "message": "Connecter un robot",
+    "description": "The label for category 'Connect a robot' in sidebar 'robots'"
+  },
+  "sidebar.robots.category.Use it": {
+    "message": "L'utiliser",
+    "description": "The label for category 'Use it' in sidebar 'robots'"
+  },
+  "sidebar.client.category.Caytu Client": {
+    "message": "Caytu Client",
+    "description": "The label for category 'Caytu Client' in sidebar 'client'"
+  },
+  "sidebar.reference.category.Reference": {
     "message": "Référence",
-    "description": "The label for category 'Reference' in sidebar 'docs'"
+    "description": "The label for category 'Reference' in sidebar 'reference'"
+  },
+  "sidebar.platform.doc.Create the device": {
+    "message": "Créer l'appareil",
+    "description": "The label for the doc item 'Create the device' in sidebar 'platform'"
+  },
+  "sidebar.robots.doc.Create it on the platform": {
+    "message": "Le créer sur la plateforme",
+    "description": "The label for the doc item 'Create it on the platform' in sidebar 'robots'"
+  },
+  "sidebar.robots.doc.Enrol it": {
+    "message": "L'enrôler",
+    "description": "The label for the doc item 'Enrol it' in sidebar 'robots'"
+  },
+  "sidebar.robots.doc.Activate the license": {
+    "message": "Activer la licence",
+    "description": "The label for the doc item 'Activate the license' in sidebar 'robots'"
+  },
+  "sidebar.robots.doc.See it live": {
+    "message": "Le voir en direct",
+    "description": "The label for the doc item 'See it live' in sidebar 'robots'"
   }
 }
