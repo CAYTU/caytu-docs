@@ -1,0 +1,62 @@
+---
+sidebar_position: 4
+title: L'entretenir
+---
+
+
+# Entretenir votre déploiement
+
+<p className="lede">Mises à jour, licence, journaux et arrêt : tout est sur caytu.link. Ouvrez Facturation, puis Instances, et choisissez le vôtre. Il faut le rôle Admin.</p>
+
+<Shot name="client-1-instances" alt="Un déploiement sur la page Instances, avec sa version, sa licence et ses journaux" />
+
+## Ce que veut dire chaque état
+
+| État | Ce que cela veut dire |
+| --- | --- |
+| **Provisionnement** | La machine et l'application se préparent. |
+| **En service** | Il a démarré. Si l'application refuse quand même de fonctionner, vérifiez la licence. |
+| **En échec** | Il n'a pas démarré. Ouvrez l'erreur, puis **Réessayer**. |
+| **Terminée** | Il est arrêté. Ses données sont gardées. |
+
+## Mettre à jour
+
+Sous **Version**, appuyez sur **Mettre à jour** et choisissez une version. Prenez
+**Maintenant**, ou **À l'heure de mon choix** quand personne ne travaille. L'application
+est injoignable un court moment. Vos données et vos réglages restent.
+
+## Ajouter ou changer la licence
+
+Appuyez sur **Attacher une licence** ou **Changer de licence** et choisissez-en une. Le déploiement redémarre et
+donne de ses nouvelles en quelques minutes.
+
+## Utiliser votre propre adresse
+
+Appuyez sur **Utiliser votre propre domaine**. La page montre les
+enregistrements DNS à ajouter, un travail pour la personne qui gère votre domaine.
+
+## Journaux et redémarrage
+
+**Journaux** montre ce que chaque service a écrit récemment. Joignez-les à une
+demande d'aide, après avoir retiré les mots de passe et les liens. **Redémarrer**
+rend l'application injoignable environ une minute et ne supprime rien.
+
+## L'arrêter
+
+- **Terminer** l'arrête et garde les données. **Restaurer** le remet en route. L'adresse
+  est libérée, quelqu'un d'autre peut donc la prendre entre-temps.
+- **Détruire** supprime un déploiement terminé, avec sa base de données, ses
+  enregistrements et ses fichiers.
+
+:::danger[Une destruction est définitive]
+Sauvegardez d'abord ce dont vous avez besoin.
+:::
+
+## Problèmes courants
+
+| Problème | Que faire |
+| --- | --- |
+| On peut se connecter, mais rien d'autre ne marche | Il n'y a pas de licence valide. Ajoutez-en une. |
+| L'e-mail de l'administrateur n'est jamais arrivé | Vérifiez l'adresse et les indésirables, puis **Renvoyer l'invitation**. |
+| Un ancien collègue a encore accès | Retirez-le aussi dans le déploiement. Les comptes sont séparés de ceux de caytu.link. |
+| Il ne peut pas être restauré | Son adresse a peut-être été prise. Contactez Caytu. |
