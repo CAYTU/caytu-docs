@@ -23,7 +23,13 @@ Plug the Zigbee USB stick in, then on **Zigbee2MQTT** choose it under
 **Coordinator**. The dashboard pins it to a stable name, so it keeps working
 after a reboot even if Linux renumbers the USB ports.
 
-<img src={useBaseUrl('/img/screens/zigbee2mqtt.png')} alt="The Zigbee2MQTT settings page" />
+<Shot name="zigbee2mqtt" alt="The Zigbee2MQTT settings page">
+
+1. The readings to pass on. Add one at a time.
+2. The first part of every Zigbee topic.
+3. The USB stick.
+
+</Shot>
 
 Changing the coordinator recreates the Zigbee service. **Adapter** and
 **Baudrate** come preset for the sticks we ship; a different stick may want
@@ -55,7 +61,11 @@ updating its firmware, is on [Manage Zigbee devices](zigbee).
 Anything on the device that takes a command appears on **Devices**, Zigbee or
 not, with its state and an ON and OFF.
 
-<img src={useBaseUrl('/img/screens/devices.png')} alt="The Devices page" />
+<Shot name="dash-devices" alt="The Devices page">
+
+1. Press **ON** or **OFF**.
+
+</Shot>
 
 This page is in the Simple view too, so somebody who should never see settings
 can still work the site.
