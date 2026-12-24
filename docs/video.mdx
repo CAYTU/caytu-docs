@@ -67,15 +67,15 @@ restart it from **Services**.
 
 | Port | What listens |
 | --- | --- |
-| 1984 | The player and the restream links |
+| 8765 | The dashboard, with the player and the web links |
 | 8554 | RTSP, for recorders and desktop players |
 | 8555 | WebRTC media |
 
-:::warning[These links carry no login]
-Anyone who can reach the device on these ports can watch. Dashboard accounts
-limit what a person sees in the dashboard, not who can open a stream address.
-Keep the device on a network you trust, and do not forward these ports to the
-internet. For viewers away from the site, use the WebRTC backend instead.
+:::warning[RTSP carries no login]
+The player and the web links need the dashboard sign-in. RTSP does not: anyone
+who can reach port 8554 can watch. On a device that has not been updated yet,
+port 1984 is open in the same way. Keep the device on a network you trust, and
+do not forward these ports to the internet. For viewers away from the site, use the WebRTC backend instead.
 :::
 
 Next: [add cameras](cameras).
