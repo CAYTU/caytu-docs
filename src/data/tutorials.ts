@@ -14,4 +14,9 @@ export type Tutorial = {
   title: { en: string; fr: string };
 };
 
-export const TUTORIALS: Tutorial[] = [];
+export const TUTORIALS: Tutorial[] = [
+  {
+    youtube: "Zd87j9Y1Dw8",
+    title: { en: "Connect a device to Caytu", fr: "Connecter un appareil à Caytu (en anglais)" },
+  },
+];
